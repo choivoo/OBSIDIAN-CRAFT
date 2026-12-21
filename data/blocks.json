@@ -1,0 +1,1489 @@
+[
+ {
+  "id": "stone",
+  "name": "돌",
+  "tex": "stone",
+  "hardness": 1.5,
+  "drop": "cobble",
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone"
+ },
+ {
+  "id": "deepstone",
+  "name": "심층암",
+  "tex": "deepstone",
+  "hardness": 2.6,
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone"
+ },
+ {
+  "id": "voidrock",
+  "name": "공허암",
+  "tex": "voidrock",
+  "hardness": 4,
+  "tool": "pickaxe",
+  "tier": 3,
+  "sound": "stone"
+ },
+ {
+  "id": "dirt",
+  "name": "흙",
+  "tex": "dirt",
+  "hardness": 0.5,
+  "tool": "shovel",
+  "sound": "dirt"
+ },
+ {
+  "id": "grass",
+  "name": "잔디 블록",
+  "tex": {
+   "top": "grass_top",
+   "side": "grass_side",
+   "bottom": "dirt"
+  },
+  "hardness": 0.6,
+  "drop": "dirt",
+  "tool": "shovel",
+  "sound": "grass"
+ },
+ {
+  "id": "snow_grass",
+  "name": "눈 덮인 잔디",
+  "tex": {
+   "top": "snow",
+   "side": "snow_side",
+   "bottom": "dirt"
+  },
+  "hardness": 0.6,
+  "drop": "dirt",
+  "tool": "shovel",
+  "sound": "snow"
+ },
+ {
+  "id": "snow",
+  "name": "눈 블록",
+  "tex": "snow",
+  "hardness": 0.3,
+  "tool": "shovel",
+  "sound": "snow"
+ },
+ {
+  "id": "sand",
+  "name": "모래",
+  "tex": "sand",
+  "hardness": 0.5,
+  "gravity": true,
+  "tool": "shovel",
+  "sound": "sand"
+ },
+ {
+  "id": "sandstone",
+  "name": "사암",
+  "tex": "sandstone",
+  "hardness": 0.9,
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone"
+ },
+ {
+  "id": "gravel",
+  "name": "자갈",
+  "tex": "gravel",
+  "hardness": 0.6,
+  "gravity": true,
+  "tool": "shovel",
+  "sound": "sand"
+ },
+ {
+  "id": "mud",
+  "name": "진흙",
+  "tex": "mud",
+  "hardness": 0.6,
+  "tool": "shovel",
+  "sound": "dirt"
+ },
+ {
+  "id": "clay",
+  "name": "점토",
+  "tex": "clay",
+  "hardness": 0.6,
+  "tool": "shovel",
+  "sound": "dirt"
+ },
+ {
+  "id": "bedrock",
+  "name": "기반암",
+  "tex": "bedrock",
+  "hardness": -1,
+  "sound": "stone"
+ },
+ {
+  "id": "obsidian",
+  "name": "흑요석",
+  "tex": "obsidian",
+  "hardness": 18,
+  "tool": "pickaxe",
+  "tier": 4,
+  "sound": "stone"
+ },
+ {
+  "id": "coal_ore",
+  "name": "석탄 광석",
+  "tex": "coal_ore",
+  "hardness": 3,
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone",
+  "drop": "coal",
+  "xp": 1,
+  "category": "자연"
+ },
+ {
+  "id": "deep_coal_ore",
+  "name": "심층 석탄 광석",
+  "tex": "deep_coal_ore",
+  "hardness": 4,
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone",
+  "drop": "coal",
+  "xp": 1,
+  "category": "자연"
+ },
+ {
+  "id": "iron_ore",
+  "name": "철 광석",
+  "tex": "iron_ore",
+  "hardness": 3,
+  "tool": "pickaxe",
+  "tier": 2,
+  "sound": "stone",
+  "drop": "raw_iron",
+  "xp": 1,
+  "category": "자연"
+ },
+ {
+  "id": "deep_iron_ore",
+  "name": "심층 철 광석",
+  "tex": "deep_iron_ore",
+  "hardness": 4,
+  "tool": "pickaxe",
+  "tier": 2,
+  "sound": "stone",
+  "drop": "raw_iron",
+  "xp": 1,
+  "category": "자연"
+ },
+ {
+  "id": "gold_ore",
+  "name": "금 광석",
+  "tex": "gold_ore",
+  "hardness": 3,
+  "tool": "pickaxe",
+  "tier": 3,
+  "sound": "stone",
+  "drop": "raw_gold",
+  "xp": 2,
+  "category": "자연"
+ },
+ {
+  "id": "deep_gold_ore",
+  "name": "심층 금 광석",
+  "tex": "deep_gold_ore",
+  "hardness": 4,
+  "tool": "pickaxe",
+  "tier": 3,
+  "sound": "stone",
+  "drop": "raw_gold",
+  "xp": 2,
+  "category": "자연"
+ },
+ {
+  "id": "crystal_ore",
+  "name": "수정 광석",
+  "tex": "crystal_ore",
+  "hardness": 3,
+  "tool": "pickaxe",
+  "tier": 3,
+  "sound": "stone",
+  "drop": "crystal",
+  "xp": 5,
+  "category": "자연"
+ },
+ {
+  "id": "deep_crystal_ore",
+  "name": "심층 수정 광석",
+  "tex": "deep_crystal_ore",
+  "hardness": 4,
+  "tool": "pickaxe",
+  "tier": 3,
+  "sound": "stone",
+  "drop": "crystal",
+  "xp": 5,
+  "category": "자연"
+ },
+ {
+  "id": "ember_ore",
+  "name": "잿불 광석",
+  "tex": "ember_ore",
+  "hardness": 3,
+  "tool": "pickaxe",
+  "tier": 2,
+  "sound": "stone",
+  "drop": "ember_dust",
+  "xp": 3,
+  "category": "자연",
+  "light": 5
+ },
+ {
+  "id": "deep_ember_ore",
+  "name": "심층 잿불 광석",
+  "tex": "deep_ember_ore",
+  "hardness": 4,
+  "tool": "pickaxe",
+  "tier": 2,
+  "sound": "stone",
+  "drop": "ember_dust",
+  "xp": 3,
+  "category": "자연",
+  "light": 5
+ },
+ {
+  "id": "oak_log",
+  "name": "참나무 통나무",
+  "tex": {
+   "top": "oak_log_top",
+   "side": "oak_log",
+   "bottom": "oak_log_top"
+  },
+  "hardness": 2,
+  "fuel": 15,
+  "tool": "axe",
+  "sound": "wood"
+ },
+ {
+  "id": "oak_leaves",
+  "name": "참나무 잎",
+  "tex": "oak_leaves",
+  "hardness": 0.2,
+  "opacity": 1,
+  "cutout": true,
+  "sound": "grass",
+  "drop": "",
+  "loot": "leaves_oak"
+ },
+ {
+  "id": "oak_planks",
+  "name": "참나무 판자",
+  "tex": "oak_planks",
+  "hardness": 2,
+  "fuel": 15,
+  "category": "건축",
+  "tool": "axe",
+  "sound": "wood"
+ },
+ {
+  "id": "oak_sapling",
+  "name": "참나무 묘목",
+  "tex": "sapling_oak",
+  "shape": "cross",
+  "hardness": 0,
+  "sound": "grass",
+  "soil": "ground",
+  "grows": "tree_oak",
+  "fuel": 5
+ },
+ {
+  "id": "birch_log",
+  "name": "자작나무 통나무",
+  "tex": {
+   "top": "birch_log_top",
+   "side": "birch_log",
+   "bottom": "birch_log_top"
+  },
+  "hardness": 2,
+  "fuel": 15,
+  "tool": "axe",
+  "sound": "wood"
+ },
+ {
+  "id": "birch_leaves",
+  "name": "자작나무 잎",
+  "tex": "birch_leaves",
+  "hardness": 0.2,
+  "opacity": 1,
+  "cutout": true,
+  "sound": "grass",
+  "drop": "",
+  "loot": "leaves_birch"
+ },
+ {
+  "id": "birch_planks",
+  "name": "자작나무 판자",
+  "tex": "birch_planks",
+  "hardness": 2,
+  "fuel": 15,
+  "category": "건축",
+  "tool": "axe",
+  "sound": "wood"
+ },
+ {
+  "id": "birch_sapling",
+  "name": "자작나무 묘목",
+  "tex": "sapling_birch",
+  "shape": "cross",
+  "hardness": 0,
+  "sound": "grass",
+  "soil": "ground",
+  "grows": "tree_birch",
+  "fuel": 5
+ },
+ {
+  "id": "pine_log",
+  "name": "소나무 통나무",
+  "tex": {
+   "top": "pine_log_top",
+   "side": "pine_log",
+   "bottom": "pine_log_top"
+  },
+  "hardness": 2,
+  "fuel": 15,
+  "tool": "axe",
+  "sound": "wood"
+ },
+ {
+  "id": "pine_leaves",
+  "name": "소나무 잎",
+  "tex": "pine_leaves",
+  "hardness": 0.2,
+  "opacity": 1,
+  "cutout": true,
+  "sound": "grass",
+  "drop": "",
+  "loot": "leaves_pine"
+ },
+ {
+  "id": "pine_planks",
+  "name": "소나무 판자",
+  "tex": "pine_planks",
+  "hardness": 2,
+  "fuel": 15,
+  "category": "건축",
+  "tool": "axe",
+  "sound": "wood"
+ },
+ {
+  "id": "pine_sapling",
+  "name": "소나무 묘목",
+  "tex": "sapling_pine",
+  "shape": "cross",
+  "hardness": 0,
+  "sound": "grass",
+  "soil": "ground",
+  "grows": "tree_pine",
+  "fuel": 5
+ },
+ {
+  "id": "cobble",
+  "name": "조약돌",
+  "tex": "cobble",
+  "hardness": 2,
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone",
+  "category": "건축"
+ },
+ {
+  "id": "stone_bricks",
+  "name": "석재 벽돌",
+  "tex": "stone_bricks",
+  "hardness": 1.8,
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone",
+  "category": "건축"
+ },
+ {
+  "id": "deep_bricks",
+  "name": "심층암 벽돌",
+  "tex": "deep_bricks",
+  "hardness": 3,
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone",
+  "category": "건축"
+ },
+ {
+  "id": "mossy_bricks",
+  "name": "이끼 낀 석재 벽돌",
+  "tex": "mossy_bricks",
+  "hardness": 1.8,
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone",
+  "category": "건축"
+ },
+ {
+  "id": "obsidian_bricks",
+  "name": "흑요석 벽돌",
+  "tex": "obsidian_bricks",
+  "hardness": 15,
+  "tool": "pickaxe",
+  "tier": 4,
+  "sound": "stone",
+  "category": "건축"
+ },
+ {
+  "id": "bricks",
+  "name": "벽돌",
+  "tex": "bricks",
+  "hardness": 2,
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone",
+  "category": "건축"
+ },
+ {
+  "id": "glass",
+  "name": "유리",
+  "tex": "glass",
+  "hardness": 0.3,
+  "translucent": true,
+  "opacity": 0,
+  "sound": "glass",
+  "drop": "",
+  "category": "건축"
+ },
+ {
+  "id": "ice",
+  "name": "얼음",
+  "tex": "ice",
+  "hardness": 0.5,
+  "translucent": true,
+  "opacity": 1,
+  "sound": "glass",
+  "drop": "",
+  "slippery": true
+ },
+ {
+  "id": "oak_slab",
+  "name": "참나무 반 블록",
+  "tex": "oak_planks",
+  "shape": "box",
+  "box": [
+   0,
+   0,
+   0,
+   1,
+   0.5,
+   1
+  ],
+  "hardness": 1.5,
+  "tool": "axe",
+  "sound": "wood",
+  "category": "건축"
+ },
+ {
+  "id": "birch_slab",
+  "name": "자작나무 반 블록",
+  "tex": "birch_planks",
+  "shape": "box",
+  "box": [
+   0,
+   0,
+   0,
+   1,
+   0.5,
+   1
+  ],
+  "hardness": 1.5,
+  "tool": "axe",
+  "sound": "wood",
+  "category": "건축"
+ },
+ {
+  "id": "pine_slab",
+  "name": "소나무 반 블록",
+  "tex": "pine_planks",
+  "shape": "box",
+  "box": [
+   0,
+   0,
+   0,
+   1,
+   0.5,
+   1
+  ],
+  "hardness": 1.5,
+  "tool": "axe",
+  "sound": "wood",
+  "category": "건축"
+ },
+ {
+  "id": "stone_slab",
+  "name": "석재 반 블록",
+  "tex": "stone_bricks",
+  "shape": "box",
+  "box": [
+   0,
+   0,
+   0,
+   1,
+   0.5,
+   1
+  ],
+  "hardness": 1.5,
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone",
+  "category": "건축"
+ },
+ {
+  "id": "cobble_slab",
+  "name": "조약돌 반 블록",
+  "tex": "cobble",
+  "shape": "box",
+  "box": [
+   0,
+   0,
+   0,
+   1,
+   0.5,
+   1
+  ],
+  "hardness": 1.5,
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone",
+  "category": "건축"
+ },
+ {
+  "id": "wool_white",
+  "name": "하얀 양털",
+  "tex": "wool_white",
+  "hardness": 0.6,
+  "sound": "wool",
+  "tool": "shears",
+  "category": "건축"
+ },
+ {
+  "id": "wool_red",
+  "name": "빨간색 양털",
+  "tex": "wool_red",
+  "hardness": 0.6,
+  "sound": "wool",
+  "tool": "shears",
+  "category": "건축"
+ },
+ {
+  "id": "wool_orange",
+  "name": "주황색 양털",
+  "tex": "wool_orange",
+  "hardness": 0.6,
+  "sound": "wool",
+  "tool": "shears",
+  "category": "건축"
+ },
+ {
+  "id": "wool_yellow",
+  "name": "노란색 양털",
+  "tex": "wool_yellow",
+  "hardness": 0.6,
+  "sound": "wool",
+  "tool": "shears",
+  "category": "건축"
+ },
+ {
+  "id": "wool_green",
+  "name": "초록색 양털",
+  "tex": "wool_green",
+  "hardness": 0.6,
+  "sound": "wool",
+  "tool": "shears",
+  "category": "건축"
+ },
+ {
+  "id": "wool_blue",
+  "name": "파란색 양털",
+  "tex": "wool_blue",
+  "hardness": 0.6,
+  "sound": "wool",
+  "tool": "shears",
+  "category": "건축"
+ },
+ {
+  "id": "wool_purple",
+  "name": "보라색 양털",
+  "tex": "wool_purple",
+  "hardness": 0.6,
+  "sound": "wool",
+  "tool": "shears",
+  "category": "건축"
+ },
+ {
+  "id": "wool_black",
+  "name": "검은색 양털",
+  "tex": "wool_black",
+  "hardness": 0.6,
+  "sound": "wool",
+  "tool": "shears",
+  "category": "건축"
+ },
+ {
+  "id": "wool_pink",
+  "name": "분홍색 양털",
+  "tex": "wool_pink",
+  "hardness": 0.6,
+  "sound": "wool",
+  "tool": "shears",
+  "category": "건축"
+ },
+ {
+  "id": "wool_cyan",
+  "name": "청록색 양털",
+  "tex": "wool_cyan",
+  "hardness": 0.6,
+  "sound": "wool",
+  "tool": "shears",
+  "category": "건축"
+ },
+ {
+  "id": "coal_block",
+  "name": "석탄 블록",
+  "tex": "coal_block",
+  "hardness": 4,
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone",
+  "category": "건축",
+  "fuel": 800
+ },
+ {
+  "id": "iron_block",
+  "name": "철 블록",
+  "tex": "iron_block",
+  "hardness": 4,
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone",
+  "category": "건축"
+ },
+ {
+  "id": "gold_block",
+  "name": "금 블록",
+  "tex": "gold_block",
+  "hardness": 4,
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone",
+  "category": "건축"
+ },
+ {
+  "id": "crystal_block",
+  "name": "수정 블록",
+  "tex": "crystal_block",
+  "hardness": 4,
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone",
+  "category": "건축"
+ },
+ {
+  "id": "ember_block",
+  "name": "잿불 블록",
+  "tex": "ember_block",
+  "hardness": 4,
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone",
+  "category": "건축",
+  "light": 13
+ },
+ {
+  "id": "workbench",
+  "name": "제작대",
+  "tex": {
+   "top": "workbench_top",
+   "side": "workbench_side",
+   "bottom": "oak_planks"
+  },
+  "hardness": 2,
+  "use": "workbench",
+  "tool": "axe",
+  "sound": "wood",
+  "category": "기능"
+ },
+ {
+  "id": "furnace",
+  "name": "화로",
+  "tex": {
+   "top": "furnace_top",
+   "side": "furnace_side",
+   "bottom": "furnace_top"
+  },
+  "hardness": 3,
+  "use": "furnace",
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone",
+  "category": "기능"
+ },
+ {
+  "id": "furnace_lit",
+  "name": "타는 화로",
+  "tex": {
+   "top": "furnace_top",
+   "side": "furnace_lit",
+   "bottom": "furnace_top"
+  },
+  "hardness": 3,
+  "use": "furnace",
+  "drop": "furnace",
+  "light": 13,
+  "hidden": true,
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone"
+ },
+ {
+  "id": "chest",
+  "name": "상자",
+  "tex": {
+   "top": "chest_top",
+   "side": "chest_side",
+   "bottom": "chest_top"
+  },
+  "shape": "box",
+  "box": [
+   0.0625,
+   0,
+   0.0625,
+   0.9375,
+   0.875,
+   0.9375
+  ],
+  "hardness": 2,
+  "use": "chest",
+  "tool": "axe",
+  "sound": "wood",
+  "category": "기능"
+ },
+ {
+  "id": "loot_chest_village",
+  "name": "마을 보물 상자",
+  "tex": {
+   "top": "chest_top",
+   "side": "loot_chest_side",
+   "bottom": "chest_top"
+  },
+  "shape": "box",
+  "box": [
+   0.0625,
+   0,
+   0.0625,
+   0.9375,
+   0.875,
+   0.9375
+  ],
+  "hardness": 2,
+  "use": "chest",
+  "drop": "chest",
+  "hidden": true,
+  "tool": "axe",
+  "sound": "wood"
+ },
+ {
+  "id": "loot_chest_ruin",
+  "name": "유적 보물 상자",
+  "tex": {
+   "top": "chest_top",
+   "side": "loot_chest_side",
+   "bottom": "chest_top"
+  },
+  "shape": "box",
+  "box": [
+   0.0625,
+   0,
+   0.0625,
+   0.9375,
+   0.875,
+   0.9375
+  ],
+  "hardness": 2,
+  "use": "chest",
+  "drop": "chest",
+  "hidden": true,
+  "tool": "axe",
+  "sound": "wood"
+ },
+ {
+  "id": "loot_chest_dungeon",
+  "name": "던전 보물 상자",
+  "tex": {
+   "top": "chest_top",
+   "side": "loot_chest_side",
+   "bottom": "chest_top"
+  },
+  "shape": "box",
+  "box": [
+   0.0625,
+   0,
+   0.0625,
+   0.9375,
+   0.875,
+   0.9375
+  ],
+  "hardness": 2,
+  "use": "chest",
+  "drop": "chest",
+  "hidden": true,
+  "tool": "axe",
+  "sound": "wood"
+ },
+ {
+  "id": "bed",
+  "name": "침대",
+  "tex": {
+   "top": "bed_top",
+   "side": "bed_side",
+   "bottom": "oak_planks"
+  },
+  "shape": "box",
+  "box": [
+   0,
+   0,
+   0,
+   1,
+   0.5625,
+   1
+  ],
+  "hardness": 0.4,
+  "use": "bed",
+  "sound": "wood",
+  "category": "기능"
+ },
+ {
+  "id": "torch",
+  "name": "횃불",
+  "tex": "torch",
+  "shape": "box",
+  "box": [
+   0.4375,
+   0,
+   0.4375,
+   0.5625,
+   0.625,
+   0.5625
+  ],
+  "solid": false,
+  "hardness": 0,
+  "light": 14,
+  "sound": "wood",
+  "category": "기능"
+ },
+ {
+  "id": "lantern",
+  "name": "등불",
+  "tex": "lantern",
+  "shape": "box",
+  "box": [
+   0.25,
+   0,
+   0.25,
+   0.75,
+   0.625,
+   0.75
+  ],
+  "hardness": 1,
+  "light": 15,
+  "sound": "glass",
+  "category": "기능"
+ },
+ {
+  "id": "door_x",
+  "name": "나무 문",
+  "tex": "door",
+  "shape": "box",
+  "box": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   0.1875
+  ],
+  "hardness": 2,
+  "use": "door",
+  "toggles": "door_x_open",
+  "drop": "door_x",
+  "hidden": false,
+  "tool": "axe",
+  "sound": "wood",
+  "category": "기능"
+ },
+ {
+  "id": "door_z",
+  "name": "나무 문",
+  "tex": "door",
+  "shape": "box",
+  "box": [
+   0,
+   0,
+   0,
+   0.1875,
+   1,
+   1
+  ],
+  "hardness": 2,
+  "use": "door",
+  "toggles": "door_z_open",
+  "drop": "door_x",
+  "hidden": true,
+  "tool": "axe",
+  "sound": "wood",
+  "category": "기능"
+ },
+ {
+  "id": "door_x_open",
+  "name": "열린 문",
+  "tex": "door",
+  "shape": "box",
+  "box": [
+   0,
+   0,
+   0,
+   0.1875,
+   1,
+   1
+  ],
+  "hardness": 2,
+  "use": "door",
+  "toggles": "door_x",
+  "drop": "door_x",
+  "hidden": true,
+  "tool": "axe",
+  "sound": "wood"
+ },
+ {
+  "id": "door_z_open",
+  "name": "열린 문",
+  "tex": "door",
+  "shape": "box",
+  "box": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   0.1875
+  ],
+  "hardness": 2,
+  "use": "door",
+  "toggles": "door_z",
+  "drop": "door_x",
+  "hidden": true,
+  "tool": "axe",
+  "sound": "wood"
+ },
+ {
+  "id": "vine_ladder",
+  "name": "사다리",
+  "tex": "vine_ladder",
+  "shape": "cross",
+  "climb": true,
+  "hardness": 0.4,
+  "tool": "axe",
+  "sound": "wood",
+  "category": "기능"
+ },
+ {
+  "id": "bookshelf",
+  "name": "책장",
+  "tex": {
+   "top": "oak_planks",
+   "side": "bookshelf",
+   "bottom": "oak_planks"
+  },
+  "hardness": 1.5,
+  "tool": "axe",
+  "sound": "wood",
+  "category": "건축"
+ },
+ {
+  "id": "spawner",
+  "name": "소환석",
+  "tex": "spawner",
+  "hardness": 5,
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone",
+  "drop": "",
+  "xp": 20,
+  "light": 6,
+  "category": "기능"
+ },
+ {
+  "id": "warpstone",
+  "name": "귀환석",
+  "tex": "warpstone",
+  "hardness": 5,
+  "use": "warpstone",
+  "light": 9,
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone",
+  "category": "기능"
+ },
+ {
+  "id": "farmland",
+  "name": "경작지",
+  "tex": {
+   "top": "farmland",
+   "side": "dirt",
+   "bottom": "dirt"
+  },
+  "shape": "box",
+  "box": [
+   0,
+   0,
+   0,
+   1,
+   0.9375,
+   1
+  ],
+  "hardness": 0.6,
+  "drop": "dirt",
+  "hidden": true,
+  "tool": "shovel",
+  "sound": "dirt"
+ },
+ {
+  "id": "path",
+  "name": "흙길",
+  "tex": {
+   "top": "path",
+   "side": "dirt",
+   "bottom": "dirt"
+  },
+  "hardness": 0.6,
+  "drop": "dirt",
+  "tool": "shovel",
+  "sound": "dirt"
+ },
+ {
+  "id": "moss",
+  "name": "이끼 블록",
+  "tex": "moss",
+  "hardness": 0.3,
+  "tool": "hoe",
+  "sound": "grass"
+ },
+ {
+  "id": "cactus",
+  "name": "선인장",
+  "tex": {
+   "top": "cactus_top",
+   "side": "cactus_side",
+   "bottom": "cactus_top"
+  },
+  "shape": "box",
+  "box": [
+   0.0625,
+   0,
+   0.0625,
+   0.9375,
+   1,
+   0.9375
+  ],
+  "hardness": 0.4,
+  "sound": "wool",
+  "contact_damage": 1,
+  "soil": "sand"
+ },
+ {
+  "id": "tall_grass",
+  "name": "풀",
+  "tex": "tall_grass",
+  "loot": "grass",
+  "drop": "",
+  "replace": true,
+  "shape": "cross",
+  "hardness": 0,
+  "sound": "grass",
+  "soil": "ground"
+ },
+ {
+  "id": "frost_grass",
+  "name": "서리풀",
+  "tex": "snow_grass",
+  "drop": "",
+  "replace": true,
+  "shape": "cross",
+  "hardness": 0,
+  "sound": "grass",
+  "soil": "ground"
+ },
+ {
+  "id": "dead_bush",
+  "name": "마른 덤불",
+  "tex": "dead_bush",
+  "drop": "stick",
+  "shape": "cross",
+  "hardness": 0,
+  "sound": "grass",
+  "soil": "any"
+ },
+ {
+  "id": "flower_red",
+  "name": "붉은 꽃",
+  "tex": "flower_red",
+  "shape": "cross",
+  "hardness": 0,
+  "sound": "grass",
+  "soil": "ground"
+ },
+ {
+  "id": "flower_yellow",
+  "name": "노란 꽃",
+  "tex": "flower_yellow",
+  "shape": "cross",
+  "hardness": 0,
+  "sound": "grass",
+  "soil": "ground"
+ },
+ {
+  "id": "flower_blue",
+  "name": "푸른 꽃",
+  "tex": "flower_blue",
+  "shape": "cross",
+  "hardness": 0,
+  "sound": "grass",
+  "soil": "ground"
+ },
+ {
+  "id": "mushroom",
+  "name": "버섯",
+  "tex": "mushroom",
+  "shape": "cross",
+  "hardness": 0,
+  "sound": "grass",
+  "soil": "any"
+ },
+ {
+  "id": "glowshroom",
+  "name": "빛버섯",
+  "tex": "glowshroom",
+  "light": 9,
+  "shape": "cross",
+  "hardness": 0,
+  "sound": "grass",
+  "soil": "any"
+ },
+ {
+  "id": "reed",
+  "name": "갈대",
+  "tex": "reed",
+  "shape": "cross",
+  "hardness": 0,
+  "sound": "grass",
+  "soil": "any"
+ },
+ {
+  "id": "wheat_0",
+  "name": "밀 작물",
+  "tex": "wheat_0",
+  "shape": "cross",
+  "hardness": 0,
+  "sound": "grass",
+  "soil": "farmland",
+  "hidden": true,
+  "drop": "wheat_seeds",
+  "grows": "wheat_1"
+ },
+ {
+  "id": "yam_0",
+  "name": "고구마 작물",
+  "tex": "yam_0",
+  "shape": "cross",
+  "hardness": 0,
+  "sound": "grass",
+  "soil": "farmland",
+  "hidden": true,
+  "drop": "yam",
+  "grows": "yam_1"
+ },
+ {
+  "id": "wheat_1",
+  "name": "밀 작물",
+  "tex": "wheat_1",
+  "shape": "cross",
+  "hardness": 0,
+  "sound": "grass",
+  "soil": "farmland",
+  "hidden": true,
+  "drop": "wheat_seeds",
+  "grows": "wheat_2"
+ },
+ {
+  "id": "yam_1",
+  "name": "고구마 작물",
+  "tex": "yam_1",
+  "shape": "cross",
+  "hardness": 0,
+  "sound": "grass",
+  "soil": "farmland",
+  "hidden": true,
+  "drop": "yam",
+  "grows": "yam_2"
+ },
+ {
+  "id": "wheat_2",
+  "name": "밀 작물",
+  "tex": "wheat_2",
+  "shape": "cross",
+  "hardness": 0,
+  "sound": "grass",
+  "soil": "farmland",
+  "hidden": true,
+  "drop": "wheat_seeds",
+  "grows": "wheat_3"
+ },
+ {
+  "id": "yam_2",
+  "name": "고구마 작물",
+  "tex": "yam_2",
+  "shape": "cross",
+  "hardness": 0,
+  "sound": "grass",
+  "soil": "farmland",
+  "hidden": true,
+  "drop": "yam",
+  "grows": "yam_3"
+ },
+ {
+  "id": "wheat_3",
+  "name": "밀 작물",
+  "tex": "wheat_3",
+  "shape": "cross",
+  "hardness": 0,
+  "sound": "grass",
+  "soil": "farmland",
+  "hidden": true,
+  "drop": "",
+  "loot": "wheat"
+ },
+ {
+  "id": "yam_3",
+  "name": "고구마 작물",
+  "tex": "yam_3",
+  "shape": "cross",
+  "hardness": 0,
+  "sound": "grass",
+  "soil": "farmland",
+  "hidden": true,
+  "drop": "",
+  "loot": "yam"
+ },
+ {
+  "id": "water",
+  "name": "물",
+  "tex": "water",
+  "shape": "fluid",
+  "fluid": "water",
+  "level": 8,
+  "hardness": -1,
+  "hidden": true,
+  "solid": false,
+  "opacity": 2,
+  "light": 0,
+  "drop": "",
+  "replace": true,
+  "translucent": true
+ },
+ {
+  "id": "water_f1",
+  "name": "물",
+  "tex": "water",
+  "shape": "fluid",
+  "fluid": "water",
+  "level": 7,
+  "hardness": -1,
+  "hidden": true,
+  "solid": false,
+  "opacity": 2,
+  "light": 0,
+  "drop": "",
+  "replace": true,
+  "translucent": true
+ },
+ {
+  "id": "water_f2",
+  "name": "물",
+  "tex": "water",
+  "shape": "fluid",
+  "fluid": "water",
+  "level": 6,
+  "hardness": -1,
+  "hidden": true,
+  "solid": false,
+  "opacity": 2,
+  "light": 0,
+  "drop": "",
+  "replace": true,
+  "translucent": true
+ },
+ {
+  "id": "water_f3",
+  "name": "물",
+  "tex": "water",
+  "shape": "fluid",
+  "fluid": "water",
+  "level": 5,
+  "hardness": -1,
+  "hidden": true,
+  "solid": false,
+  "opacity": 2,
+  "light": 0,
+  "drop": "",
+  "replace": true,
+  "translucent": true
+ },
+ {
+  "id": "water_f4",
+  "name": "물",
+  "tex": "water",
+  "shape": "fluid",
+  "fluid": "water",
+  "level": 4,
+  "hardness": -1,
+  "hidden": true,
+  "solid": false,
+  "opacity": 2,
+  "light": 0,
+  "drop": "",
+  "replace": true,
+  "translucent": true
+ },
+ {
+  "id": "water_f5",
+  "name": "물",
+  "tex": "water",
+  "shape": "fluid",
+  "fluid": "water",
+  "level": 3,
+  "hardness": -1,
+  "hidden": true,
+  "solid": false,
+  "opacity": 2,
+  "light": 0,
+  "drop": "",
+  "replace": true,
+  "translucent": true
+ },
+ {
+  "id": "water_f6",
+  "name": "물",
+  "tex": "water",
+  "shape": "fluid",
+  "fluid": "water",
+  "level": 2,
+  "hardness": -1,
+  "hidden": true,
+  "solid": false,
+  "opacity": 2,
+  "light": 0,
+  "drop": "",
+  "replace": true,
+  "translucent": true
+ },
+ {
+  "id": "water_f7",
+  "name": "물",
+  "tex": "water",
+  "shape": "fluid",
+  "fluid": "water",
+  "level": 1,
+  "hardness": -1,
+  "hidden": true,
+  "solid": false,
+  "opacity": 2,
+  "light": 0,
+  "drop": "",
+  "replace": true,
+  "translucent": true
+ },
+ {
+  "id": "lava",
+  "name": "용암",
+  "tex": "lava",
+  "shape": "fluid",
+  "fluid": "lava",
+  "level": 8,
+  "hardness": -1,
+  "hidden": true,
+  "solid": false,
+  "opacity": 3,
+  "light": 15,
+  "drop": "",
+  "replace": true,
+  "translucent": false
+ },
+ {
+  "id": "lava_f1",
+  "name": "용암",
+  "tex": "lava",
+  "shape": "fluid",
+  "fluid": "lava",
+  "level": 7,
+  "hardness": -1,
+  "hidden": true,
+  "solid": false,
+  "opacity": 3,
+  "light": 15,
+  "drop": "",
+  "replace": true,
+  "translucent": false
+ },
+ {
+  "id": "lava_f2",
+  "name": "용암",
+  "tex": "lava",
+  "shape": "fluid",
+  "fluid": "lava",
+  "level": 6,
+  "hardness": -1,
+  "hidden": true,
+  "solid": false,
+  "opacity": 3,
+  "light": 15,
+  "drop": "",
+  "replace": true,
+  "translucent": false
+ },
+ {
+  "id": "lava_f3",
+  "name": "용암",
+  "tex": "lava",
+  "shape": "fluid",
+  "fluid": "lava",
+  "level": 5,
+  "hardness": -1,
+  "hidden": true,
+  "solid": false,
+  "opacity": 3,
+  "light": 15,
+  "drop": "",
+  "replace": true,
+  "translucent": false
+ },
+ {
+  "id": "missing",
+  "name": "알 수 없는 블록",
+  "tex": "bedrock",
+  "hardness": 1,
+  "hidden": true,
+  "drop": ""
+ }
+]

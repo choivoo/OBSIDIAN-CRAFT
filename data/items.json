@@ -1,0 +1,608 @@
+[
+ {
+  "id": "wood_pickaxe",
+  "name": "나무 곡괭이",
+  "tool": "pickaxe",
+  "tier": 1,
+  "durability": 60,
+  "speed": 2,
+  "damage": 2,
+  "stack": 1,
+  "category": "도구"
+ },
+ {
+  "id": "wood_axe",
+  "name": "나무 도끼",
+  "tool": "axe",
+  "tier": 1,
+  "durability": 60,
+  "speed": 2,
+  "damage": 3,
+  "stack": 1,
+  "category": "도구"
+ },
+ {
+  "id": "wood_shovel",
+  "name": "나무 삽",
+  "tool": "shovel",
+  "tier": 1,
+  "durability": 60,
+  "speed": 2,
+  "damage": 1.5,
+  "stack": 1,
+  "category": "도구"
+ },
+ {
+  "id": "wood_hoe",
+  "name": "나무 괭이",
+  "tool": "hoe",
+  "tier": 1,
+  "durability": 60,
+  "speed": 2,
+  "damage": 1,
+  "stack": 1,
+  "category": "도구"
+ },
+ {
+  "id": "wood_sword",
+  "name": "나무 검",
+  "tool": "sword",
+  "tier": 1,
+  "durability": 60,
+  "speed": 2,
+  "damage": 4,
+  "stack": 1,
+  "category": "전투"
+ },
+ {
+  "id": "stone_pickaxe",
+  "name": "돌 곡괭이",
+  "tool": "pickaxe",
+  "tier": 2,
+  "durability": 132,
+  "speed": 4,
+  "damage": 3,
+  "stack": 1,
+  "category": "도구"
+ },
+ {
+  "id": "stone_axe",
+  "name": "돌 도끼",
+  "tool": "axe",
+  "tier": 2,
+  "durability": 132,
+  "speed": 4,
+  "damage": 4,
+  "stack": 1,
+  "category": "도구"
+ },
+ {
+  "id": "stone_shovel",
+  "name": "돌 삽",
+  "tool": "shovel",
+  "tier": 2,
+  "durability": 132,
+  "speed": 4,
+  "damage": 2.0,
+  "stack": 1,
+  "category": "도구"
+ },
+ {
+  "id": "stone_hoe",
+  "name": "돌 괭이",
+  "tool": "hoe",
+  "tier": 2,
+  "durability": 132,
+  "speed": 4,
+  "damage": 1,
+  "stack": 1,
+  "category": "도구"
+ },
+ {
+  "id": "stone_sword",
+  "name": "돌 검",
+  "tool": "sword",
+  "tier": 2,
+  "durability": 132,
+  "speed": 4,
+  "damage": 5,
+  "stack": 1,
+  "category": "전투"
+ },
+ {
+  "id": "iron_pickaxe",
+  "name": "철 곡괭이",
+  "tool": "pickaxe",
+  "tier": 3,
+  "durability": 260,
+  "speed": 6,
+  "damage": 4,
+  "stack": 1,
+  "category": "도구"
+ },
+ {
+  "id": "iron_axe",
+  "name": "철 도끼",
+  "tool": "axe",
+  "tier": 3,
+  "durability": 260,
+  "speed": 6,
+  "damage": 5,
+  "stack": 1,
+  "category": "도구"
+ },
+ {
+  "id": "iron_shovel",
+  "name": "철 삽",
+  "tool": "shovel",
+  "tier": 3,
+  "durability": 260,
+  "speed": 6,
+  "damage": 2.5,
+  "stack": 1,
+  "category": "도구"
+ },
+ {
+  "id": "iron_hoe",
+  "name": "철 괭이",
+  "tool": "hoe",
+  "tier": 3,
+  "durability": 260,
+  "speed": 6,
+  "damage": 1,
+  "stack": 1,
+  "category": "도구"
+ },
+ {
+  "id": "iron_sword",
+  "name": "철 검",
+  "tool": "sword",
+  "tier": 3,
+  "durability": 260,
+  "speed": 6,
+  "damage": 6,
+  "stack": 1,
+  "category": "전투"
+ },
+ {
+  "id": "crystal_pickaxe",
+  "name": "수정 곡괭이",
+  "tool": "pickaxe",
+  "tier": 4,
+  "durability": 900,
+  "speed": 8,
+  "damage": 5,
+  "stack": 1,
+  "category": "도구"
+ },
+ {
+  "id": "crystal_axe",
+  "name": "수정 도끼",
+  "tool": "axe",
+  "tier": 4,
+  "durability": 900,
+  "speed": 8,
+  "damage": 6,
+  "stack": 1,
+  "category": "도구"
+ },
+ {
+  "id": "crystal_shovel",
+  "name": "수정 삽",
+  "tool": "shovel",
+  "tier": 4,
+  "durability": 900,
+  "speed": 8,
+  "damage": 3.0,
+  "stack": 1,
+  "category": "도구"
+ },
+ {
+  "id": "crystal_hoe",
+  "name": "수정 괭이",
+  "tool": "hoe",
+  "tier": 4,
+  "durability": 900,
+  "speed": 8,
+  "damage": 1,
+  "stack": 1,
+  "category": "도구"
+ },
+ {
+  "id": "crystal_sword",
+  "name": "수정 검",
+  "tool": "sword",
+  "tier": 4,
+  "durability": 900,
+  "speed": 8,
+  "damage": 7,
+  "stack": 1,
+  "category": "전투"
+ },
+ {
+  "id": "obsidian_pickaxe",
+  "name": "흑요석 곡괭이",
+  "tool": "pickaxe",
+  "tier": 5,
+  "durability": 1800,
+  "speed": 10,
+  "damage": 6,
+  "stack": 1,
+  "category": "도구"
+ },
+ {
+  "id": "obsidian_axe",
+  "name": "흑요석 도끼",
+  "tool": "axe",
+  "tier": 5,
+  "durability": 1800,
+  "speed": 10,
+  "damage": 7,
+  "stack": 1,
+  "category": "도구"
+ },
+ {
+  "id": "obsidian_shovel",
+  "name": "흑요석 삽",
+  "tool": "shovel",
+  "tier": 5,
+  "durability": 1800,
+  "speed": 10,
+  "damage": 3.5,
+  "stack": 1,
+  "category": "도구"
+ },
+ {
+  "id": "obsidian_hoe",
+  "name": "흑요석 괭이",
+  "tool": "hoe",
+  "tier": 5,
+  "durability": 1800,
+  "speed": 10,
+  "damage": 1,
+  "stack": 1,
+  "category": "도구"
+ },
+ {
+  "id": "obsidian_sword",
+  "name": "흑요석 검",
+  "tool": "sword",
+  "tier": 5,
+  "durability": 1800,
+  "speed": 10,
+  "damage": 8,
+  "stack": 1,
+  "category": "전투"
+ },
+ {
+  "id": "leather_helmet",
+  "name": "가죽 투구",
+  "armor": 1,
+  "armor_slot": 0,
+  "durability": 80,
+  "stack": 1,
+  "category": "전투"
+ },
+ {
+  "id": "leather_chestplate",
+  "name": "가죽 흉갑",
+  "armor": 3,
+  "armor_slot": 1,
+  "durability": 80,
+  "stack": 1,
+  "category": "전투"
+ },
+ {
+  "id": "leather_leggings",
+  "name": "가죽 각반",
+  "armor": 2,
+  "armor_slot": 2,
+  "durability": 80,
+  "stack": 1,
+  "category": "전투"
+ },
+ {
+  "id": "leather_boots",
+  "name": "가죽 장화",
+  "armor": 1,
+  "armor_slot": 3,
+  "durability": 80,
+  "stack": 1,
+  "category": "전투"
+ },
+ {
+  "id": "iron_helmet",
+  "name": "철 투구",
+  "armor": 2,
+  "armor_slot": 0,
+  "durability": 220,
+  "stack": 1,
+  "category": "전투"
+ },
+ {
+  "id": "iron_chestplate",
+  "name": "철 흉갑",
+  "armor": 6,
+  "armor_slot": 1,
+  "durability": 220,
+  "stack": 1,
+  "category": "전투"
+ },
+ {
+  "id": "iron_leggings",
+  "name": "철 각반",
+  "armor": 5,
+  "armor_slot": 2,
+  "durability": 220,
+  "stack": 1,
+  "category": "전투"
+ },
+ {
+  "id": "iron_boots",
+  "name": "철 장화",
+  "armor": 2,
+  "armor_slot": 3,
+  "durability": 220,
+  "stack": 1,
+  "category": "전투"
+ },
+ {
+  "id": "obsidian_helmet",
+  "name": "흑요석 투구",
+  "armor": 3,
+  "armor_slot": 0,
+  "durability": 700,
+  "stack": 1,
+  "category": "전투"
+ },
+ {
+  "id": "obsidian_chestplate",
+  "name": "흑요석 흉갑",
+  "armor": 8,
+  "armor_slot": 1,
+  "durability": 700,
+  "stack": 1,
+  "category": "전투"
+ },
+ {
+  "id": "obsidian_leggings",
+  "name": "흑요석 각반",
+  "armor": 6,
+  "armor_slot": 2,
+  "durability": 700,
+  "stack": 1,
+  "category": "전투"
+ },
+ {
+  "id": "obsidian_boots",
+  "name": "흑요석 장화",
+  "armor": 3,
+  "armor_slot": 3,
+  "durability": 700,
+  "stack": 1,
+  "category": "전투"
+ },
+ {
+  "id": "stick",
+  "name": "막대기",
+  "fuel": 5
+ },
+ {
+  "id": "coal",
+  "name": "석탄",
+  "fuel": 80
+ },
+ {
+  "id": "charcoal",
+  "name": "숯",
+  "fuel": 80
+ },
+ {
+  "id": "raw_iron",
+  "name": "철 원석"
+ },
+ {
+  "id": "raw_gold",
+  "name": "금 원석"
+ },
+ {
+  "id": "iron_ingot",
+  "name": "철 주괴"
+ },
+ {
+  "id": "gold_ingot",
+  "name": "금 주괴"
+ },
+ {
+  "id": "crystal",
+  "name": "수정"
+ },
+ {
+  "id": "ember_dust",
+  "name": "잿불 가루",
+  "fuel": 40
+ },
+ {
+  "id": "obsidian_shard",
+  "name": "흑요석 조각"
+ },
+ {
+  "id": "leather",
+  "name": "가죽"
+ },
+ {
+  "id": "feather",
+  "name": "깃털"
+ },
+ {
+  "id": "string",
+  "name": "실"
+ },
+ {
+  "id": "bone",
+  "name": "뼈"
+ },
+ {
+  "id": "shadow_essence",
+  "name": "그림자 정수"
+ },
+ {
+  "id": "slime_gel",
+  "name": "늪 점액"
+ },
+ {
+  "id": "wheat",
+  "name": "밀"
+ },
+ {
+  "id": "wheat_seeds",
+  "name": "밀 씨앗",
+  "places": "wheat_0",
+  "soil": "farmland"
+ },
+ {
+  "id": "yam",
+  "name": "고구마",
+  "food": 2,
+  "sat": 1,
+  "places": "yam_0",
+  "soil": "farmland"
+ },
+ {
+  "id": "baked_yam",
+  "name": "군고구마",
+  "food": 6,
+  "sat": 7
+ },
+ {
+  "id": "bread",
+  "name": "빵",
+  "food": 5,
+  "sat": 6
+ },
+ {
+  "id": "apple",
+  "name": "사과",
+  "food": 4,
+  "sat": 3
+ },
+ {
+  "id": "raw_pork",
+  "name": "생돼지고기",
+  "food": 2,
+  "sat": 1
+ },
+ {
+  "id": "cooked_pork",
+  "name": "구운 돼지고기",
+  "food": 8,
+  "sat": 10
+ },
+ {
+  "id": "raw_beef",
+  "name": "생소고기",
+  "food": 2,
+  "sat": 1
+ },
+ {
+  "id": "cooked_beef",
+  "name": "구운 소고기",
+  "food": 8,
+  "sat": 11
+ },
+ {
+  "id": "raw_chicken",
+  "name": "생닭고기",
+  "food": 2,
+  "sat": 1
+ },
+ {
+  "id": "cooked_chicken",
+  "name": "구운 닭고기",
+  "food": 6,
+  "sat": 7
+ },
+ {
+  "id": "raw_mutton",
+  "name": "생양고기",
+  "food": 2,
+  "sat": 1
+ },
+ {
+  "id": "cooked_mutton",
+  "name": "구운 양고기",
+  "food": 7,
+  "sat": 9
+ },
+ {
+  "id": "mushroom_stew",
+  "name": "버섯 스튜",
+  "food": 7,
+  "sat": 8,
+  "stack": 16
+ },
+ {
+  "id": "bucket",
+  "name": "양동이",
+  "stack": 16,
+  "category": "도구"
+ },
+ {
+  "id": "water_bucket",
+  "name": "물 양동이",
+  "stack": 1,
+  "category": "도구"
+ },
+ {
+  "id": "lava_bucket",
+  "name": "용암 양동이",
+  "stack": 1,
+  "category": "도구",
+  "fuel": 800
+ },
+ {
+  "id": "bow",
+  "name": "활",
+  "stack": 1,
+  "durability": 300,
+  "category": "전투",
+  "bow": true
+ },
+ {
+  "id": "arrow",
+  "name": "화살",
+  "category": "전투"
+ },
+ {
+  "id": "ember_orb",
+  "name": "잿불 구슬",
+  "category": "전투",
+  "throw": "ember"
+ },
+ {
+  "id": "edit_wand",
+  "name": "건축 지팡이",
+  "stack": 1,
+  "category": "도구",
+  "creative": true
+ },
+ {
+  "id": "healing_salve",
+  "name": "치유 연고",
+  "heal": 8,
+  "stack": 16
+ },
+ {
+  "id": "shears",
+  "name": "가위",
+  "stack": 1,
+  "durability": 200,
+  "tool": "shears",
+  "category": "도구"
+ },
+ {
+  "id": "piggy_charm",
+  "name": "선돼지 부적",
+  "stack": 1
+ }
+]

@@ -1,0 +1,32 @@
+{
+ "planks": [
+  "oak_planks",
+  "birch_planks",
+  "pine_planks"
+ ],
+ "logs": [
+  "oak_log",
+  "birch_log",
+  "pine_log"
+ ],
+ "stone": [
+  "cobble",
+  "deepstone"
+ ],
+ "coal": [
+  "coal",
+  "charcoal"
+ ],
+ "wool": [
+  "wool_white",
+  "wool_red",
+  "wool_orange",
+  "wool_yellow",
+  "wool_green",
+  "wool_blue",
+  "wool_purple",
+  "wool_black",
+  "wool_pink",
+  "wool_cyan"
+ ]
+}

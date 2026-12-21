@@ -1,0 +1,53 @@
+config_version=5
+
+[application]
+
+config/name="Obsidian Craft"
+config/name_localized={ "ko": "옵시디언 크래프트" }
+config/description="OBSIDIAN CRAFT BY 선돼지"
+config/version="0.1.0"
+run/main_scene="res://src/main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+config/icon="res://assets/icon.png"
+config/quit_on_go_back=false
+config/auto_accept_quit=false
+boot_splash/bg_color=Color(0.07, 0.05, 0.12, 1)
+boot_splash/image="res://assets/icon.png"
+boot_splash/fullsize=false
+
+[autoload]
+
+Settings="*res://src/core/settings.gd"
+Reg="*res://src/core/registry.gd"
+Sfx="*res://src/core/sfx.gd"
+Net="*res://src/net/net.gd"
+App="*res://src/core/app.gd"
+
+[debug]
+
+gdscript/warnings/integer_division=0
+gdscript/warnings/unused_parameter=0
+gdscript/warnings/shadowed_variable_base_class=0
+gdscript/warnings/narrowing_conversion=0
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[input_devices]
+
+pointing/emulate_mouse_from_touch=true
+pointing/emulate_touch_from_mouse=false
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+textures/canvas_textures/default_texture_filter=0
+anti_aliasing/quality/msaa_3d=0
+environment/defaults/default_clear_color=Color(0.07, 0.05, 0.12, 1)

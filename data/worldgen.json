@@ -1,0 +1,56 @@
+{
+ "trees": 1.0,
+ "caves": 1.0,
+ "height": 1.0,
+ "ores": [
+  {
+   "block": "coal_ore",
+   "min": 20,
+   "max": 110,
+   "veins": 14,
+   "size": 9
+  },
+  {
+   "block": "iron_ore",
+   "min": 6,
+   "max": 70,
+   "veins": 10,
+   "size": 6
+  },
+  {
+   "block": "gold_ore",
+   "min": 4,
+   "max": 32,
+   "veins": 4,
+   "size": 5
+  },
+  {
+   "block": "crystal_ore",
+   "min": 3,
+   "max": 18,
+   "veins": 3,
+   "size": 4
+  },
+  {
+   "block": "ember_ore",
+   "min": 3,
+   "max": 30,
+   "veins": 4,
+   "size": 5
+  },
+  {
+   "block": "gravel",
+   "min": 10,
+   "max": 80,
+   "veins": 3,
+   "size": 20
+  },
+  {
+   "block": "dirt",
+   "min": 30,
+   "max": 90,
+   "veins": 3,
+   "size": 20
+  }
+ ]
+}

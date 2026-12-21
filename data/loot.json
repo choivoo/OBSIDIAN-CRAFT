@@ -1,0 +1,365 @@
+{
+ "grass": [
+  {
+   "item": "wheat_seeds",
+   "min": 1,
+   "max": 1,
+   "chance": 0.15
+  }
+ ],
+ "wheat": [
+  {
+   "item": "wheat",
+   "min": 1,
+   "max": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "wheat_seeds",
+   "min": 1,
+   "max": 3,
+   "chance": 1.0
+  }
+ ],
+ "yam": [
+  {
+   "item": "yam",
+   "min": 2,
+   "max": 4,
+   "chance": 1.0
+  }
+ ],
+ "leaves_oak": [
+  {
+   "item": "oak_sapling",
+   "min": 1,
+   "max": 1,
+   "chance": 0.08
+  },
+  {
+   "item": "apple",
+   "min": 1,
+   "max": 1,
+   "chance": 0.05
+  },
+  {
+   "item": "stick",
+   "min": 1,
+   "max": 2,
+   "chance": 0.08
+  }
+ ],
+ "leaves_birch": [
+  {
+   "item": "birch_sapling",
+   "min": 1,
+   "max": 1,
+   "chance": 0.08
+  },
+  {
+   "item": "stick",
+   "min": 1,
+   "max": 2,
+   "chance": 0.08
+  }
+ ],
+ "leaves_pine": [
+  {
+   "item": "pine_sapling",
+   "min": 1,
+   "max": 1,
+   "chance": 0.08
+  },
+  {
+   "item": "stick",
+   "min": 1,
+   "max": 2,
+   "chance": 0.08
+  }
+ ],
+ "loot_chest_village": [
+  {
+   "item": "bread",
+   "min": 2,
+   "max": 5,
+   "chance": 0.9
+  },
+  {
+   "item": "wheat_seeds",
+   "min": 2,
+   "max": 6,
+   "chance": 0.6
+  },
+  {
+   "item": "yam",
+   "min": 1,
+   "max": 4,
+   "chance": 0.6
+  },
+  {
+   "item": "iron_ingot",
+   "min": 1,
+   "max": 3,
+   "chance": 0.5
+  },
+  {
+   "item": "apple",
+   "min": 1,
+   "max": 4,
+   "chance": 0.6
+  },
+  {
+   "item": "wool_white",
+   "min": 1,
+   "max": 4,
+   "chance": 0.4
+  },
+  {
+   "item": "iron_pickaxe",
+   "min": 1,
+   "max": 1,
+   "chance": 0.12
+  },
+  {
+   "item": "oak_sapling",
+   "min": 1,
+   "max": 3,
+   "chance": 0.4
+  }
+ ],
+ "loot_chest_ruin": [
+  {
+   "item": "raw_gold",
+   "min": 1,
+   "max": 4,
+   "chance": 0.6
+  },
+  {
+   "item": "crystal",
+   "min": 1,
+   "max": 2,
+   "chance": 0.35
+  },
+  {
+   "item": "obsidian_shard",
+   "min": 1,
+   "max": 4,
+   "chance": 0.5
+  },
+  {
+   "item": "bone",
+   "min": 1,
+   "max": 4,
+   "chance": 0.6
+  },
+  {
+   "item": "arrow",
+   "min": 3,
+   "max": 10,
+   "chance": 0.6
+  },
+  {
+   "item": "shadow_essence",
+   "min": 1,
+   "max": 2,
+   "chance": 0.4
+  },
+  {
+   "item": "bow",
+   "min": 1,
+   "max": 1,
+   "chance": 0.2
+  }
+ ],
+ "loot_chest_dungeon": [
+  {
+   "item": "iron_ingot",
+   "min": 2,
+   "max": 6,
+   "chance": 0.8
+  },
+  {
+   "item": "crystal",
+   "min": 1,
+   "max": 4,
+   "chance": 0.5
+  },
+  {
+   "item": "gold_ingot",
+   "min": 1,
+   "max": 4,
+   "chance": 0.6
+  },
+  {
+   "item": "ember_orb",
+   "min": 2,
+   "max": 6,
+   "chance": 0.5
+  },
+  {
+   "item": "healing_salve",
+   "min": 1,
+   "max": 3,
+   "chance": 0.5
+  },
+  {
+   "item": "obsidian_shard",
+   "min": 2,
+   "max": 6,
+   "chance": 0.5
+  },
+  {
+   "item": "piggy_charm",
+   "min": 1,
+   "max": 1,
+   "chance": 0.08
+  },
+  {
+   "item": "crystal_sword",
+   "min": 1,
+   "max": 1,
+   "chance": 0.08
+  }
+ ],
+ "pig": [
+  {
+   "item": "raw_pork",
+   "min": 1,
+   "max": 3,
+   "chance": 1.0
+  }
+ ],
+ "cow": [
+  {
+   "item": "raw_beef",
+   "min": 1,
+   "max": 3,
+   "chance": 1.0
+  },
+  {
+   "item": "leather",
+   "min": 0,
+   "max": 2,
+   "chance": 1.0
+  }
+ ],
+ "chicken": [
+  {
+   "item": "raw_chicken",
+   "min": 1,
+   "max": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "feather",
+   "min": 0,
+   "max": 2,
+   "chance": 1.0
+  }
+ ],
+ "sheep": [
+  {
+   "item": "raw_mutton",
+   "min": 1,
+   "max": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "wool_white",
+   "min": 1,
+   "max": 1,
+   "chance": 1.0
+  }
+ ],
+ "shade": [
+  {
+   "item": "shadow_essence",
+   "min": 1,
+   "max": 1,
+   "chance": 0.35
+  },
+  {
+   "item": "bone",
+   "min": 0,
+   "max": 2,
+   "chance": 1.0
+  }
+ ],
+ "crawler": [
+  {
+   "item": "string",
+   "min": 0,
+   "max": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "crystal",
+   "min": 1,
+   "max": 1,
+   "chance": 0.04
+  }
+ ],
+ "emberling": [
+  {
+   "item": "ember_dust",
+   "min": 1,
+   "max": 3,
+   "chance": 1.0
+  },
+  {
+   "item": "coal",
+   "min": 0,
+   "max": 1,
+   "chance": 1.0
+  }
+ ],
+ "bogling": [
+  {
+   "item": "slime_gel",
+   "min": 1,
+   "max": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "mud",
+   "min": 0,
+   "max": 1,
+   "chance": 1.0
+  }
+ ],
+ "golem": [
+  {
+   "item": "obsidian",
+   "min": 3,
+   "max": 6,
+   "chance": 1.0
+  },
+  {
+   "item": "obsidian_shard",
+   "min": 3,
+   "max": 8,
+   "chance": 1.0
+  },
+  {
+   "item": "crystal",
+   "min": 1,
+   "max": 3,
+   "chance": 1.0
+  }
+ ],
+ "sunpig": [
+  {
+   "item": "piggy_charm",
+   "min": 1,
+   "max": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "gold_ingot",
+   "min": 1,
+   "max": 3,
+   "chance": 1.0
+  }
+ ],
+ "villager": []
+}

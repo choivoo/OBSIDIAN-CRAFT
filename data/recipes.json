@@ -1,0 +1,1004 @@
+[
+ {
+  "id": "oak_planks",
+  "out": "oak_planks",
+  "count": 4,
+  "in": {
+   "oak_log": 1
+  },
+  "station": "hand"
+ },
+ {
+  "id": "oak_slab",
+  "out": "oak_slab",
+  "count": 6,
+  "in": {
+   "oak_planks": 3
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "birch_planks",
+  "out": "birch_planks",
+  "count": 4,
+  "in": {
+   "birch_log": 1
+  },
+  "station": "hand"
+ },
+ {
+  "id": "birch_slab",
+  "out": "birch_slab",
+  "count": 6,
+  "in": {
+   "birch_planks": 3
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "pine_planks",
+  "out": "pine_planks",
+  "count": 4,
+  "in": {
+   "pine_log": 1
+  },
+  "station": "hand"
+ },
+ {
+  "id": "pine_slab",
+  "out": "pine_slab",
+  "count": 6,
+  "in": {
+   "pine_planks": 3
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "stick",
+  "out": "stick",
+  "count": 4,
+  "in": {
+   "#planks": 2
+  },
+  "station": "hand"
+ },
+ {
+  "id": "workbench",
+  "out": "workbench",
+  "count": 1,
+  "in": {
+   "#planks": 4
+  },
+  "station": "hand"
+ },
+ {
+  "id": "torch",
+  "out": "torch",
+  "count": 4,
+  "in": {
+   "stick": 1,
+   "#coal": 1
+  },
+  "station": "hand"
+ },
+ {
+  "id": "furnace",
+  "out": "furnace",
+  "count": 1,
+  "in": {
+   "#stone": 8
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "chest",
+  "out": "chest",
+  "count": 1,
+  "in": {
+   "#planks": 8
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "door_x",
+  "out": "door_x",
+  "count": 2,
+  "in": {
+   "#planks": 6
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "vine_ladder",
+  "out": "vine_ladder",
+  "count": 3,
+  "in": {
+   "stick": 7
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "bed",
+  "out": "bed",
+  "count": 1,
+  "in": {
+   "#wool": 3,
+   "#planks": 3
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "lantern",
+  "out": "lantern",
+  "count": 1,
+  "in": {
+   "iron_ingot": 1,
+   "torch": 1,
+   "glass": 1
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "bookshelf",
+  "out": "bookshelf",
+  "count": 1,
+  "in": {
+   "#planks": 6,
+   "leather": 3
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "warpstone",
+  "out": "warpstone",
+  "count": 1,
+  "in": {
+   "obsidian": 4,
+   "crystal": 1,
+   "shadow_essence": 2
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "stone_slab",
+  "out": "stone_slab",
+  "count": 6,
+  "in": {
+   "stone_bricks": 3
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "cobble_slab",
+  "out": "cobble_slab",
+  "count": 6,
+  "in": {
+   "cobble": 3
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "wood_pickaxe",
+  "out": "wood_pickaxe",
+  "count": 1,
+  "in": {
+   "#planks": 3,
+   "stick": 2
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "wood_axe",
+  "out": "wood_axe",
+  "count": 1,
+  "in": {
+   "#planks": 3,
+   "stick": 2
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "wood_shovel",
+  "out": "wood_shovel",
+  "count": 1,
+  "in": {
+   "#planks": 1,
+   "stick": 2
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "wood_hoe",
+  "out": "wood_hoe",
+  "count": 1,
+  "in": {
+   "#planks": 2,
+   "stick": 2
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "wood_sword",
+  "out": "wood_sword",
+  "count": 1,
+  "in": {
+   "#planks": 2,
+   "stick": 1
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "stone_pickaxe",
+  "out": "stone_pickaxe",
+  "count": 1,
+  "in": {
+   "#stone": 3,
+   "stick": 2
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "stone_axe",
+  "out": "stone_axe",
+  "count": 1,
+  "in": {
+   "#stone": 3,
+   "stick": 2
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "stone_shovel",
+  "out": "stone_shovel",
+  "count": 1,
+  "in": {
+   "#stone": 1,
+   "stick": 2
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "stone_hoe",
+  "out": "stone_hoe",
+  "count": 1,
+  "in": {
+   "#stone": 2,
+   "stick": 2
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "stone_sword",
+  "out": "stone_sword",
+  "count": 1,
+  "in": {
+   "#stone": 2,
+   "stick": 1
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "iron_pickaxe",
+  "out": "iron_pickaxe",
+  "count": 1,
+  "in": {
+   "iron_ingot": 3,
+   "stick": 2
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "iron_axe",
+  "out": "iron_axe",
+  "count": 1,
+  "in": {
+   "iron_ingot": 3,
+   "stick": 2
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "iron_shovel",
+  "out": "iron_shovel",
+  "count": 1,
+  "in": {
+   "iron_ingot": 1,
+   "stick": 2
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "iron_hoe",
+  "out": "iron_hoe",
+  "count": 1,
+  "in": {
+   "iron_ingot": 2,
+   "stick": 2
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "iron_sword",
+  "out": "iron_sword",
+  "count": 1,
+  "in": {
+   "iron_ingot": 2,
+   "stick": 1
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "crystal_pickaxe",
+  "out": "crystal_pickaxe",
+  "count": 1,
+  "in": {
+   "crystal": 3,
+   "stick": 2
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "crystal_axe",
+  "out": "crystal_axe",
+  "count": 1,
+  "in": {
+   "crystal": 3,
+   "stick": 2
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "crystal_shovel",
+  "out": "crystal_shovel",
+  "count": 1,
+  "in": {
+   "crystal": 1,
+   "stick": 2
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "crystal_hoe",
+  "out": "crystal_hoe",
+  "count": 1,
+  "in": {
+   "crystal": 2,
+   "stick": 2
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "crystal_sword",
+  "out": "crystal_sword",
+  "count": 1,
+  "in": {
+   "crystal": 2,
+   "stick": 1
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "obsidian_pickaxe",
+  "out": "obsidian_pickaxe",
+  "count": 1,
+  "in": {
+   "obsidian_shard": 3,
+   "stick": 2,
+   "crystal": 1
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "obsidian_axe",
+  "out": "obsidian_axe",
+  "count": 1,
+  "in": {
+   "obsidian_shard": 3,
+   "stick": 2,
+   "crystal": 1
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "obsidian_shovel",
+  "out": "obsidian_shovel",
+  "count": 1,
+  "in": {
+   "obsidian_shard": 1,
+   "stick": 2,
+   "crystal": 1
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "obsidian_hoe",
+  "out": "obsidian_hoe",
+  "count": 1,
+  "in": {
+   "obsidian_shard": 2,
+   "stick": 2,
+   "crystal": 1
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "obsidian_sword",
+  "out": "obsidian_sword",
+  "count": 1,
+  "in": {
+   "obsidian_shard": 2,
+   "stick": 1,
+   "crystal": 1
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "leather_helmet",
+  "out": "leather_helmet",
+  "count": 1,
+  "in": {
+   "leather": 5
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "leather_chestplate",
+  "out": "leather_chestplate",
+  "count": 1,
+  "in": {
+   "leather": 8
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "leather_leggings",
+  "out": "leather_leggings",
+  "count": 1,
+  "in": {
+   "leather": 7
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "leather_boots",
+  "out": "leather_boots",
+  "count": 1,
+  "in": {
+   "leather": 4
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "iron_helmet",
+  "out": "iron_helmet",
+  "count": 1,
+  "in": {
+   "iron_ingot": 5
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "iron_chestplate",
+  "out": "iron_chestplate",
+  "count": 1,
+  "in": {
+   "iron_ingot": 8
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "iron_leggings",
+  "out": "iron_leggings",
+  "count": 1,
+  "in": {
+   "iron_ingot": 7
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "iron_boots",
+  "out": "iron_boots",
+  "count": 1,
+  "in": {
+   "iron_ingot": 4
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "obsidian_helmet",
+  "out": "obsidian_helmet",
+  "count": 1,
+  "in": {
+   "obsidian_shard": 5
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "obsidian_chestplate",
+  "out": "obsidian_chestplate",
+  "count": 1,
+  "in": {
+   "obsidian_shard": 8
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "obsidian_leggings",
+  "out": "obsidian_leggings",
+  "count": 1,
+  "in": {
+   "obsidian_shard": 7
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "obsidian_boots",
+  "out": "obsidian_boots",
+  "count": 1,
+  "in": {
+   "obsidian_shard": 4
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "obsidian_shard",
+  "out": "obsidian_shard",
+  "count": 4,
+  "in": {
+   "obsidian": 1
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "obsidian_bricks",
+  "out": "obsidian_bricks",
+  "count": 4,
+  "in": {
+   "obsidian": 4
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "stone_bricks",
+  "out": "stone_bricks",
+  "count": 4,
+  "in": {
+   "stone": 4
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "deep_bricks",
+  "out": "deep_bricks",
+  "count": 4,
+  "in": {
+   "deepstone": 4
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "mossy_bricks",
+  "out": "mossy_bricks",
+  "count": 1,
+  "in": {
+   "stone_bricks": 1,
+   "moss": 1
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "bricks",
+  "out": "bricks",
+  "count": 1,
+  "in": {
+   "clay": 4
+  },
+  "station": "furnace",
+  "time": 10
+ },
+ {
+  "id": "bow",
+  "out": "bow",
+  "count": 1,
+  "in": {
+   "stick": 3,
+   "string": 3
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "arrow",
+  "out": "arrow",
+  "count": 4,
+  "in": {
+   "stick": 1,
+   "feather": 1,
+   "#stone": 1
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "ember_orb",
+  "out": "ember_orb",
+  "count": 2,
+  "in": {
+   "ember_dust": 2,
+   "coal": 1
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "bucket",
+  "out": "bucket",
+  "count": 1,
+  "in": {
+   "iron_ingot": 3
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "shears",
+  "out": "shears",
+  "count": 1,
+  "in": {
+   "iron_ingot": 2
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "bread",
+  "out": "bread",
+  "count": 1,
+  "in": {
+   "wheat": 3
+  },
+  "station": "hand"
+ },
+ {
+  "id": "mushroom_stew",
+  "out": "mushroom_stew",
+  "count": 1,
+  "in": {
+   "mushroom": 3
+  },
+  "station": "hand"
+ },
+ {
+  "id": "healing_salve",
+  "out": "healing_salve",
+  "count": 1,
+  "in": {
+   "glowshroom": 2,
+   "slime_gel": 1
+  },
+  "station": "hand"
+ },
+ {
+  "id": "wool_white",
+  "out": "wool_white",
+  "count": 1,
+  "in": {
+   "string": 4
+  },
+  "station": "hand"
+ },
+ {
+  "id": "sandstone",
+  "out": "sandstone",
+  "count": 1,
+  "in": {
+   "sand": 4
+  },
+  "station": "hand"
+ },
+ {
+  "id": "path",
+  "out": "path",
+  "count": 1,
+  "in": {
+   "dirt": 1,
+   "gravel": 1
+  },
+  "station": "hand"
+ },
+ {
+  "id": "coal_block",
+  "out": "coal_block",
+  "count": 1,
+  "in": {
+   "coal": 9
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "coal",
+  "out": "coal",
+  "count": 9,
+  "in": {
+   "coal_block": 1
+  },
+  "station": "hand"
+ },
+ {
+  "id": "iron_block",
+  "out": "iron_block",
+  "count": 1,
+  "in": {
+   "iron_ingot": 9
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "iron_ingot",
+  "out": "iron_ingot",
+  "count": 9,
+  "in": {
+   "iron_block": 1
+  },
+  "station": "hand"
+ },
+ {
+  "id": "gold_block",
+  "out": "gold_block",
+  "count": 1,
+  "in": {
+   "gold_ingot": 9
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "gold_ingot",
+  "out": "gold_ingot",
+  "count": 9,
+  "in": {
+   "gold_block": 1
+  },
+  "station": "hand"
+ },
+ {
+  "id": "crystal_block",
+  "out": "crystal_block",
+  "count": 1,
+  "in": {
+   "crystal": 9
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "crystal",
+  "out": "crystal",
+  "count": 9,
+  "in": {
+   "crystal_block": 1
+  },
+  "station": "hand"
+ },
+ {
+  "id": "ember_block",
+  "out": "ember_block",
+  "count": 1,
+  "in": {
+   "ember_dust": 9
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "ember_dust",
+  "out": "ember_dust",
+  "count": 9,
+  "in": {
+   "ember_block": 1
+  },
+  "station": "hand"
+ },
+ {
+  "id": "wool_red",
+  "out": "wool_red",
+  "count": 4,
+  "in": {
+   "wool_white": 4,
+   "flower_red": 1
+  },
+  "station": "hand"
+ },
+ {
+  "id": "wool_yellow",
+  "out": "wool_yellow",
+  "count": 4,
+  "in": {
+   "wool_white": 4,
+   "flower_yellow": 1
+  },
+  "station": "hand"
+ },
+ {
+  "id": "wool_blue",
+  "out": "wool_blue",
+  "count": 4,
+  "in": {
+   "wool_white": 4,
+   "flower_blue": 1
+  },
+  "station": "hand"
+ },
+ {
+  "id": "wool_green",
+  "out": "wool_green",
+  "count": 4,
+  "in": {
+   "wool_white": 4,
+   "cactus": 1
+  },
+  "station": "hand"
+ },
+ {
+  "id": "wool_black",
+  "out": "wool_black",
+  "count": 4,
+  "in": {
+   "wool_white": 4,
+   "coal": 1
+  },
+  "station": "hand"
+ },
+ {
+  "id": "wool_orange",
+  "out": "wool_orange",
+  "count": 4,
+  "in": {
+   "wool_white": 4,
+   "ember_dust": 1
+  },
+  "station": "hand"
+ },
+ {
+  "id": "wool_purple",
+  "out": "wool_purple",
+  "count": 4,
+  "in": {
+   "wool_white": 4,
+   "shadow_essence": 1
+  },
+  "station": "hand"
+ },
+ {
+  "id": "wool_pink",
+  "out": "wool_pink",
+  "count": 2,
+  "in": {
+   "wool_white": 1,
+   "wool_red": 1
+  },
+  "station": "hand"
+ },
+ {
+  "id": "wool_cyan",
+  "out": "wool_cyan",
+  "count": 2,
+  "in": {
+   "wool_blue": 1,
+   "wool_green": 1
+  },
+  "station": "hand"
+ },
+ {
+  "id": "piggy_charm",
+  "out": "piggy_charm",
+  "count": 1,
+  "in": {
+   "gold_ingot": 8,
+   "apple": 1
+  },
+  "station": "workbench"
+ },
+ {
+  "id": "iron_ingot_93",
+  "out": "iron_ingot",
+  "count": 1,
+  "in": {
+   "raw_iron": 1
+  },
+  "station": "furnace",
+  "time": 8,
+  "xp": 0.7
+ },
+ {
+  "id": "gold_ingot_94",
+  "out": "gold_ingot",
+  "count": 1,
+  "in": {
+   "raw_gold": 1
+  },
+  "station": "furnace",
+  "time": 8,
+  "xp": 1
+ },
+ {
+  "id": "stone",
+  "out": "stone",
+  "count": 1,
+  "in": {
+   "cobble": 1
+  },
+  "station": "furnace",
+  "time": 8,
+  "xp": 0.1
+ },
+ {
+  "id": "glass",
+  "out": "glass",
+  "count": 1,
+  "in": {
+   "sand": 1
+  },
+  "station": "furnace",
+  "time": 8,
+  "xp": 0.1
+ },
+ {
+  "id": "charcoal",
+  "out": "charcoal",
+  "count": 1,
+  "in": {
+   "#logs": 1
+  },
+  "station": "furnace",
+  "time": 8,
+  "xp": 0.2
+ },
+ {
+  "id": "cooked_pork",
+  "out": "cooked_pork",
+  "count": 1,
+  "in": {
+   "raw_pork": 1
+  },
+  "station": "furnace",
+  "time": 8,
+  "xp": 0.4
+ },
+ {
+  "id": "cooked_beef",
+  "out": "cooked_beef",
+  "count": 1,
+  "in": {
+   "raw_beef": 1
+  },
+  "station": "furnace",
+  "time": 8,
+  "xp": 0.4
+ },
+ {
+  "id": "cooked_chicken",
+  "out": "cooked_chicken",
+  "count": 1,
+  "in": {
+   "raw_chicken": 1
+  },
+  "station": "furnace",
+  "time": 8,
+  "xp": 0.4
+ },
+ {
+  "id": "cooked_mutton",
+  "out": "cooked_mutton",
+  "count": 1,
+  "in": {
+   "raw_mutton": 1
+  },
+  "station": "furnace",
+  "time": 8,
+  "xp": 0.4
+ },
+ {
+  "id": "baked_yam",
+  "out": "baked_yam",
+  "count": 1,
+  "in": {
+   "yam": 1
+  },
+  "station": "furnace",
+  "time": 8,
+  "xp": 0.4
+ }
+]
