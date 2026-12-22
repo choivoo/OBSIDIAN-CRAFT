@@ -53,6 +53,9 @@ jobs:
           mkdir -p build/emulator && mv build/android/obsidian-craft.apk /tmp/real.apk
           tools/build.sh android && mv build/android/obsidian-craft.apk build/emulator/test.apk
           mv /tmp/real.apk build/android/obsidian-craft.apk && cp /tmp/presets.cfg export_presets.cfg
+      - name: Play the exported Linux build (three runs, must exit cleanly)
+        run: |
+          for i in 1 2 3; do xvfb-run -a -s "-screen 0 1280x720x24" build/linux/obsidian-craft.x86_64 --rendering-driver opengl3 --audio-driver Dummy -- --smoke=/tmp/smoke$i.png; done
       - name: Verify APK
         run: |
           bt=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
@@ -123,10 +126,10 @@ jobs:
         run: |
           $exe = (Resolve-Path artifact/build/windows/ObsidianCraft.exe).Path; $o = "$PWD/out"; mkdir $o | Out-Null; $bad = 0
           $p = Start-Process $exe -PassThru -ArgumentList "--log-file $o/solo.log --audio-driver Dummy -- --smoke=$o/solo.png"
-          if (-not $p.WaitForExit(150000)) { $p.Kill(); $bad = 1 }
+          if (-not $p.WaitForExit(150000)) { $p.Kill(); $bad = 1 } elseif ($p.ExitCode -ne 0) { "exit code $($p.ExitCode)"; $bad = 1 }
           $s = Start-Process $exe -PassThru -ArgumentList "--headless --log-file $o/server.log -- --server --world=ci --port=25991"; Start-Sleep 8
           $c = Start-Process $exe -PassThru -ArgumentList "--log-file $o/join.log --audio-driver Dummy -- --join=127.0.0.1:25991 --smoke=$o/join.png"
-          if (-not $c.WaitForExit(150000)) { $c.Kill(); $bad = 1 }
+          if (-not $c.WaitForExit(150000)) { $c.Kill(); $bad = 1 } elseif ($c.ExitCode -ne 0) { "exit code $($c.ExitCode)"; $bad = 1 }
           $s.Kill()
           foreach ($f in "solo", "server", "join") { "--- $f"; Get-Content "$o/$f.log" -Encoding utf8 | Select-Object -Last 15 }
           foreach ($f in "solo", "join") { if (-not (Select-String "smoke ok" "$o/$f.log" -Quiet)) { $bad = 1 }; if (Select-String "SCRIPT ERROR|SHADER ERROR" "$o/$f.log" -Quiet) { $bad = 1 } }
