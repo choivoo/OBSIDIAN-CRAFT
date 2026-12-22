@@ -12,11 +12,24 @@ def load(rest=True):
 def stills(): load(); import render_generator as R; R.turnaround(); R.beauty()
 def inspect(): load(); import render_generator as R; R.wireframe(); R.materials(); R.expressions()
 def frames(i, n): load(False); import render_generator as R; R.frames(int(i), int(n))
+def beauty(): load(); import render_generator as R; R.beauty()
 def animate(n=2):
-    import render_generator as R, glob
+    import glob
     for f in glob.glob(os.path.join(C.OUT, "frames", "f_*.png")): os.remove(f)
-    p = [subprocess.Popen([sys.executable, __file__, "frames", str(i), str(n)]) for i in range(n)]
-    if any(q.wait() for q in p): raise SystemExit("frame worker failed")
+    resume(n)
+def resume(n=2):
+    """Render missing frames. Workers handle short batches: software Vulkan can segfault in long-running processes."""
+    import render_generator as R, glob
+    from PIL import Image
+    total = sum(len(range(0, q[1], 2)) for q in R.SEQ); have = lambda: glob.glob(os.path.join(C.OUT, "frames", "f_*.png")); stuck = 0
+    while len(have()) < total:
+        before = len(have()); p = [subprocess.Popen([sys.executable, __file__, "frames", str(i), str(n)]) for i in range(n)]; rc = [q.wait() for q in p]
+        if any(rc): print("[animate] worker exit codes", rc, "- resuming", flush=True)
+        for f in have():
+            try: Image.open(f).load()
+            except Exception: os.remove(f)          # truncated by a crash
+        stuck = stuck+1 if len(have()) <= before else 0
+        if stuck >= 3: raise SystemExit("no progress rendering frames")
     R.encode()
 def export():
     """Exports use a temporary, modifier-applied state; the .blend on disk stays fully editable."""

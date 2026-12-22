@@ -41,7 +41,7 @@ def beauty():
     AG.activate("Presentation"); s = bpy.context.scene; s.frame_set(50); s.eevee.taa_render_samples = 32; nt = s.world.node_tree; bg = nt.nodes["Background"]; old = tuple(bg.inputs[0].default_value)
     tc = nt.nodes.new("ShaderNodeTexCoord"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); r = nt.nodes.new("ShaderNodeValToRGB"); nt.links.new(tc.outputs["Window"], sp.inputs[0]); nt.links.new(sp.outputs["Y"], r.inputs[0]); l = nt.links.new(r.outputs[0], bg.inputs[0])
     e = r.color_ramp.elements; e[0].color = C.srgb("#aeb6d6"); e[1].color = C.srgb("#edf0f7"); e[1].position = .75
-    shot("preview_beauty.png", az=-16, el=4, target=(0, 0, .885), lens=85, dist=5.4, res=(1200, 1700)); nt.links.remove(l); bg.inputs[0].default_value = old; s.eevee.taa_render_samples = 16; AG.rest(); s.frame_set(1)
+    shot("preview_beauty.png", az=-16, el=4, target=(-.05, 0, .885), lens=108, dist=5.4, res=(1200, 1700)); nt.links.remove(l); bg.inputs[0].default_value = old; s.eevee.taa_render_samples = 16; AG.rest(); s.frame_set(1)
 def wireframe():
     m = bpy.data.materials.new("INSPECT_Wire"); nt = m.node_tree; nt.nodes.clear(); o = nt.nodes.new("ShaderNodeOutputMaterial"); e = nt.nodes.new("ShaderNodeEmission"); w = nt.nodes.new("ShaderNodeWireframe"); w.use_pixel_size = True; w.inputs[0].default_value = .9; x = nt.nodes.new("ShaderNodeMix"); x.data_type = "RGBA"; x.inputs[6].default_value = C.srgb("#dfe3ea"); x.inputs[7].default_value = C.srgb("#26304f"); nt.links.new(w.outputs[0], x.inputs[0]); nt.links.new(x.outputs[2], e.inputs[0]); nt.links.new(e.outputs[0], o.inputs[0])
     mods = [q for ob in bpy.data.objects if ob.type == "MESH" for q in ob.modifiers if q.type in ("SOLIDIFY", "SUBSURF")]
@@ -69,12 +69,13 @@ SEQ = [("Idle", 72, dict(az=0)), ("Blink", 48, dict(az=20, target=(0, 0, 1.56), 
 def frames(part, parts, step=2):
     """Render every `step`-th frame ("on twos"); split over worker processes."""
     import animation_generator as AG
-    s = bpy.context.scene; s.eevee.taa_render_samples = 8; s.render.use_persistent_data = True; d = os.path.join(C.OUT, "frames"); os.makedirs(d, exist_ok=True); i = 0
+    s = bpy.context.scene; s.eevee.taa_render_samples = 8; s.render.use_persistent_data = True; d = os.path.join(C.OUT, "frames"); os.makedirs(d, exist_ok=True); i = done = 0
     for name, n, k in SEQ:
         AG.activate(name); L = AG.CLIPS[name][1]
         for f in range(0, n, step):
             p = os.path.join(d, f"f_{i:04d}.png")
-            if i % parts == part and not os.path.exists(p): s.frame_set(1+f % L); shot(p, **{"res": (480, 720), "target": (0, 0, .90), "ortho": 2.0, **k})
+            if i % parts == part and not os.path.exists(p): s.frame_set(1+f % L); shot(p, **{"res": (480, 720), "target": (0, 0, .90), "ortho": 2.0, **k}); done += 1
+            if done >= 24: return
             i += 1
 def encode(step=2):
     d = os.path.join(C.OUT, "frames"); out = os.path.join(C.OUT, "animation_preview.mp4"); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(C.FPS//step), "-i", os.path.join(d, "f_%04d.png"), "-r", str(C.FPS), "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], check=True)

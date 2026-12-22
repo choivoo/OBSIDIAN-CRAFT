@@ -1,0 +1,46 @@
+{
+ "sheet_px": [
+  1344,
+  756
+ ],
+ "metres_per_px": 0.0029411764705882353,
+ "height_m": 1.75,
+ "head_to_body": 6.61,
+ "front_extent_px": [
+  36,
+  289
+ ],
+ "face": {
+  "eye_line_rel_chin": 0.0975,
+  "eye_spacing": 0.085,
+  "mouth_rel_chin": 0.0357
+ },
+ "palette": {
+  "skin": "#fde9de",
+  "hair": "#454c74",
+  "white": "#f6f6fa",
+  "navy": "#3c3c66",
+  "lining": "#5c6695",
+  "shirt": "#383744",
+  "pants": "#3b3a46",
+  "leather": "#51464e",
+  "cuff": "#46424e",
+  "metal": "#c3c4ca",
+  "boot": "#bcbcc3",
+  "trim": "#b4b3b8",
+  "crystal": "#93a8ff",
+  "violet": "#6f6bb8",
+  "lash": "#1f1c30",
+  "mouth": "#8c3f49",
+  "teeth": "#ffffff",
+  "outline": "#1d1b2b"
+ },
+ "ambiguities": [
+  "Left/right profile eyes are drawn grey/teal; the violet-blue of the front and portraits is used.",
+  "Hair is untinted in profiles but violet-tipped in portraits; portraits win.",
+  "The left upper arm under the cape is never visible; mirrored from the right sleeve without emblem.",
+  "Pouch count/shape differs between front and back views; one pouch per hip is modelled.",
+  "Finger ring / choker prop (sheet, right column) is not worn in any full-body view; interpreted as wrist cuff motif, not added.",
+  "Inner thigh and underside of the coat are not shown; lining colour from the visible inner panels is used."
+ ]
+}
