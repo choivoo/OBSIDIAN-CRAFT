@@ -1459,7 +1459,7 @@ func command(p: PState, a: PackedStringArray) -> void:
 			else: store.meta.ops.append(q.uuid)
 			to(q, ["op", is_op(q)])
 			announce("%s님 관리자 권한: %s" % [q.name, "부여" if is_op(q) else "해제"])
-		"이어받기", "claim":                             # move a 0.2 player's saved data to their new identity
+		"이어받기", "claim":                             # move saved data to a new identity; never operator rights, names can be imitated
 			var q := find(arg)
 			if q == null: return say(p, "사용법: /이어받기 이름 (접속 중인 플레이어)")
 			for id: String in saved_players:
@@ -1468,7 +1468,6 @@ func command(p: PState, a: PackedStringArray) -> void:
 					saved_players[q.uuid] = saved_players[id]
 					saved_players.erase(id)
 					for be: Dictionary in block_ents.values(): if be.get("owner", "") == id: be.owner = q.uuid
-					if store.meta.ops.has(id): store.meta.ops.append(q.uuid)
 					for e: Mobs.Ent in mobs.list.values(): if e.owner == id: e.owner = q.uuid
 					q.uuid = "claimed"                      # so that leaving does not overwrite the restored data
 					kick_cb.call(pid, "이전 기록을 이어받았습니다. 다시 접속하세요.")

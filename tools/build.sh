@@ -23,6 +23,6 @@ R=0
 for t in "${T[@]}"; do
   X=(); [ $t = aab ] && X=(--install-android-build-template)       # Gradle project for store bundles, git-ignored android/
   rm -f "${O[$t]}"; $G --headless --path . "${X[@]}" --export-release "${P[$t]}" "${O[$t]}" > "build/$t.log" 2>&1
-  if [ -s "${O[$t]}" ]; then echo "OK   $t $(du -h "${O[$t]}" | cut -f1)"; else echo "FAIL $t (build/$t.log)"; tail -15 "build/$t.log"; R=1; fi
+  if [ -s "${O[$t]}" ]; then echo "OK   $t $(du -h "${O[$t]}" | cut -f1)"; else echo "FAIL $t (build/$t.log)"; grep -A12 -m1 "What went wrong" "build/$t.log"; tail -15 "build/$t.log"; R=1; fi
 done
 exit $R

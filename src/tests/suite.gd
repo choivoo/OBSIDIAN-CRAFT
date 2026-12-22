@@ -849,6 +849,23 @@ func test_use_rate_limit() -> void:
 	for i in 9: sv.handle(p.pid, ["use", f + Vector3i(i % 3, 0, i / 3), Vector3i.UP, Vector3(f) + Vector3(.5, 1, .5)])
 	eq(n.call(), 4, "한꺼번에 온 요청은 4개까지")
 
+func test_claim_old_player() -> void:
+	open_world({"type": "flat"})
+	sv.kick_cb = func(pid: int, _r: String) -> void: sv.leave(pid)
+	var q := sv.join(7, "old_id", "친구", {}, 2)
+	Inv.add(q.inv, Inv.make("iron_ingot", 9))
+	sv.store.meta.ops.append("old_id")
+	sv.leave(7)
+	q = sv.join(8, "new_id", "친구", {}, 2)
+	eq(q.inv.count(null), 36, "새 신원은 빈손")
+	sv.handle(8, ["chat", "/이어받기 친구"])
+	ok(sv.players.has(8), "관리자가 아니면 거부")
+	sv.handle(1, ["chat", "/이어받기 친구"])
+	ok(not sv.players.has(8) and not sv.saved_players.has("old_id") and not sv.saved_players.has("claimed"), "옮기고 재접속 요청")
+	q = sv.join(9, "new_id", "친구", {}, 2)
+	eq(q.inv[0].n if q.inv[0] != null else 0, 9, "인벤토리 이어받기")
+	ok(not sv.is_op(q), "관리자 권한은 옮기지 않음")
+
 func test_skins() -> void:
 	var c := SkinEditor.clean({"skin": "zzz", "hair": 5, "style": "../x", "extra": "pig", "junk": "a".repeat(9999)})
 	eq(c.skin, "d8a880", "잘못된 색")
