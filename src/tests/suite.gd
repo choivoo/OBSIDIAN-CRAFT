@@ -78,7 +78,7 @@ func wait_area(c: Vector3, r := 1) -> bool:
 func run(secs: float) -> void:
 	for i in ceili(secs / GameServer.TICK): sv.tick(); if i % 10 == 0: sv.world.pump(.5)
 func yield_() -> void: await get_tree().process_frame       # lets deferred support checks run
-func do(msg: Array, q := p) -> void: q.use_cd = 0; q.attack_cd = 0; sv.handle(q.pid, msg)
+func do(msg: Array, q := p) -> void: q.use_cd = 0; q.use_credit = 4; q.attack_cd = 0; sv.handle(q.pid, msg)
 func put(v: Vector3i, id: String, st := 0) -> void: sv.world.set_block(v.x, v.y, v.z, Reg.with_state(Reg.bid(id), st))
 func at(v: Vector3i) -> String: return Reg.bname(sv.world.get_blockv(v))
 func hold(id: String, n := 1, q := p) -> void: q.sel = 0; q.inv[0] = Inv.make(id, n) if id != "" else null
@@ -832,6 +832,22 @@ func test_survival_sources() -> void:
 				for d: Dictionary in Reg.block_drops(Reg.bid(id), t, r, 0, silk): got = got or d.id == id
 		if not got and not Reg.recipes.any(func(q: Dictionary) -> bool: return q.out == id): bad.append(id)
 	ok(n > 100 and bad.is_empty(), "채집할 수 없는 자연 블록 (%d종 검사): %s" % [n, bad])
+
+## Bunched packets are accepted, flooding is not.
+func test_use_rate_limit() -> void:
+	open_world({"type": "flat"})
+	p.mode = "creative"
+	p.inv[0] = Inv.make("stone", 64)
+	p.sel = 0
+	var f := Vector3i(p.pos.floor()) + Vector3i(2, -1, -2)
+	var n := func() -> int:
+		var c := 0
+		for i in 9: if at(f + Vector3i(i % 3, 1, i / 3)) == "stone": c += 1
+		return c
+	for i in 20: sv.tick()
+	for i in 9: sv.world.set_block(f.x + i % 3, f.y + 1, f.z + i / 3, 0)
+	for i in 9: sv.handle(p.pid, ["use", f + Vector3i(i % 3, 0, i / 3), Vector3i.UP, Vector3(f) + Vector3(.5, 1, .5)])
+	eq(n.call(), 4, "한꺼번에 온 요청은 4개까지")
 
 func test_skins() -> void:
 	var c := SkinEditor.clean({"skin": "zzz", "hair": 5, "style": "../x", "extra": "pig", "junk": "a".repeat(9999)})
