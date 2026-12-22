@@ -34,13 +34,23 @@ func ui(n := "click", vol := 0.0) -> void:
 	_flat[_fi].stream = s
 	_flat[_fi].volume_db = vol
 	_flat[_fi].play()
-func at(n: String, pos: Vector3, pitch := 1.0) -> void:
+## Jukebox: 0 = silence, 1 / 2 = track.
+func play_music(i: int) -> void:
+	if _flat.is_empty(): return
+	_music.stop()
+	_music_wait = 90.0
+	if i > 0:
+		_music.stream = stream(["music_day", "music_night"][i - 1])
+		_music.volume_db = linear_to_db(maxf(.15, float(Settings.g("music"))))
+		_music.play()
+func note(pos: Vector3, i: int) -> void: at("note", pos, pow(2.0, (i - 12) / 12.0), true)
+func at(n: String, pos: Vector3, pitch := 1.0, exact := false) -> void:
 	var s := stream(n)
 	if s == null or _pos.is_empty(): return
 	_pi = (_pi + 1) % _pos.size()
 	var p := _pos[_pi]
 	p.stream = s
-	p.pitch_scale = pitch * randf_range(0.92, 1.08)
+	p.pitch_scale = pitch * (1.0 if exact else randf_range(0.92, 1.08))
 	p.global_position = pos
 	p.play()
 func block(kind: String, id: int, pos: Vector3) -> void:

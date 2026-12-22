@@ -27,13 +27,13 @@ var _craft_list: VBoxContainer
 var _craft_search := ""
 var _craft_only := true
 var _quick := false
-var _creative_grid: GridContainer
 var _creative_cat := "전체"
 var _creative_search := ""
 var _creative_tab := "아이템"
 var _structs: VBoxContainer
 var _furnace_bars: Array = []
 var _name_t := 0.0
+var _boss := []
 var _last_sel := ""
 var _box_sig := ""
 
@@ -102,13 +102,15 @@ func _process(dt: float) -> void:
 		c.set_meta("t", age)
 		c.visible = age > 0 or typing()
 		c.modulate.a = 1.0 if typing() else clampf(age, 0, 1)
-	_cursor.position = _root.get_local_mouse_position()
+	var fo := get_viewport().gui_get_focus_owner()
+	_cursor.position = fo.global_position + fo.size * .7 if fo is SlotView and SlotView.pad_used else _root.get_local_mouse_position()
 	_cursor.visible = _screen != null
 	if _tip.visible: _tip.position = (_cursor.position + Vector2(18, 12)).min(_root.size - _tip.size)
 	_bars.visible = game.ready_ and not hidden
 	_bars.queue_redraw()
 	_debug.visible = debug or Settings.g("show_fps")
 	if debug: _debug.text = _debug_text()
+	if debug: _debug.text += "\n" + _prof_text()
 	elif Settings.g("show_fps"): _debug.text = "%d FPS" % Engine.get_frames_per_second()
 
 func _debug_text() -> String:
@@ -123,6 +125,12 @@ func _debug_text() -> String:
 	else: s += "핑 %dms\n" % game.ping_ms
 	if not game.target.is_empty(): s += "대상 %s %s" % [Reg.blocks[game.target.id].name, game.target.pos]
 	return s
+
+func _prof_text() -> String:
+	var f := game.profile()
+	if f.is_empty(): return ""
+	return "프레임 평균 %.1fms · 95%% %.1fms · 하위1%% %d FPS · 메모리 %dMB · 비디오 %dMB" % [f.avg_ms, f.p95_ms, int(f.low1_fps), int(f.static_mb), int(f.video_mb)]
+func set_boss(n: String, frac: float, col: String) -> void: _boss = [n, frac, Color.from_string(col, Color.PURPLE)] if n != "" else []
 
 func _hot_rect(i: int) -> Rect2:
 	var s := _root.size
@@ -153,6 +161,25 @@ func _draw_bars() -> void:
 		var c := s / 2
 		_bars.draw_rect(Rect2(c - Vector2(9, 1), Vector2(18, 2)), Color(1, 1, 1, .8))
 		_bars.draw_rect(Rect2(c - Vector2(1, 9), Vector2(2, 18)), Color(1, 1, 1, .8))
+	if debug and not game.frames.is_empty():        # frame-time graph: full height = 50 ms
+		for i in game.frames.size():
+			var ms := game.frames[i]
+			_bars.draw_rect(Rect2(12 + i * 1.5, 262 - minf(50, ms), 1.5, minf(50, ms)), Color.GREEN if ms < 17.5 else (Color.YELLOW if ms < 34 else Color.RED))
+	if not _boss.is_empty():
+		_bars.draw_string_outline(Kit.font(), Vector2(s.x / 2 - 250, 34), _boss[0], HORIZONTAL_ALIGNMENT_CENTER, 500, 20, 6, Color.BLACK)
+		_bars.draw_string(Kit.font(), Vector2(s.x / 2 - 250, 34), _boss[0], HORIZONTAL_ALIGNMENT_CENTER, 500, 20)
+		_bars.draw_rect(Rect2(s.x / 2 - 252, 42, 504, 14), Color("0c0716"))
+		_bars.draw_rect(Rect2(s.x / 2 - 250, 44, 500 * _boss[1], 10), _boss[2])
+	var fy := 96.0 if not Settings.is_touch() else 170.0
+	for k: String in game.fx:
+		var e: Dictionary = Reg.effects[k]
+		var col := Color(e.color)
+		var rc := Rect2(s.x - 176, fy, 164, 26)
+		_bars.draw_rect(rc, Color(.05, .03, .1, .72))
+		_bars.draw_rect(Rect2(rc.position, Vector2(5, 26)), col)
+		_bars.draw_rect(Rect2(rc.position + Vector2(10, 7), Vector2(12, 12)), col)
+		_bars.draw_string(Kit.font(), rc.position + Vector2(28, 18), "%s %s  %d:%02d" % [e.name, ROMAN[mini(5, int(game.fx[k][1]) + 1)], int(game.fx[k][0]) / 60, int(game.fx[k][0]) % 60], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("d8ffd8") if e.good else Color("ffc8c8"))
+		fy += 29
 	if game.mode == "creative": return
 	var x0 := s.x / 2 - 225
 	var y := s.y - 100
@@ -205,6 +232,13 @@ func refresh_stats() -> void: pass
 
 func _input(e: InputEvent) -> void:
 	if App.dialog_open(): return
+	if e is InputEventJoypadButton: SlotView.pad_used = true
+	elif e is InputEventMouse: SlotView.pad_used = false
+	if e is InputEventJoypadButton and e.pressed and e.button_index in [JOY_BUTTON_B, JOY_BUTTON_START, JOY_BUTTON_Y]:
+		if _screen: close_screen()
+		elif _pause: close_pause()
+		else: return
+		get_viewport().set_input_as_handled()
 	if e is InputEventKey and e.pressed and not e.echo:
 		var esc: bool = e.physical_keycode == KEY_ESCAPE
 		if typing():
@@ -227,6 +261,18 @@ func _notification(w: int) -> void:
 	elif w == NOTIFICATION_APPLICATION_PAUSED and game and game.server: game.server.save()
 
 # ------------------------------------------------------------------ inventory screens
+const TITLES := {"": "인벤토리", "workbench": "제작대", "vault": "공허 상자", "bag": "가방", "trade": "거래", "waypoint": "이정표", "sign": "표지판"}
+const ARMOR_SLOTS := ["투구", "흉갑", "각반", "장화", "장신구", "망토"]
+const CATS := ["전체", "자연", "건축", "기능", "도구", "전투", "재료", "음식", "장식", "물약", "각인", "소환"]
+var _data := {}                           # payload of the open station
+var _craft_all := false
+var _count := {}                          # ingredient -> amount in the inventory (cache for one refresh)
+var _pick_a := -1                         # anvil / altar: chosen gear slot
+var _pick_b := -1
+var _panel_box: VBoxContainer
+var _status: Label
+var _grid: ItemGrid
+
 func open_inventory() -> void:
 	if blocking(): return
 	_station = ""
@@ -234,14 +280,21 @@ func open_inventory() -> void:
 func open_edit() -> void:
 	_creative_tab = "구조물"
 	open_inventory()
-func open_station(kind: String, box: Dictionary) -> void:
-	_station = kind
-	_box = box
+func open_station(kind: String, d: Dictionary) -> void:
 	if _screen: _screen.queue_free(); _screen = null
-	_build()
+	_slots.clear()
+	_station = kind
+	_data = d
+	_box = d if kind in ["box", "vault", "bag"] else {}
+	_pick_a = -1
+	_pick_b = -1
+	_craft_search = ""
+	if kind in ["sign", "waypoint", "trade"]: _build_small()
+	else: _build()
 func station_closed() -> void:
 	if _screen and _station != "": _free_screen()
 func update_box(b: Dictionary) -> void:
+	if not _station in ["box", "vault", "bag"]: return
 	_box = b
 	refresh()
 func close_screen() -> void:
@@ -253,7 +306,8 @@ func _free_screen() -> void:
 	_station = ""
 	_slots.clear()
 	_craft_list = null
-	_creative_grid = null
+	_panel_box = null
+	_grid = null
 	_structs = null
 	_tip.visible = false
 	if not blocking(): game.capture(true)
@@ -261,22 +315,45 @@ func _free_screen() -> void:
 func _slot(where: String, i: int, size_ := 46.0) -> SlotView:
 	var s := SlotView.new(size_)
 	s.clicked.connect(func(b: int, sh: bool) -> void: Net.request(["click", where, i, b, sh or _quick]))
+	s.dragged.connect(func(p: Vector2) -> void:           # drag & drop: pick up here, put down there
+		for o: SlotView in _slots.values():
+			if o != s and o.is_visible_in_tree() and o.get_global_rect().has_point(p):
+				Net.request(["click", where, i, 0, false])
+				o.clicked.emit(0, false)
+				if game.cursor != null: s.clicked.emit(0, false)
+				return)
 	s.hovered.connect(_hover)
 	_slots["%s:%d" % [where, i]] = s
 	return s
-func _hover(s: SlotView, on: bool) -> void:
+func _hover(s: Control, on: bool) -> void:
 	_tip.visible = on and s.stack != null
 	if not _tip.visible: return
-	var it := Reg.item(s.stack.id)
-	var t: String = it.get("name", s.stack.id)
-	if it.has("damage"): t += "\n공격력 %s" % str(it.damage)
-	if it.has("armor"): t += "\n방어력 %s" % str(it.armor)
-	if it.has("food"): t += "\n배고픔 +%s" % str(it.food)
-	if it.has("durability"): t += "\n내구도 %d/%d" % [int(it.durability) - int(s.stack.get("d", 0)), int(it.durability)]
-	_tip.text = t
+	_tip.text = describe(s.stack)
 	_tip.reset_size()
 
-func _build() -> void:
+const ROMAN := ["", "I", "II", "III", "IV", "V"]
+static func describe(st: Dictionary) -> String:
+	var it := Reg.item(st.id)
+	var t: String = st.get("nm", it.get("name", st.id))
+	if st.has("nm"): t += " (%s)" % it.get("name", "")
+	for k: String in st.get("e", {}): t += "\n◆ %s %s" % [Reg.engravings[k].name, ROMAN[int(st.e[k])]]
+	if it.has("damage"): t += "\n공격력 %s · 공격 간격 %.1f초" % [str(it.damage), float(it.get("cooldown", .3))]
+	if it.has("speed") and it.has("tool"): t += "\n채굴 속도 %s · 등급 %d" % [str(it.speed), int(it.get("tier", 0))]
+	if it.has("bow"): t += "\n활 위력 %s" % str(it.get("power", 1))
+	if it.has("armor"): t += "\n방어력 %s" % str(it.armor)
+	if it.has("shield"): t += "\n막기 %d%%" % int(float(it.shield) * 100)
+	if it.has("food"): t += "\n배고픔 +%s · 포만 +%s" % [str(it.food), str(it.get("sat", 0))]
+	if it.has("heal"): t += "\n체력 +%s" % str(it.heal)
+	if it.has("effect"): t += "\n%s %s (%d초)" % [Reg.effects[it.effect[0]].name, ROMAN[int(it.effect[2]) + 1], int(it.effect[1])]
+	for k: String in it.get("passive", {}): t += "\n착용 시: %s %s" % [Reg.effects[k].name, ROMAN[int(it.passive[k])]]
+	if it.has("set") and Reg.armor_sets.has(it.set): t += "\n4부위 세트: " + ", ".join(Reg.armor_sets[it.set].keys().map(func(k: String) -> String: return Reg.effects[k].name))
+	if it.has("engrave"): t += "\n적용: " + ", ".join(Reg.engravings[it.engrave[0]].on.map(func(o: String) -> String: return {"sword": "근접 무기", "tool": "도구", "any": "모든 장비", "armor": "방어구", "bow": "활", "rod": "낚싯대"}[o]))
+	if it.get("mat", "") != "" and it.has("durability"): t += "\n수리 재료: " + Reg.ingredient_name(it.mat)
+	if it.has("durability"): t += "\n내구도 %d/%d" % [int(it.durability) - int(st.get("d", 0)), int(it.durability)]
+	if it.get("desc", "") != "": t += "\n" + it.desc
+	return t
+
+func _frame() -> HBoxContainer:
 	game.capture(false)
 	game.touch.reset()
 	var creative := game.mode == "creative" and _station == ""
@@ -300,133 +377,288 @@ func _build() -> void:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 18)
 	p.add_child(h)
+	return h
+
+func _build() -> void:
+	var h := _frame()
+	var creative := game.mode == "creative" and _station == ""
+	var gear: bool = _station == "station" and _data.station in ["anvil", "altar"]
 	if creative: h.add_child(_creative_panel())
-	elif _station in ["", "workbench"]: h.add_child(_craft_panel())
+	elif _station in ["", "workbench", "station"]: if not gear: h.add_child(_craft_panel())
 	var v := VBoxContainer.new()
 	h.add_child(v)
 	var quick := CheckButton.new()
 	quick.text = "빠른 이동"
 	quick.button_pressed = _quick
 	quick.toggled.connect(func(on: bool) -> void: _quick = on)
-	v.add_child(Kit.row([Kit.label({"": "인벤토리", "workbench": "인벤토리", "chest": "상자", "furnace": "화로"}[_station], 22, Color("d8c4ff")), Kit.spacer(), quick, Kit.button("✕", close_screen, 44)]))
-	if _station == "chest":
+	var bar: Array = [Kit.label(str(_box.get("name", _data.get("name", ""))) if _station in ["box", "station", "vault", "bag"] else TITLES[_station], 22, Color("d8c4ff")), Kit.spacer(), quick]
+	bar.append(Kit.button("정렬", func() -> void: Net.request(["sort", "box" if _box.get("t", "") == "chest" else "inv"]), 60))
+	v.add_child(Kit.row(bar + [Kit.button("✕", close_screen, 44)]))
+	if _box.get("t", "") == "chest":
 		var g := GridContainer.new()
 		g.columns = 9
-		for i in 27: g.add_child(_slot("box", i))
+		for i in _box.s.size(): g.add_child(_slot("box", i, 46 if _box.s.size() <= 27 else 38))
 		v.add_child(g)
 		v.add_child(Kit.label("인벤토리", 16, Kit.DIM))
-	elif _station == "furnace": v.add_child(_furnace_panel())
-	elif not creative or true:
-		var a := HBoxContainer.new()
-		var names := ["투구", "흉갑", "각반", "장화"]
-		for i in 4:
-			var s := _slot("armor", i)
-			s.ghost = names[i]
-			a.add_child(s)
-		var st: Array = game.stats
-		a.add_child(Kit.label("  %s · 레벨 %d · 방어 %d" % [game.pname, int(sqrt(st[4] / 7.0)), int(st[5])], 15, Kit.DIM))
-		v.add_child(a)
-	var g2 := GridContainer.new()
-	g2.columns = 9
-	for i in range(9, 36): g2.add_child(_slot("inv", i))
-	v.add_child(g2)
-	var g3 := GridContainer.new()
-	g3.columns = 9
-	for i in 9: g3.add_child(_slot("inv", i))
-	v.add_child(g3)
-	v.add_child(Kit.label("길게 눌러 절반 · 바깥을 눌러 버리기" if Settings.is_touch() else "좌클릭 이동 · 우클릭 절반/하나 · Shift+클릭 빠른 이동 · 바깥 클릭 버리기", 13, Kit.DIM))
+	elif _station == "box": v.add_child(_machine_panel())
+	elif gear: v.add_child(_gear_panel())
+	else:
+		if _station in ["", "workbench"] and not creative: v.add_child(_grid_panel())
+		if _station == "":
+			var a := HBoxContainer.new()
+			for i in 6:
+				var s := _slot("armor", i)
+				s.ghost = ARMOR_SLOTS[i]
+				a.add_child(s)
+			_status = Kit.label("", 14, Kit.DIM)
+			a.add_child(_status)
+			v.add_child(a)
+	for part: Array in [range(9, 36), range(9)]:
+		var g := GridContainer.new()
+		g.columns = 9
+		for i: int in part: g.add_child(_slot("inv", i))
+		v.add_child(g)
+	v.add_child(Kit.label("길게 눌러 절반 · 끌어서 옮기기 · 바깥을 눌러 버리기" if Settings.is_touch() else "좌클릭 이동 · 우클릭 절반/하나 · 끌어서 옮기기 · Shift+클릭 빠른 이동 · 바깥 클릭 버리기", 13, Kit.DIM))
 	refresh()
+	if not Input.get_connected_joypads().is_empty() and _slots.has("inv:0"): _slots["inv:0"].grab_focus.call_deferred()
+
+func _grid_panel() -> Control:
+	var w := 3 if _station == "workbench" else 2
+	var g := GridContainer.new()
+	g.columns = w
+	for i in w * w: g.add_child(_slot("grid", i))
+	var o := _slot("craft", 0, 60)
+	o.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var ar := Kit.label("→", 34, Kit.ACCENT)
+	var r := Kit.row([g, ar, o])
+	r.alignment = BoxContainer.ALIGNMENT_CENTER
+	return r
 
 func refresh() -> void:
 	if _screen == null: return
 	for i in 36: if _slots.has("inv:%d" % i):
-		_slots["inv:%d" % i].selected = i == game.sel
+		_slots["inv:%d" % i].selected = i == (game.sel if _pick_a < 0 else _pick_a)
 		_slots["inv:%d" % i].put(game.inv[i])
-	for i in 4: if _slots.has("armor:%d" % i): _slots["armor:%d" % i].put(game.armor[i])
+	for i in 6: if _slots.has("armor:%d" % i): _slots["armor:%d" % i].put(game.armor[i] if i < game.armor.size() else null)
+	for i in 9: if _slots.has("grid:%d" % i): _slots["grid:%d" % i].put(game.grid[i])
+	if _slots.has("craft:0"): _slots["craft:0"].put(game.craft_out)
+	if _status and is_instance_valid(_status):
+		var st: Array = game.stats
+		_status.text = " %s\n 레벨 %d · 방어 %d" % [game.pname, int(sqrt(st[4] / 7.0)), int(st[5])]
 	if _box.has("s"):
 		for i in _box.s.size(): if _slots.has("box:%d" % i): _slots["box:%d" % i].put(_box.s[i])
-		if _station == "furnace" and _furnace_bars.size() == 2 and is_instance_valid(_furnace_bars[0]):
-			_furnace_bars[0].value = _box.burn / maxf(.1, _box.max)
-			_furnace_bars[1].value = _box.prog
+		if _box.t in ["furnace", "machine"] and _furnace_bars.size() == 2 and is_instance_valid(_furnace_bars[0]):
+			_furnace_bars[0].value = _box.get("burn", 0.0) / maxf(.1, _box.get("max", 1.0))
+			_furnace_bars[1].value = _box.get("prog", 0.0)
 	_cursor.queue_redraw()
 	if _craft_list: _fill_crafts()
+	if _panel_box: _fill_gear()
 
-func _furnace_panel() -> Control:
-	var v := VBoxContainer.new()
-	var a := _slot("box", 0, 52)
-	a.ghost = "재료"
-	var b := _slot("box", 1, 52)
-	b.ghost = "연료"
-	var c := _slot("box", 2, 60)
-	_furnace_bars = []
-	for i in 2:
-		var p := ProgressBar.new()
-		p.max_value = 1
-		p.step = .01
-		p.show_percentage = false
-		p.custom_minimum_size = Vector2(110, 20)
-		_furnace_bars.append(p)
+func _bar() -> ProgressBar:
+	var p := ProgressBar.new()
+	p.max_value = 1
+	p.step = .01
+	p.show_percentage = false
+	p.custom_minimum_size = Vector2(110, 20)
+	return p
+func _machine_panel() -> Control:
+	var d := Machines.def_of(_box)
+	var kind := Machines.kind_of(_box)
+	var n := int(d.inputs)
+	var g := GridContainer.new()
+	g.columns = mini(3, n)
+	for i in n:
+		var s := _slot("box", i, 52)
+		s.ghost = "재료"
+		g.add_child(s)
+	var l := VBoxContainer.new()
+	l.add_child(g)
 	var col := VBoxContainer.new()
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	for x: Control in [Kit.label("불꽃", 13, Kit.DIM), _furnace_bars[0], Kit.label("제련", 13, Kit.DIM), _furnace_bars[1]]: col.add_child(x)
-	var l := VBoxContainer.new()
-	l.add_child(a)
-	l.add_child(b)
-	var r := Kit.row([l, col, c])
+	_furnace_bars = [_bar(), _bar()]
+	if Machines.fuel_slot(_box) >= 0:
+		var f := _slot("box", n, 52)
+		f.ghost = "연료"
+		l.add_child(f)
+		col.add_child(Kit.label("연료" if not d.fuel is String else Reg.item_name(d.fuel), 13, Kit.DIM))
+		col.add_child(_furnace_bars[0])
+	col.add_child(Kit.label("진행", 13, Kit.DIM))
+	col.add_child(_furnace_bars[1])
+	var o := _slot("box", _box.s.size() - 1, 60)
+	o.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var r := Kit.row([l, col, o])
 	r.alignment = BoxContainer.ALIGNMENT_CENTER
+	var v := VBoxContainer.new()
 	v.add_child(r)
+	# what this machine can make: hover for the ingredients
+	var s := Kit.scroll(104)
+	var gr := GridContainer.new()
+	gr.columns = 10
+	s[1].add_child(gr)
+	var shown := {}
+	for st: String in d.get("recipes", [kind]):
+		for rc: Dictionary in Reg.by_station.get(st, []):
+			if d.has("group") and rc.get("group", "") != d.group or gr.get_child_count() >= 200: continue
+			var c := SlotView.new(38)
+			c.stack = Inv.make(rc.out, int(rc.count))
+			c.modulate.a = 1.0 if rc["in"].keys().any(func(k: String) -> bool: return _have(k) > 0) else .45
+			c.hovered.connect(func(_s: Control, on: bool) -> void:
+				_tip.visible = on
+				_tip.text = "%s ×%d\n%s\n%.0f초" % [Reg.item_name(rc.out), int(rc.count), _needs(rc), float(rc.get("time", 8)) / Reg.machine_speed(kind, rc)]
+				_tip.reset_size())
+			gr.add_child(c)
+	v.add_child(s[0])
 	return v
+
+func _have(k: String) -> int:
+	if not _count.has(k): _count[k] = Inv.count(game.inv, k)
+	return _count[k]
+func _needs(r: Dictionary) -> String:
+	var need: Array[String] = []
+	for k: String in r["in"]: need.append("%s %d/%d" % [Reg.ingredient_name(k), _have(k), int(r["in"][k])])
+	return ", ".join(need)
 
 func _craft_panel() -> Control:
 	var v := VBoxContainer.new()
-	v.custom_minimum_size.x = 380
-	v.add_child(Kit.label("제작대 제작" if _station == "workbench" else "손 제작", 22, Color("d8c4ff")))
+	v.custom_minimum_size.x = 390
+	v.add_child(Kit.row([Kit.label("조합법", 22, Color("d8c4ff")), Kit.spacer(), Kit.label("클릭: 바로 제작 · 우클릭: 격자에 놓기", 12, Kit.DIM)]))
 	var e := Kit.edit("조합법 검색…", _craft_search)
 	e.text_changed.connect(func(t: String) -> void: _craft_search = t; _fill_crafts())
 	var o := CheckButton.new()
 	o.text = "가능"
 	o.button_pressed = _craft_only
 	o.toggled.connect(func(on: bool) -> void: _craft_only = on; _fill_crafts())
-	v.add_child(Kit.row([e, o]))
-	var s := Kit.scroll(330)
+	var a := CheckButton.new()
+	a.text = "전체"
+	a.button_pressed = _craft_all
+	a.toggled.connect(func(on: bool) -> void: _craft_all = on; _fill_crafts())
+	v.add_child(Kit.row([e, o, a]))
+	var s := Kit.scroll(380)
 	v.add_child(s[0])
 	_craft_list = s[1]
 	return v
 
+static func station_name(s: String) -> String:
+	if s == "hand": return "손"
+	if s == "workbench": return "제작대"
+	if Reg.machines.has(s): return Reg.machines[s].name
+	for b: Dictionary in Reg.blocks: if b.get("station", "") == s: return b.name
+	return s
 func _fill_crafts() -> void:
-	var sig := str(game.inv) + _craft_search + str(_craft_only) + _station
+	var sig := str(game.inv) + _craft_search + str(_craft_only) + _station + str(_craft_all)
 	if _craft_list.get_meta("sig", "") == sig: return
 	_craft_list.set_meta("sig", sig)
+	_count.clear()
 	for c in _craft_list.get_children(): c.queue_free()
+	var here := ["hand"]
+	if _station == "workbench": here = ["workbench", "hand"]
+	elif _station == "station": here = [_data.station]
+	var pool: Array = Reg.recipes if _craft_all else []
+	if not _craft_all: for st: String in here: pool = pool + Reg.by_station.get(st, [])
 	var n := 0
-	for r: Dictionary in Reg.recipes:
-		if r.station == "furnace" or (r.station == "workbench" and _station != "workbench"): continue
+	for r: Dictionary in pool:
 		if _craft_search != "" and not Reg.item_name(r.out).contains(_craft_search): continue
-		var can := Inv.craftable(game.inv, r, 1)
-		if _craft_only and can < 1: continue
+		var can := true
+		for k: String in r["in"]: if _have(k) < int(r["in"][k]): can = false; break
+		if can and r["in"].size() > 1: can = Inv.craftable(game.inv, r, 1) > 0
+		if _craft_only and not can: continue
 		n += 1
+		if n > 90: continue
+		var ok: bool = can and r.station in here
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(0, 54)
-		b.disabled = can < 1
+		b.disabled = not ok
 		b.pressed.connect(func() -> void: Net.request(["craft", r.id, 64 if Input.is_key_pressed(KEY_SHIFT) or _quick else 1]))
+		b.gui_input.connect(func(ev: InputEvent) -> void: if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_RIGHT: Net.request(["fill", r.id]))
 		var row := HBoxContainer.new()
 		row.set_anchors_preset(Control.PRESET_FULL_RECT)
 		row.offset_left = 8
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var icon := _icon(r.out, 38)
-		var need: Array[String] = []
-		for k: String in r["in"]: need.append("%s %d/%d" % [Reg.ingredient_name(k), Inv.count(game.inv, k), int(r["in"][k])])
 		var t := VBoxContainer.new()
 		t.add_theme_constant_override("separation", 0)
 		t.alignment = BoxContainer.ALIGNMENT_CENTER
 		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		t.add_child(Kit.label(Reg.item_name(r.out) + (" ×%d" % int(r.count) if r.count > 1 else ""), 16, Kit.TEXT if can else Kit.DIM))
-		t.add_child(Kit.label(", ".join(need), 12, Kit.DIM))
-		row.add_child(icon)
+		t.add_child(Kit.label(Reg.item_name(r.out) + (" ×%d" % int(r.count) if r.count > 1 else "") + ("  [%s]" % station_name(r.station) if _craft_all else ""), 16, Kit.TEXT if ok else Kit.DIM))
+		t.add_child(Kit.label(_needs(r), 12, Kit.DIM))
+		row.add_child(_icon(r.out, 38))
 		row.add_child(t)
 		b.add_child(row)
 		_craft_list.add_child(b)
-	if n == 0: _craft_list.add_child(Kit.label("만들 수 있는 조합법이 없습니다.\n'가능'을 끄면 전체가 보입니다." + ("" if _station == "workbench" else "\n더 많은 조합법은 제작대에서!"), 14, Kit.DIM))
+	if n == 0: _craft_list.add_child(Kit.label("만들 수 있는 조합법이 없습니다.\n'가능'을 끄면 전체가 보입니다." + ("\n더 많은 조합법은 제작대와 전용 작업대에서!" if _station == "" else ""), 14, Kit.DIM))
+	elif n > 90: _craft_list.add_child(Kit.label("%d개 더 있습니다. 검색으로 좁혀 보세요." % (n - 90), 14, Kit.DIM))
+
+# ---- anvil & altar
+func _gear_panel() -> Control:
+	_panel_box = VBoxContainer.new()
+	_panel_box.custom_minimum_size = Vector2(430, 190)
+	return _panel_box
+func _picker(label: String, f: Callable, cur: int, set_: Callable) -> Control:
+	var g := GridContainer.new()
+	g.columns = 9
+	for i in 36:
+		if game.inv[i] == null or not f.call(game.inv[i]): continue
+		var s := SlotView.new(40)
+		s.stack = game.inv[i]
+		s.selected = i == cur
+		s.hovered.connect(_hover)
+		s.clicked.connect(func(_b: int, _s: bool) -> void: set_.call(i); refresh())
+		g.add_child(s)
+	var v := VBoxContainer.new()
+	v.add_child(Kit.label(label if g.get_child_count() > 0 else label + " — 인벤토리에 없습니다", 14, Kit.DIM))
+	v.add_child(g)
+	return v
+func _fill_gear() -> void:
+	for c in _panel_box.get_children(): c.queue_free()
+	var is_gear := func(s: Dictionary) -> bool: return float(Reg.item(s.id).get("durability", 0)) > 0
+	if _pick_a >= 0 and (game.inv[_pick_a] == null or not is_gear.call(game.inv[_pick_a])): _pick_a = -1
+	_panel_box.add_child(_picker("① 장비 선택", is_gear, _pick_a, func(i: int) -> void: _pick_a = i))
+	var send := func(op: String, text := "") -> void: if _pick_a < 0: toast("장비를 먼저 고르세요") else: Net.request(["station", op, _pick_a, _pick_b, text])
+	if _data.station == "anvil":
+		_panel_box.add_child(_picker("② 각인서 선택", func(s: Dictionary) -> bool: return Reg.item(s.id).has("engrave"), _pick_b, func(i: int) -> void: _pick_b = i))
+		var n := Kit.edit("새 이름", str(game.inv[_pick_a].get("nm", "")) if _pick_a >= 0 else "", 24)
+		_panel_box.add_child(Kit.row([Kit.button("수리", send.bind("repair")), Kit.button("각인", send.bind("engrave")), n, Kit.button("이름", func() -> void: send.call("rename", n.text))]))
+		_panel_box.add_child(Kit.label("수리: 재료 1개 + 경험치 5 · 각인: 단계당 경험치 15 · 이름: 3   (보유 %d)" % game.stats[4], 13, Kit.DIM))
+	else:
+		_panel_box.add_child(Kit.row([Kit.button("무작위 각인", send.bind("random")), Kit.button("각인을 책으로 추출", send.bind("extract"))]))
+		_panel_box.add_child(Kit.label("각인: 자수정 가루 3 + 경험치 30 (주변 책장이 많을수록 강력) · 추출: 책 1 + 경험치 10   (보유 %d)" % game.stats[4], 13, Kit.DIM, true))
+
+# ---- trade / waypoint / sign
+func _build_small() -> void:
+	var h := _frame()
+	var v := VBoxContainer.new()
+	v.custom_minimum_size.x = 520
+	h.add_child(v)
+	v.add_child(Kit.row([Kit.label(_data.get("name", TITLES[_station]), 22, Color("d8c4ff")), Kit.spacer(), Kit.button("✕", close_screen, 44)]))
+	match _station:
+		"trade":
+			v.add_child(Kit.label("“%s”" % _data.talk, 15, Kit.DIM, true))
+			var s := Kit.scroll(330)
+			v.add_child(s[0])
+			for i in _data.trades.size():
+				var t: Array = _data.trades[i]
+				var b := Kit.button("%s ×%d   →   %s ×%d" % [Reg.ingredient_name(t[0]), int(t[1]), Reg.item_name(t[2]), int(t[3])], func() -> void: Net.request(["trade", i]))
+				b.icon = Reg.icon(t[2])
+				b.expand_icon = true
+				b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+				b.custom_minimum_size.y = 50
+				b.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+				s[1].add_child(b)
+		"waypoint":
+			v.add_child(Kit.label("방문한 이정표로 순간이동합니다.", 15, Kit.DIM))
+			var s := Kit.scroll(300)
+			v.add_child(s[0])
+			for i in _data.marks.size():
+				var m: Array = _data.marks[i]
+				var b := Kit.button("%s%s" % [m[1], "  (현재 위치)" if m[0] == _data.here else "  — %d블록" % int(Vector3(m[0]).distance_to(game.pos))], func() -> void: Net.request(["warp", i]))
+				b.disabled = m[0] == _data.here
+				s[1].add_child(b)
+		"sign":
+			var e := Kit.edit("표지판에 쓸 내용 (80자)", _data.text, 80)
+			var done := func(_t := "") -> void: Net.request(["sign", _data.pos, e.text]); close_screen()
+			e.text_submitted.connect(done)
+			v.add_child(e)
+			v.add_child(Kit.button("완료", done))
+			e.grab_focus.call_deferred()
 
 func _icon(id: String, s: float) -> TextureRect:
 	var t := TextureRect.new()
@@ -448,37 +680,32 @@ func _creative_panel() -> Control:
 		return v
 	var e := Kit.edit("아이템 검색…", _creative_search)
 	e.text_changed.connect(func(t: String) -> void: _creative_search = t; _fill_creative())
-	v.add_child(Kit.row([e, Kit.option(["전체", "자연", "건축", "기능", "도구", "전투", "재료", "음식"], _creative_cat, func(c: String) -> void: _creative_cat = c; _fill_creative())]))
-	var s := ScrollContainer.new()
-	s.custom_minimum_size = Vector2(0, 340)
-	s.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_creative_grid = GridContainer.new()
-	_creative_grid.columns = 8
-	s.add_child(_creative_grid)
-	v.add_child(s)
+	v.add_child(Kit.row([e, Kit.option(CATS, _creative_cat, func(c: String) -> void: _creative_cat = c; _fill_creative())]))
+	_grid = ItemGrid.new()
+	_grid.hovered.connect(_hover)
+	_grid.picked.connect(func(id: String, sh: bool) -> void:
+		if game.cursor != null: Net.request(["creative", id, -1])
+		elif sh or _quick or Settings.is_touch(): Net.request(["creative", id, game.sel + 1])
+		else: Net.request(["creative", id, 0]))
+	v.add_child(_grid.scroller(Vector2(0, 380)))
 	_fill_creative()
 	return v
 func _reopen() -> void:
 	_screen.queue_free()
 	_screen = null
 	_slots.clear()
-	_creative_grid = null
+	_grid = null
 	_structs = null
 	_build()
 func _fill_creative() -> void:
-	for c in _creative_grid.get_children(): c.queue_free()
+	var ids: Array[String] = []
+	var q := _creative_search.to_lower().replace(" ", "")
 	for id in Reg.item_order:
 		var it := Reg.item(id)
 		if it.get("hidden", false) or (_creative_cat != "전체" and it.category != _creative_cat): continue
-		if _creative_search != "" and not it.name.contains(_creative_search) and not id.contains(_creative_search.to_lower()): continue
-		var s := SlotView.new(48)
-		s.stack = {"id": id, "n": 1, "d": 0}
-		s.hovered.connect(_hover)
-		s.clicked.connect(func(_b: int, sh: bool) -> void:
-			if game.cursor != null: Net.request(["creative", id, -1])
-			elif sh or _quick or Settings.is_touch(): Net.request(["creative", id, game.sel + 1])
-			else: Net.request(["creative", id, 0]))
-		_creative_grid.add_child(s)
+		if q != "" and not str(it.name).replace(" ", "").contains(q) and not id.contains(q): continue
+		ids.append(id)
+	_grid.show_items(ids)
 
 func _edit_panel() -> Control:
 	var v := VBoxContainer.new()
@@ -517,7 +744,9 @@ func open_pause() -> void:
 	var m := Kit.modal("일시 정지", 420)
 	_pause = m[0]
 	var v: VBoxContainer = m[1]
-	v.add_child(Kit.button("계속하기", close_pause))
+	var cont := Kit.button("계속하기", close_pause)
+	v.add_child(cont)
+	cont.grab_focus.call_deferred()
 	v.add_child(Kit.button("설정", func() -> void: App.show_settings()))
 	if game.server and not OS.has_feature("web") and not Net.hosting: v.add_child(Kit.button("멀티플레이로 열기", func() -> void: App.show_host_dialog()))
 	elif Net.hosting: v.add_child(Kit.label("방 '%s' 열림 — 포트 %d" % [Net.room.name, Net.room.port], 14, Kit.DIM))
@@ -534,6 +763,7 @@ func close_pause() -> void:
 func show_death(why: String) -> void:
 	hide_death()
 	if _screen: _free_screen()
+	_boss = []
 	close_chat()
 	game.capture(false)
 	game.touch.reset()

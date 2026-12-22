@@ -1,0 +1,159 @@
+{
+ "date": "2026-12-22T00:47:41",
+ "engine": "4.6.3-stable (official)",
+ "passed": 23,
+ "platform": "Linux",
+ "total": 24,
+ "script_errors": 0,
+ "tests": [
+  {
+   "failures": [],
+   "ms": 1204,
+   "ok": true,
+   "test": "all_creatures"
+  },
+  {
+   "failures": [],
+   "ms": 946,
+   "ok": true,
+   "test": "anvil_altar"
+  },
+  {
+   "failures": [],
+   "ms": 626,
+   "ok": true,
+   "test": "automation_and_signals"
+  },
+  {
+   "failures": [],
+   "ms": 4523,
+   "ok": true,
+   "test": "block_save_load"
+  },
+  {
+   "failures": [],
+   "ms": 521,
+   "ok": true,
+   "test": "break_and_tools"
+  },
+  {
+   "failures": [],
+   "ms": 528,
+   "ok": true,
+   "test": "combat_gear"
+  },
+  {
+   "failures": [],
+   "ms": 499,
+   "ok": true,
+   "test": "consumables_effects"
+  },
+  {
+   "failures": [],
+   "ms": 263,
+   "ok": true,
+   "test": "content_integrity"
+  },
+  {
+   "failures": [],
+   "ms": 5246,
+   "ok": true,
+   "test": "crafting_grid"
+  },
+  {
+   "failures": [
+    "magma_slime 부품 부족",
+    "magma_slimelet 부품 부족",
+    "frost_slime 부품 부족",
+    "spore_slime 부품 부족"
+   ],
+   "ms": 211,
+   "ok": false,
+   "test": "creature_models"
+  },
+  {
+   "failures": [],
+   "ms": 482,
+   "ok": true,
+   "test": "farming"
+  },
+  {
+   "failures": [],
+   "ms": 1854,
+   "ok": true,
+   "test": "fishing_trading_misc"
+  },
+  {
+   "failures": [],
+   "ms": 2070,
+   "ok": true,
+   "test": "generation_determinism"
+  },
+  {
+   "failures": [],
+   "ms": 1623,
+   "ok": true,
+   "test": "husbandry"
+  },
+  {
+   "failures": [],
+   "ms": 668,
+   "ok": true,
+   "test": "inventory_no_duplication"
+  },
+  {
+   "failures": [],
+   "ms": 183,
+   "ok": true,
+   "test": "item_serialization"
+  },
+  {
+   "failures": [],
+   "ms": 849,
+   "ok": true,
+   "test": "machines"
+  },
+  {
+   "failures": [],
+   "ms": 502,
+   "ok": true,
+   "test": "message_fuzz"
+  },
+  {
+   "failures": [],
+   "ms": 564,
+   "ok": true,
+   "test": "old_world_compat"
+  },
+  {
+   "failures": [],
+   "ms": 959,
+   "ok": true,
+   "test": "performance_budget"
+  },
+  {
+   "failures": [],
+   "ms": 500,
+   "ok": true,
+   "test": "placement"
+  },
+  {
+   "failures": [],
+   "ms": 478,
+   "ok": true,
+   "test": "recovery_and_backup"
+  },
+  {
+   "failures": [],
+   "ms": 1705,
+   "ok": true,
+   "test": "sky_world"
+  },
+  {
+   "failures": [],
+   "ms": 488,
+   "ok": true,
+   "test": "stations"
+  }
+ ]
+}

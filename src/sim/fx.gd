@@ -18,6 +18,8 @@ func apply(p: GameServer.PState, id: String, secs: float, amp := 0) -> void:
 	if p.mode == "creative" and not Reg.effects[id].good: return
 	if id in ["burning"] and lvl(p, "fire_resist") > 0 or id == "freezing" and lvl(p, "warm") > 0: return
 	if p.fx.has(id) and p.fx[id][1] > amp: return
+	if id == "burning":
+		for a: Variant in p.armor: secs *= 1.0 - .25 * Inv.eng(a, "fireproof")
 	p.fx[id] = [maxf(secs, p.fx[id][0] if p.fx.has(id) and p.fx[id][1] == amp else 0.0), amp]
 	send(p)
 

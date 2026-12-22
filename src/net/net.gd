@@ -8,7 +8,7 @@ signal room_found(info: Dictionary)
 
 const PORT := 24680
 const DISCOVERY_PORT := 24681
-const PROTO := 1
+const PROTO := 2
 const MAX_MSGS_PER_SEC := 240
 
 var server: GameServer                   # set when this process is authoritative

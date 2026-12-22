@@ -223,7 +223,7 @@ func new_world() -> void:
 	var n := Kit.edit("월드 이름", "새로운 월드", 32)
 	var sd := Kit.edit("시드 (비우면 무작위)")
 	var mode := Kit.option(["생존", "크리에이티브", "모험"], "생존")
-	var type := Kit.option(["일반", "평지"], "일반")
+	var type := Kit.option(["일반", "평지", "하늘섬 (한 블록 생존)", "군도", "거대 지형"], "일반")
 	var diff := Kit.option(["평화로움", "쉬움", "보통", "어려움"], "보통")
 	for e: Array in [["이름", n], ["시드", sd], ["게임 모드", mode], ["지형", type], ["난이도", diff]]:
 		var l := Kit.label(e[0], 17)
@@ -237,7 +237,7 @@ func new_world() -> void:
 		var r := Addons.resolve(sel.keys(), Addons.installed())
 		if not r.errors.is_empty(): return App.dialog("의존성 문제", "\n".join(r.errors))
 		var st := WorldStore.create(n.text.strip_edges() if n.text.strip_edges() != "" else "새로운 월드", sd.text.strip_edges(), ["survival", "creative", "adventure"][mode.selected],
-			{"type": ["normal", "flat"][type.selected], "difficulty": diff.selected, "addons": r.order.map(func(x: Dictionary) -> String: return x.id)})
+			{"type": ["normal", "flat", "sky", "islands", "amplified"][type.selected], "difficulty": diff.selected, "addons": r.order.map(func(x: Dictionary) -> String: return x.id)})
 		App.start_world(st.dir.get_file())), Kit.spacer(), Kit.button("뒤로", home)]))
 
 # ------------------------------------------------------------------ multiplayer

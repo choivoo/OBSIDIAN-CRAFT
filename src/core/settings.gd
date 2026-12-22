@@ -5,12 +5,12 @@ signal changed
 
 const PATH := "user://settings.cfg"
 const PRESETS := {
-	"낮음": {"view": 4, "smooth": false, "fps": 30, "scale": 0.7, "particles": false},
-	"중간": {"view": 6, "smooth": true, "fps": 60, "scale": 0.85, "particles": true},
-	"높음": {"view": 9, "smooth": true, "fps": 0, "scale": 1.0, "particles": true},
+	"낮음": {"view": 4, "smooth": false, "fps": 30, "scale": 0.7, "particles": false, "shadows": false},
+	"중간": {"view": 6, "smooth": true, "fps": 60, "scale": 0.85, "particles": true, "shadows": true},
+	"높음": {"view": 9, "smooth": true, "fps": 0, "scale": 1.0, "particles": true, "shadows": true},
 }
 var data := {
-	"name": "모험가", "token": "", "preset": "중간", "view": 6, "smooth": true, "fps": 60, "scale": 1.0, "particles": true,
+	"name": "모험가", "token": "", "preset": "중간", "view": 6, "smooth": true, "fps": 60, "scale": 1.0, "particles": true, "shadows": true, "auto_quality": true, "pad_sens": 1.0,
 	"fov": 75.0, "sens": 1.0, "touch_sens": 1.0, "invert_y": false, "volume": 0.8, "music": 0.5, "ui_scale": 1.0,
 	"touch": "자동", "show_fps": false, "auto_jump": false, "view_bob": true, "resource_packs": [], "servers": [],
 	"skin": {"skin": "d8a880", "hair": "3a2418", "shirt": "6b3fb0", "pants": "2f3550"},

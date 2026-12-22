@@ -22,7 +22,7 @@ func _ready() -> void:
 	run.call_deferred()
 func settle() -> void:
 	var g := App.game
-	await until(func() -> bool: return g.ready_ and g.world.dirty_chunks.is_empty() or g.ready_ and g.renderer.stats.pending < 4 and g.renderer.stats.meshes > 100, 25)
+	await until(func() -> bool: return g.ready_ and g.world.dirty_chunks.is_empty() or g.ready_ and g.renderer.stats.pending < 4 and g.renderer.stats.meshes > 60, 9)
 	await wait(.6)
 ## Stages (--only=menu,world,biomes,mobs) are independent so they can run in parallel.
 func on(stage: String) -> bool: return not App.args.has("only") or (App.args.only as String).split(",").has(stage)
@@ -82,20 +82,58 @@ func run() -> void:
 		if at == Vector3.INF: print("NOT FOUND ", spec); continue
 		s.teleport(p, at); g.flying = true
 		await settle(); await shot("tour_%s_%s" % [spec[0], want])
+	if on("gallery"):
+		# every creature model, 24 per page, far above the ground
+		s.teleport(p, Vector3(p.pos.x, 118, p.pos.z)); g.flying = true
+		await wait(1.5)
+		s.players[1].mode = "spectator"
+		var ids := Reg.entities.keys()
+		g.yaw = 0; g.pitch = 0; g.hud.hidden = true
+		var from := int(App.args.get("from", 0))
+		for page in range(from, mini(ids.size(), from + 48), 24):
+			for i in 24:
+				if page + i >= ids.size(): break
+				var t: String = ids[page + i]
+				var k := 900000 + i
+				if g.ents.list.has(k): g.ents.remove(k)
+				g.ents.add(k, t, Reg.entities[t].name, {"title": Reg.entities[t].name})
+				var v: EntityViews.View = g.ents.list[k]
+				var sc := 1.0 / maxf(1.0, maxf(v.height, v.half * 1.6) / 1.5)
+				v.node.scale = Vector3.ONE * sc
+				v.from = g.pos + Vector3((i % 8 - 3.5) * 2.3, 3.0 - (i / 8) * 2.7, -9)
+				v.to = v.from; v.t = 1.0; v.fresh = false; v.yaw = PI + .6; v.to_yaw = PI + .6
+			await wait(.8); await shot("gal_%03d" % page)
+	if on("screens"):
+		p.mode = "survival"; s.to(p, ["mode", "survival"]); g.flying = false
+		for i: Array in [["iron_sword", 1], ["iron_ingot", 6], ["amethyst_dust", 9], ["book", 3], ["coal", 20], ["raw_beef", 5]]: Inv.add(p.inv, Inv.make(i[0], i[1]))
+		s.send_inv(p); s.fx.apply(p, "speed", 90, 1); s.fx.apply(p, "poison", 20, 0)
+		var at := Vector3i(p.pos.floor()) + Vector3i(2, 0, 0)
+		for t: String in ["workbench", "chest", "furnace", "anvil", "altar", "crusher"]:
+			var id := Reg.bid(t)
+			if id <= 0:
+				for b: Dictionary in Reg.blocks: if b.get("station", "") == t: id = b.num; break
+			if id <= 0: print("NOT FOUND ", t); continue
+			s.world.set_block(at.x, at.y, at.z, id)
+			await wait(.4)
+			s.handle(1, ["use", at, Vector3i.UP, Vector3(at) + Vector3(.5, 1, .5)])
+			await wait(.6); await shot("20_" + t)
+			g.hud.close_screen(); await wait(.2)
+		p.mode = "creative"; s.to(p, ["mode", "creative"]); await wait(.2)
+		g.open_inventory(); await wait(.6); await shot("21_creative"); g.hud.close_screen()
 	if on("mobs"):
 		# creatures at dusk
 		s.teleport(p, Vector3(s.world_spawn) + Vector3(0, 0, 0)); await settle()
 		g.flying = false
 		await wait(1)
 		var i := 0
-		for t: String in Reg.entities:
-			var a := g.yaw + (i - 5) * .16
-			var d := Vector3(-sin(a), 0, -cos(a)) * 7.0
+		for t: String in Reg.entities.keys().filter(func(k: String) -> bool: return not Reg.entities[k].get("boss", false)).slice(int(App.args.get("from", 0)), int(App.args.get("from", 0)) + 26):
+			var a := g.yaw + (i % 13 - 6) * .1
+			var d := Vector3(-sin(a), 0, -cos(a)) * (8.0 + (i / 13) * 4)
 			var px := p.pos + d
 			s.mobs.spawn(t, Vector3(px.x, s.world.top_y(floori(px.x), floori(px.z)) + 1.1, px.z)); i += 1
 		g.pitch = -.12
 		await wait(.7); await shot("11_mobs")
-		s.time = .62; s.sync_time(); g.open_edit(); await wait(.4); await shot("12_night_edit"); g.hud.close_screen()
+		s.time = .62; s.sync_time(); g.hud.open_edit(); await wait(.4); await shot("12_night_edit"); g.hud.close_screen()
 		msg(["edit", "load", "오두막"]); msg(["edit", "paste", ""]); await wait(1.0); await shot("13_night_house")
 		s.time = .1; s.sync_time(); Settings.put("touch", "켜기"); g.third = 1; await wait(.7); await shot("14_touch_third")
 		Settings.put("touch", "자동"); g.third = 0; g.pause(); await wait(.3); await shot("15_pause")
