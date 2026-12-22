@@ -1,0 +1,4 @@
+{ "name": "CloudIsleEggCrew", "tree": { "$className": "DataModel",
+  "ReplicatedStorage": { "Shared": { "$path": "src/shared" }, "Remotes": { "$className": "Folder", "Action": { "$className": "RemoteEvent" }, "Sync": { "$className": "RemoteEvent" }, "Notify": { "$className": "RemoteEvent" }, "Fx": { "$className": "RemoteEvent" } } },
+  "ServerScriptService": { "Game": { "$path": "src/server" } },
+  "StarterPlayer": { "StarterPlayerScripts": { "$path": "src/client" } } } }
