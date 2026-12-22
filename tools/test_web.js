@@ -5,7 +5,7 @@ const root = path.join(__dirname, '../build/web'), types = { '.html': 'text/html
 const srv = http.createServer((q, r) => { const f = path.join(root, path.normalize(q.url.split('?')[0]).replace(/\/$/, '/index.html')); if (!f.startsWith(root) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 (async () => {
   await new Promise(r => srv.listen(0, '127.0.0.1', r));
-  const b = await pw[kind].launch(kind === 'chromium' ? { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] } : kind === 'firefox' ? { firefoxUserPrefs: { 'webgl.force-enabled': true, 'webgl.disabled': false } } : {});
+  const b = await pw[kind].launch(kind === 'chromium' ? { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] } : kind === 'firefox' ? { headless: !process.env.DISPLAY, firefoxUserPrefs: { 'webgl.force-enabled': true, 'webgl.disabled': false } } : {});
   const ctx = await b.newContext(mobile ? { ...devices['Pixel 5 landscape'] } : { viewport: { width: 1280, height: 720 } }); const p = await ctx.newPage();
   const log = []; p.on('console', m => log.push(m.text())); p.on('pageerror', e => log.push('PAGEERROR ' + e.message));
   const has = async (s, ms) => { const t = Date.now(); while (Date.now() - t < ms) { if (log.some(l => l.includes(s))) return true; await p.waitForTimeout(200); } return false; };
@@ -22,5 +22,6 @@ const srv = http.createServer((q, r) => { const f = path.join(root, path.normali
   } catch (e) { log.push('TEST ' + e.message); }
   const bad = log.filter(l => /SCRIPT ERROR|PAGEERROR|Parse Error|TEST |ERROR/.test(l));
   console.log(n, JSON.stringify(res), 'errors', bad.length); bad.slice(0, 8).forEach(l => console.log('  ', l.slice(0, 300))); console.log('  ', log.filter(l => l.includes('[OC] world') || l.includes('[OC] menu')).join(' | '));
-  fs.writeFileSync(`${out}/${n}.json`, JSON.stringify({ ...res, errors: bad.length })); await b.close(); srv.close(); process.exit(res.menu && res.world && !bad.length ? 0 : 1);
+  if (bad.length || !res.world) console.log('   last output:\n    ' + log.slice(-12).map(l => l.slice(0, 200)).join('\n    '));
+  fs.writeFileSync(`${out}/${n}.log`, log.join('\n')); fs.writeFileSync(`${out}/${n}.json`, JSON.stringify({ ...res, errors: bad.length })); await b.close(); srv.close(); process.exit(res.menu && res.world && !bad.length ? 0 : 1);
 })();

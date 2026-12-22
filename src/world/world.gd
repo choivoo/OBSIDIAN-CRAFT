@@ -237,6 +237,8 @@ func insert_remote(k: Vector2i, blocks: PackedInt32Array, biomes := PackedByteAr
 	c.state = Chunk.GENERATING
 	chunks[k] = c
 
+## Also covers quitting: script data is freed right after the tree, workers must be done by then.
+func _exit_tree() -> void: close()
 func close() -> void:
 	_closing = true
 	for id: int in _tasks: WorkerThreadPool.wait_for_task_completion(id)

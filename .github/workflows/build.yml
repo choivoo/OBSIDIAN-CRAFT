@@ -4,6 +4,9 @@ on:
     branches: [main, "claude/**"]
   pull_request:
   workflow_dispatch:
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 env:
@@ -93,11 +96,12 @@ jobs:
       - name: Start the emulator
         run: |
           export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools
+          export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME      # avdmanager and emulator disagree otherwise
           img="system-images;android-${{ matrix.api }};${{ matrix.target }};x86_64"
-          yes | sdkmanager emulator platform-tools "$img" > /dev/null
+          (yes || true) | sdkmanager emulator platform-tools "$img" > /dev/null
           echo no | avdmanager create avd -n t -k "$img" -d pixel_5
           nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 -cores 4 > emulator.log 2>&1 &
-          timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 2; done' || { tail -30 emulator.log; exit 1; }
           sleep 15; adb shell getprop ro.build.version.release
       - name: Play on Android
         run: |
@@ -146,7 +150,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: obsidian-craft, path: . }
       - run: npm install --no-save playwright@1.56 && npx playwright install --with-deps ${{ matrix.browser }}
-      - run: BROWSER=${{ matrix.browser }} node tools/test_web.js web_test desktop
+      - run: ${{ matrix.browser == 'firefox' && 'xvfb-run -a' || '' }} env BROWSER=${{ matrix.browser }} node tools/test_web.js web_test desktop
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "web-${{ matrix.browser }}", path: web_test }
