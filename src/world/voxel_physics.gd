@@ -14,7 +14,8 @@ static func boxes(w: World, area: AABB) -> Array[AABB]:
 					continue
 				var id := w.get_block(x, y, z)
 				if id == 0 or Reg.t_solid[id] == 0: continue
-				out.append(AABB(Vector3(x, y, z), Vector3.ONE) if Reg.t_shape[id] == Reg.Shape.CUBE else w.block_box(id, Vector3i(x, y, z)))
+				if Reg.t_shape[id] == Reg.Shape.CUBE: out.append(AABB(Vector3(x, y, z), Vector3.ONE))
+				else: out.append_array(w.block_boxes(id, Vector3i(x, y, z), true))
 	return out
 
 static func overlaps(w: World, pos: Vector3, half: float, height: float) -> bool:

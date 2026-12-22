@@ -53,7 +53,7 @@ func run(p: GameServer.PState, op: String, arg: String) -> void:
 			var cells := []
 			for y in size.y:
 				for z in size.z:
-					for x in size.x: cells.append([x, y, z, Reg.bname(sv.world.get_block(a.x + x, a.y + y, a.z + z))])
+					for x in size.x: cells.append([x, y, z, Reg.sname(sv.world.get_block(a.x + x, a.y + y, a.z + z))])
 			var s := {"size": [size.x, size.y, size.z], "cells": cells}
 			p.clip = s
 			if op == "save":

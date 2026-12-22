@@ -1,7 +1,7 @@
 class_name Mesher
 ## Builds render arrays for one 16x32x16 section from a padded neighbourhood.
 ## Hidden faces are removed, equal faces are merged into strips (1-D greedy),
-## and vertices carry light: COLOR = (sky, block light, shade*AO, emissive flag).
+## and vertices carry light: COLOR = (sky, block light, shade*AO, tint index / 255).
 
 const W := 18
 const PH := Chunk.SEC_H + 2
@@ -38,8 +38,16 @@ class Out:
 		return a
 
 ## bl/li: 9 neighbour arrays, index (dz+1)*3+(dx+1). Returns [opaque, cutout, translucent] array sets ([] if empty).
-static func build(bl: Array, li: Array, sec: int, max_y: int, reg_shape: PackedByteArray, reg_opaque: PackedByteArray, reg_layer: PackedByteArray,
-		reg_tex: PackedInt32Array, reg_box: PackedFloat32Array, reg_level: PackedByteArray, reg_fluid: PackedByteArray, reg_light: PackedByteArray, smooth: bool) -> Array:
+static func build(bl: Array, li: Array, biomes: PackedByteArray, sec: int, max_y: int, smooth: bool) -> Array:
+	var reg_shape := Reg.t_shape
+	var reg_opaque := Reg.t_opaque
+	var reg_layer := Reg.t_layer
+	var reg_tex := Reg.t_tex
+	var reg_level := Reg.t_level
+	var reg_fluid := Reg.t_fluid
+	var reg_flag := Reg.t_flag
+	var reg_tint := Reg.t_tint
+	var reg_ctm := Reg.t_ctm
 	var y0 := sec * Chunk.SEC_H
 	if y0 > max_y: return [[], [], []]
 	var pb := PackedInt32Array()
@@ -85,10 +93,12 @@ static func build(bl: Array, li: Array, sec: int, max_y: int, reg_shape: PackedB
 					idx += 1
 					continue
 				var shape := reg_shape[id]
+				var tint := 1.0
+				if reg_tint[id] > 0 and not biomes.is_empty(): tint = (biomes[(z << 4) | x] * 3 + reg_tint[id] - 1) / 255.0
 				if shape == 1:
 					var self_layer := reg_layer[id]
 					var out := outs[self_layer]
-					var glow := 1.0 if reg_light[id] > 0 else 0.0
+					var glow := reg_flag[id]
 					for f in 6:
 						if y0 == 0 and f == 3 and y == 0: continue
 						var ni: int = idx + DELTA[f]
@@ -98,6 +108,8 @@ static func build(bl: Array, li: Array, sec: int, max_y: int, reg_shape: PackedB
 						# smooth light + ambient occlusion from the 8 cells around the face
 						var du: int = DU[f]
 						var dv: int = DV[f]
+						if reg_ctm[id] == 1:
+							tex += (1 if pb[idx - du] == id else 0) | (2 if pb[idx + du] == id else 0) | (4 if pb[idx - dv] == id else 0) | (8 if pb[idx + dv] == id else 0)
 						var l0 := pl[ni]
 						var key: int
 						var uniform := true
@@ -148,15 +160,15 @@ static func build(bl: Array, li: Array, sec: int, max_y: int, reg_shape: PackedB
 								out.uv.append(Vector2(0, 1)); out.uv.append(Vector2(1, 1)); out.uv.append(Vector2(1, 0)); out.uv.append(Vector2(0, 0))
 								var t2 := Vector2(tex, glow)
 								out.uv2.append(t2); out.uv2.append(t2); out.uv2.append(t2); out.uv2.append(t2)
-								out.c.append(Color(lit[0], lit[1], shade * (1.0 - a0 * 0.17)))
-								out.c.append(Color(lit[2], lit[3], shade * (1.0 - a1 * 0.17)))
-								out.c.append(Color(lit[4], lit[5], shade * (1.0 - a2 * 0.17)))
-								out.c.append(Color(lit[6], lit[7], shade * (1.0 - a3 * 0.17)))
+								out.c.append(Color(lit[0], lit[1], shade * (1.0 - a0 * 0.17), tint))
+								out.c.append(Color(lit[2], lit[3], shade * (1.0 - a1 * 0.17), tint))
+								out.c.append(Color(lit[4], lit[5], shade * (1.0 - a2 * 0.17), tint))
+								out.c.append(Color(lit[6], lit[7], shade * (1.0 - a3 * 0.17), tint))
 								if a0 + a2 > a1 + a3: out.i.append_array(PackedInt32Array([base + 1, base + 3, base + 2, base + 1, base, base + 3]))
 								else: out.i.append_array(PackedInt32Array([base, base + 2, base + 1, base, base + 3, base + 2]))
 						if uniform:
-							key = (id << 8) | l0
-							if f >= 2 and run_i[f] == idx - 1 and run_key[f] == key and x > 0:
+							key = (id << 16) | (int(tint * 255.0) << 8) | l0
+							if f >= 2 and reg_ctm[id] == 0 and run_i[f] == idx - 1 and run_key[f] == key and x > 0:
 								# extend the previous quad by one block along +x
 								var rv := run_v[f]
 								var far0 := rv + (0 if f == 5 else 1)
@@ -174,18 +186,18 @@ static func build(bl: Array, li: Array, sec: int, max_y: int, reg_shape: PackedB
 							out.uv.append(Vector2(0, 1)); out.uv.append(Vector2(1, 1)); out.uv.append(Vector2(1, 0)); out.uv.append(Vector2(0, 0))
 							var t3 := Vector2(tex, glow)
 							out.uv2.append(t3); out.uv2.append(t3); out.uv2.append(t3); out.uv2.append(t3)
-							var col := Color((l0 >> 4) / 15.0, (l0 & 15) / 15.0, shade)
+							var col := Color((l0 >> 4) / 15.0, (l0 & 15) / 15.0, shade, tint)
 							out.c.append(col); out.c.append(col); out.c.append(col); out.c.append(col)
 							out.i.append_array(PackedInt32Array([base2, base2 + 2, base2 + 1, base2, base2 + 3, base2 + 2]))
 							run_i[f] = idx
 							run_key[f] = key
 							run_v[f] = base2
 				elif shape == 2:
-					_cross(outs[1], x, y + y0, z, reg_tex[id * 6], pl[idx], 1.0 if reg_light[id] > 0 else 0.0)
+					_cross(outs[1], x, y + y0, z, reg_tex[id * 6], pl[idx], reg_flag[id], tint)
 				elif shape == 3:
-					_box(outs[reg_layer[id]], x, y + y0, z, id, idx, pb, pl, reg_tex, reg_box, reg_opaque, 1.0 if reg_light[id] > 0 else 0.0)
+					_box(outs[reg_layer[id]], x, y + y0, z, id, idx, pb, pl, reg_tex, reg_opaque, reg_flag[id], tint)
 				elif shape == 4:
-					_fluid(outs[reg_layer[id]], x, y + y0, z, id, idx, pb, pl, reg_tex, reg_opaque, reg_level, reg_fluid)
+					_fluid(outs[reg_layer[id]], x, y + y0, z, id, idx, pb, pl, reg_tex, reg_opaque, reg_level, reg_fluid, reg_flag[id], tint)
 				idx += 1
 	var res := []
 	for o in outs: res.append(o.arrays() if o.i.size() > 0 else [])
@@ -202,35 +214,56 @@ static func _quad(o: Out, p: Array, uvs: Array, tex: float, flag: float, col: Co
 
 const UVS := [Vector2(0, 1), Vector2(1, 1), Vector2(1, 0), Vector2(0, 0)]
 
-static func _cross(o: Out, x: int, y: int, z: int, tex: int, l: int, glow: float) -> void:
-	var org := Vector3(x, y, z)
-	var col := Color((l >> 4) / 15.0, (l & 15) / 15.0, 0.95)
+static func _cross(o: Out, x: int, y: int, z: int, tex: int, l: int, glow: float, tint: float) -> void:
+	var h := (x * 7 + z * 13 + y * 5) & 3                      # small deterministic offset so rows look natural
+	var org := Vector3(x + (h & 1) * .08 - .04, y, z + (h >> 1) * .08 - .04)
+	var col := Color((l >> 4) / 15.0, (l & 15) / 15.0, 0.95, tint)
 	_quad(o, [org + Vector3(.1, 0, .1), org + Vector3(.9, 0, .9), org + Vector3(.9, 1, .9), org + Vector3(.1, 1, .1)], UVS, tex, glow, col)
 	_quad(o, [org + Vector3(.1, 0, .9), org + Vector3(.9, 0, .1), org + Vector3(.9, 1, .1), org + Vector3(.1, 1, .9)], UVS, tex, glow, col)
 
-static func _box(o: Out, x: int, y: int, z: int, id: int, idx: int, pb: PackedInt32Array, pl: PackedByteArray, rt: PackedInt32Array, rb: PackedFloat32Array, ro: PackedByteArray, glow: float) -> void:
-	var a := Vector3(rb[id * 6], rb[id * 6 + 1], rb[id * 6 + 2])
-	var s := Vector3(rb[id * 6 + 3], rb[id * 6 + 4], rb[id * 6 + 5]) - a
-	var org := Vector3(x, y, z) + a
+static func _box(o: Out, x: int, y: int, z: int, id: int, idx: int, pb: PackedInt32Array, pl: PackedByteArray, rt: PackedInt32Array, ro: PackedByteArray, glow: float, tint: float) -> void:
 	var l := pl[idx]
-	for f in 6:
-		var flush: bool = [a.x + s.x > .99, a.x < .01, a.y + s.y > .99, a.y < .01, a.z + s.z > .99, a.z < .01][f]
-		if flush and ro[pb[idx + DELTA[f]]] == 1: continue
-		var p := []
-		var uv := []
-		for k in 4:
-			var c: Vector3 = CORNERS[f][k]
-			p.append(org + c * s)
-			var q := a + c * s
+	var ls := (l >> 4) / 15.0
+	var lb := (l & 15) / 15.0
+	var base := Vector3(x, y, z)
+	var m: PackedFloat32Array
+	var c := Reg.t_conn[id]
+	if c > 0:
+		m = PackedFloat32Array()
+		for g in 5:
+			if g > 0 and not Reg.joins(c, pb[idx + [1, -1, W, -W][g - 1]]): continue
+			for q: Array in Shapes.CONN[c][g]: m.append_array([q[0], q[1], q[2], q[3], q[4], q[5], 0, 0, 0])
+	else: m = Reg.models[id]
+	for k in range(0, m.size(), 9):
+		var a := Vector3(m[k], m[k + 1], m[k + 2])
+		var s := Vector3(m[k + 3], m[k + 4], m[k + 5]) - a
+		var org := base + a
+		var qa := a - Vector3(m[k + 6], m[k + 7], m[k + 8])
+		for f in 6:
+			var flush: bool
 			match f:
-				0: uv.append(Vector2(1.0 - q.z, 1.0 - q.y))
-				1: uv.append(Vector2(q.z, 1.0 - q.y))
-				2, 3: uv.append(Vector2(q.x, q.z))
-				4: uv.append(Vector2(q.x, 1.0 - q.y))
-				_: uv.append(Vector2(1.0 - q.x, 1.0 - q.y))
-		_quad(o, p, uv, rt[id * 6 + f], glow, Color((l >> 4) / 15.0, (l & 15) / 15.0, SHADE[f]))
+				0: flush = a.x + s.x > .99
+				1: flush = a.x < .01
+				2: flush = a.y + s.y > .99
+				3: flush = a.y < .01
+				4: flush = a.z + s.z > .99
+				_: flush = a.z < .01
+			if flush and ro[pb[idx + DELTA[f]]] == 1: continue
+			var p := []
+			var uv := []
+			for v in 4:
+				var cn: Vector3 = CORNERS[f][v]
+				p.append(org + cn * s)
+				var q := qa + cn * s
+				match f:
+					0: uv.append(Vector2(1.0 - q.z, 1.0 - q.y))
+					1: uv.append(Vector2(q.z, 1.0 - q.y))
+					2, 3: uv.append(Vector2(q.x, q.z))
+					4: uv.append(Vector2(q.x, 1.0 - q.y))
+					_: uv.append(Vector2(1.0 - q.x, 1.0 - q.y))
+			_quad(o, p, uv, rt[id * 6 + f], glow, Color(ls, lb, SHADE[f], tint))
 
-static func _fluid(o: Out, x: int, y: int, z: int, id: int, idx: int, pb: PackedInt32Array, pl: PackedByteArray, rt: PackedInt32Array, ro: PackedByteArray, rlv: PackedByteArray, rf: PackedByteArray) -> void:
+static func _fluid(o: Out, x: int, y: int, z: int, id: int, idx: int, pb: PackedInt32Array, pl: PackedByteArray, rt: PackedInt32Array, ro: PackedByteArray, rlv: PackedByteArray, rf: PackedByteArray, flag: float, tint: float) -> void:
 	var kind := rf[id]
 	var full := rf[pb[idx + LAYER_SZ]] == kind
 	var h := 1.0 if full else rlv[id] / 9.0
@@ -248,4 +281,4 @@ static func _fluid(o: Out, x: int, y: int, z: int, id: int, idx: int, pb: Packed
 		for k in 4:
 			var c: Vector3 = CORNERS[f][k]
 			p.append(org + Vector3(c.x, h if c.y > 0 else nh, c.z))
-		_quad(o, p, UVS, rt[id * 6 + f], 2.0 if kind == 1 else 1.0, Color((l >> 4) / 15.0, (l & 15) / 15.0, SHADE[f]))
+		_quad(o, p, UVS, rt[id * 6 + f], flag, Color((l >> 4) / 15.0, (l & 15) / 15.0, SHADE[f], tint))

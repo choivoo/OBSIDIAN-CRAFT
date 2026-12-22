@@ -4,5 +4,5 @@ render_mode unshaded, cull_back, blend_mix, depth_draw_opaque;
 void fragment() {
 	vec4 t = texture(tiles, vec3(UV, floor(v_layer + 0.5)));
 	ALPHA = mix(t.a, 1.0, v_fog);
-	ALBEDO = mix(t.rgb * v_light, fog_color, v_fog);
+	ALBEDO = mix(t.rgb * v_tint * v_light, fog_color, v_fog);
 }

@@ -1,0 +1,2753 @@
+type,id,name_ko,category,states
+block,stone,돌,자연,1
+block,deepstone,심층암,자연,1
+block,voidrock,공허암,자연,1
+block,dirt,흙,자연,1
+block,grass,잔디 블록,자연,1
+block,snow_grass,눈 덮인 잔디,자연,1
+block,snow,눈 블록,자연,1
+block,sand,모래,자연,1
+block,sandstone,사암,자연,1
+block,gravel,자갈,자연,1
+block,mud,진흙,자연,1
+block,clay,점토,자연,1
+block,bedrock,기반암,자연,1
+block,obsidian,흑요석,자연,1
+block,coal_ore,석탄 광석,자연,1
+block,deep_coal_ore,심층 석탄 광석,자연,1
+block,iron_ore,철 광석,자연,1
+block,deep_iron_ore,심층 철 광석,자연,1
+block,gold_ore,금 광석,자연,1
+block,deep_gold_ore,심층 금 광석,자연,1
+block,crystal_ore,수정 광석,자연,1
+block,deep_crystal_ore,심층 수정 광석,자연,1
+block,ember_ore,잿불 광석,자연,1
+block,deep_ember_ore,심층 잿불 광석,자연,1
+block,oak_log,참나무 통나무,자연,3
+block,oak_leaves,참나무 잎,자연,1
+block,oak_planks,참나무 판자,건축,1
+block,oak_sapling,참나무 묘목,자연,1
+block,birch_log,자작나무 통나무,자연,3
+block,birch_leaves,자작나무 잎,자연,1
+block,birch_planks,자작나무 판자,건축,1
+block,birch_sapling,자작나무 묘목,자연,1
+block,pine_log,소나무 통나무,자연,3
+block,pine_leaves,소나무 잎,자연,1
+block,pine_planks,소나무 판자,건축,1
+block,pine_sapling,소나무 묘목,자연,1
+block,cobble,조약돌,건축,1
+block,stone_bricks,석재 벽돌,건축,1
+block,deep_bricks,심층암 벽돌,건축,1
+block,mossy_bricks,이끼 낀 석재 벽돌,건축,1
+block,obsidian_bricks,흑요석 벽돌,건축,1
+block,bricks,벽돌,건축,1
+block,glass,유리,건축,1
+block,ice,얼음,자연,1
+block,oak_slab,참나무 반 블록,건축,3
+block,birch_slab,자작나무 반 블록,건축,3
+block,pine_slab,소나무 반 블록,건축,3
+block,stone_slab,석재 벽돌 반 블록,건축,3
+block,cobble_slab,조약돌 반 블록,건축,3
+block,wool_white,하얀색 양털,건축,1
+block,wool_red,빨간색 양털,건축,1
+block,wool_orange,주황색 양털,건축,1
+block,wool_yellow,노란색 양털,건축,1
+block,wool_green,초록색 양털,건축,1
+block,wool_blue,파란색 양털,건축,1
+block,wool_purple,보라색 양털,건축,1
+block,wool_black,검은색 양털,건축,1
+block,wool_pink,분홍색 양털,건축,1
+block,wool_cyan,청록색 양털,건축,1
+block,coal_block,석탄 블록,건축,1
+block,iron_block,철 블록,건축,1
+block,gold_block,금 블록,건축,1
+block,crystal_block,수정 블록,건축,1
+block,ember_block,잿불 블록,건축,1
+block,workbench,제작대,기능,1
+block,furnace,화로,기능,1
+block,furnace_lit,타는 화로,자연,1
+block,chest,상자,기능,1
+block,loot_chest_village,마을 보물 상자,자연,1
+block,loot_chest_ruin,유적 보물 상자,자연,1
+block,loot_chest_dungeon,던전 보물 상자,자연,1
+block,bed,빨간색 침대,기능,1
+block,torch,횃불,기능,5
+block,lantern,등불,기능,1
+block,door_x,나무 문,기능,1
+block,door_z,나무 문,기능,1
+block,door_x_open,열린 문,자연,1
+block,door_z_open,열린 문,자연,1
+block,vine_ladder,덩굴 사다리,기능,1
+block,bookshelf,책장,건축,1
+block,spawner,소환석,기능,1
+block,warpstone,귀환석,기능,1
+block,farmland,경작지,자연,1
+block,path,흙길,자연,1
+block,moss,이끼 블록,자연,1
+block,cactus,선인장,자연,1
+block,tall_grass,풀,자연,1
+block,frost_grass,서리풀,자연,1
+block,dead_bush,마른 덤불,자연,1
+block,flower_red,붉은 꽃,자연,1
+block,flower_yellow,노란 꽃,자연,1
+block,flower_blue,푸른 꽃,자연,1
+block,mushroom,버섯,자연,1
+block,glowshroom,빛버섯,자연,1
+block,reed,갈대,자연,1
+block,wheat_0,밀 작물,자연,1
+block,yam_0,고구마 작물,자연,1
+block,wheat_1,밀 작물,자연,1
+block,yam_1,고구마 작물,자연,1
+block,wheat_2,밀 작물,자연,1
+block,yam_2,고구마 작물,자연,1
+block,wheat_3,밀 작물,자연,1
+block,yam_3,고구마 작물,자연,1
+block,water,물,자연,1
+block,water_f1,물,자연,1
+block,water_f2,물,자연,1
+block,water_f3,물,자연,1
+block,water_f4,물,자연,1
+block,water_f5,물,자연,1
+block,water_f6,물,자연,1
+block,water_f7,물,자연,1
+block,lava,용암,자연,1
+block,lava_f1,용암,자연,1
+block,lava_f2,용암,자연,1
+block,lava_f3,용암,자연,1
+block,missing,알 수 없는 블록,자연,1
+block,oak_stripped_log,껍질 벗긴 참나무 통나무,건축,3
+block,oak_wood,참나무 원목,건축,3
+block,oak_panel,참나무 장식 판자,건축,1
+block,oak_mosaic,참나무 쪽매널,건축,1
+block,oak_stairs,참나무 계단,건축,8
+block,oak_mosaic_stairs,참나무 쪽매널 계단,건축,8
+block,oak_mosaic_slab,참나무 쪽매널 반 블록,건축,3
+block,oak_fence,참나무 울타리,건축,1
+block,oak_gate,참나무 울타리 문,건축,4
+block,oak_door,참나무 문,기능,16
+block,oak_trapdoor,참나무 다락문,기능,8
+block,oak_button,참나무 버튼,기능,12
+block,oak_plate,참나무 압력판,기능,2
+block,oak_sign,참나무 표지판,기능,8
+block,oak_ladder,참나무 사다리,기능,4
+block,oak_crate,참나무 나무 상자,기능,1
+block,oak_barrel,참나무 통,기능,3
+block,oak_shelf,참나무 책장,건축,1
+block,oak_drawer,참나무 서랍장,기능,4
+block,oak_chair,참나무 의자,장식,4
+block,oak_stool,참나무 걸상,장식,1
+block,oak_table,참나무 탁자,장식,1
+block,oak_beam,참나무 들보,장식,1
+block,birch_stripped_log,껍질 벗긴 자작나무 통나무,건축,3
+block,birch_wood,자작나무 원목,건축,3
+block,birch_panel,자작나무 장식 판자,건축,1
+block,birch_mosaic,자작나무 쪽매널,건축,1
+block,birch_stairs,자작나무 계단,건축,8
+block,birch_mosaic_stairs,자작나무 쪽매널 계단,건축,8
+block,birch_mosaic_slab,자작나무 쪽매널 반 블록,건축,3
+block,birch_fence,자작나무 울타리,건축,1
+block,birch_gate,자작나무 울타리 문,건축,4
+block,birch_door,자작나무 문,기능,16
+block,birch_trapdoor,자작나무 다락문,기능,8
+block,birch_button,자작나무 버튼,기능,12
+block,birch_plate,자작나무 압력판,기능,2
+block,birch_sign,자작나무 표지판,기능,8
+block,birch_ladder,자작나무 사다리,기능,4
+block,birch_crate,자작나무 나무 상자,기능,1
+block,birch_barrel,자작나무 통,기능,3
+block,birch_shelf,자작나무 책장,건축,1
+block,birch_drawer,자작나무 서랍장,기능,4
+block,birch_chair,자작나무 의자,장식,4
+block,birch_stool,자작나무 걸상,장식,1
+block,birch_table,자작나무 탁자,장식,1
+block,birch_beam,자작나무 들보,장식,1
+block,pine_stripped_log,껍질 벗긴 소나무 통나무,건축,3
+block,pine_wood,소나무 원목,건축,3
+block,pine_panel,소나무 장식 판자,건축,1
+block,pine_mosaic,소나무 쪽매널,건축,1
+block,pine_stairs,소나무 계단,건축,8
+block,pine_mosaic_stairs,소나무 쪽매널 계단,건축,8
+block,pine_mosaic_slab,소나무 쪽매널 반 블록,건축,3
+block,pine_fence,소나무 울타리,건축,1
+block,pine_gate,소나무 울타리 문,건축,4
+block,pine_door,소나무 문,기능,16
+block,pine_trapdoor,소나무 다락문,기능,8
+block,pine_button,소나무 버튼,기능,12
+block,pine_plate,소나무 압력판,기능,2
+block,pine_sign,소나무 표지판,기능,8
+block,pine_ladder,소나무 사다리,기능,4
+block,pine_crate,소나무 나무 상자,기능,1
+block,pine_barrel,소나무 통,기능,3
+block,pine_shelf,소나무 책장,건축,1
+block,pine_drawer,소나무 서랍장,기능,4
+block,pine_chair,소나무 의자,장식,4
+block,pine_stool,소나무 걸상,장식,1
+block,pine_table,소나무 탁자,장식,1
+block,pine_beam,소나무 들보,장식,1
+block,maple_log,단풍나무 통나무,자연,3
+block,maple_leaves,단풍나무 잎,자연,1
+block,maple_planks,단풍나무 판자,건축,1
+block,maple_sapling,단풍나무 묘목,자연,1
+block,maple_stripped_log,껍질 벗긴 단풍나무 통나무,건축,3
+block,maple_wood,단풍나무 원목,건축,3
+block,maple_panel,단풍나무 장식 판자,건축,1
+block,maple_mosaic,단풍나무 쪽매널,건축,1
+block,maple_stairs,단풍나무 계단,건축,8
+block,maple_slab,단풍나무 반 블록,건축,3
+block,maple_mosaic_stairs,단풍나무 쪽매널 계단,건축,8
+block,maple_mosaic_slab,단풍나무 쪽매널 반 블록,건축,3
+block,maple_fence,단풍나무 울타리,건축,1
+block,maple_gate,단풍나무 울타리 문,건축,4
+block,maple_door,단풍나무 문,기능,16
+block,maple_trapdoor,단풍나무 다락문,기능,8
+block,maple_button,단풍나무 버튼,기능,12
+block,maple_plate,단풍나무 압력판,기능,2
+block,maple_sign,단풍나무 표지판,기능,8
+block,maple_ladder,단풍나무 사다리,기능,4
+block,maple_crate,단풍나무 나무 상자,기능,1
+block,maple_barrel,단풍나무 통,기능,3
+block,maple_shelf,단풍나무 책장,건축,1
+block,maple_drawer,단풍나무 서랍장,기능,4
+block,maple_chair,단풍나무 의자,장식,4
+block,maple_stool,단풍나무 걸상,장식,1
+block,maple_table,단풍나무 탁자,장식,1
+block,maple_beam,단풍나무 들보,장식,1
+block,cherry_log,벚나무 통나무,자연,3
+block,cherry_leaves,벚나무 잎,자연,1
+block,cherry_planks,벚나무 판자,건축,1
+block,cherry_sapling,벚나무 묘목,자연,1
+block,cherry_stripped_log,껍질 벗긴 벚나무 통나무,건축,3
+block,cherry_wood,벚나무 원목,건축,3
+block,cherry_panel,벚나무 장식 판자,건축,1
+block,cherry_mosaic,벚나무 쪽매널,건축,1
+block,cherry_stairs,벚나무 계단,건축,8
+block,cherry_slab,벚나무 반 블록,건축,3
+block,cherry_mosaic_stairs,벚나무 쪽매널 계단,건축,8
+block,cherry_mosaic_slab,벚나무 쪽매널 반 블록,건축,3
+block,cherry_fence,벚나무 울타리,건축,1
+block,cherry_gate,벚나무 울타리 문,건축,4
+block,cherry_door,벚나무 문,기능,16
+block,cherry_trapdoor,벚나무 다락문,기능,8
+block,cherry_button,벚나무 버튼,기능,12
+block,cherry_plate,벚나무 압력판,기능,2
+block,cherry_sign,벚나무 표지판,기능,8
+block,cherry_ladder,벚나무 사다리,기능,4
+block,cherry_crate,벚나무 나무 상자,기능,1
+block,cherry_barrel,벚나무 통,기능,3
+block,cherry_shelf,벚나무 책장,건축,1
+block,cherry_drawer,벚나무 서랍장,기능,4
+block,cherry_chair,벚나무 의자,장식,4
+block,cherry_stool,벚나무 걸상,장식,1
+block,cherry_table,벚나무 탁자,장식,1
+block,cherry_beam,벚나무 들보,장식,1
+block,mahogany_log,마호가니 통나무,자연,3
+block,mahogany_leaves,마호가니 잎,자연,1
+block,mahogany_planks,마호가니 판자,건축,1
+block,mahogany_sapling,마호가니 묘목,자연,1
+block,mahogany_stripped_log,껍질 벗긴 마호가니 통나무,건축,3
+block,mahogany_wood,마호가니 원목,건축,3
+block,mahogany_panel,마호가니 장식 판자,건축,1
+block,mahogany_mosaic,마호가니 쪽매널,건축,1
+block,mahogany_stairs,마호가니 계단,건축,8
+block,mahogany_slab,마호가니 반 블록,건축,3
+block,mahogany_mosaic_stairs,마호가니 쪽매널 계단,건축,8
+block,mahogany_mosaic_slab,마호가니 쪽매널 반 블록,건축,3
+block,mahogany_fence,마호가니 울타리,건축,1
+block,mahogany_gate,마호가니 울타리 문,건축,4
+block,mahogany_door,마호가니 문,기능,16
+block,mahogany_trapdoor,마호가니 다락문,기능,8
+block,mahogany_button,마호가니 버튼,기능,12
+block,mahogany_plate,마호가니 압력판,기능,2
+block,mahogany_sign,마호가니 표지판,기능,8
+block,mahogany_ladder,마호가니 사다리,기능,4
+block,mahogany_crate,마호가니 나무 상자,기능,1
+block,mahogany_barrel,마호가니 통,기능,3
+block,mahogany_shelf,마호가니 책장,건축,1
+block,mahogany_drawer,마호가니 서랍장,기능,4
+block,mahogany_chair,마호가니 의자,장식,4
+block,mahogany_stool,마호가니 걸상,장식,1
+block,mahogany_table,마호가니 탁자,장식,1
+block,mahogany_beam,마호가니 들보,장식,1
+block,acacia_log,아카시아 통나무,자연,3
+block,acacia_leaves,아카시아 잎,자연,1
+block,acacia_planks,아카시아 판자,건축,1
+block,acacia_sapling,아카시아 묘목,자연,1
+block,acacia_stripped_log,껍질 벗긴 아카시아 통나무,건축,3
+block,acacia_wood,아카시아 원목,건축,3
+block,acacia_panel,아카시아 장식 판자,건축,1
+block,acacia_mosaic,아카시아 쪽매널,건축,1
+block,acacia_stairs,아카시아 계단,건축,8
+block,acacia_slab,아카시아 반 블록,건축,3
+block,acacia_mosaic_stairs,아카시아 쪽매널 계단,건축,8
+block,acacia_mosaic_slab,아카시아 쪽매널 반 블록,건축,3
+block,acacia_fence,아카시아 울타리,건축,1
+block,acacia_gate,아카시아 울타리 문,건축,4
+block,acacia_door,아카시아 문,기능,16
+block,acacia_trapdoor,아카시아 다락문,기능,8
+block,acacia_button,아카시아 버튼,기능,12
+block,acacia_plate,아카시아 압력판,기능,2
+block,acacia_sign,아카시아 표지판,기능,8
+block,acacia_ladder,아카시아 사다리,기능,4
+block,acacia_crate,아카시아 나무 상자,기능,1
+block,acacia_barrel,아카시아 통,기능,3
+block,acacia_shelf,아카시아 책장,건축,1
+block,acacia_drawer,아카시아 서랍장,기능,4
+block,acacia_chair,아카시아 의자,장식,4
+block,acacia_stool,아카시아 걸상,장식,1
+block,acacia_table,아카시아 탁자,장식,1
+block,acacia_beam,아카시아 들보,장식,1
+block,mangrove_log,맹그로브 통나무,자연,3
+block,mangrove_leaves,맹그로브 잎,자연,1
+block,mangrove_planks,맹그로브 판자,건축,1
+block,mangrove_sapling,맹그로브 묘목,자연,1
+block,mangrove_stripped_log,껍질 벗긴 맹그로브 통나무,건축,3
+block,mangrove_wood,맹그로브 원목,건축,3
+block,mangrove_panel,맹그로브 장식 판자,건축,1
+block,mangrove_mosaic,맹그로브 쪽매널,건축,1
+block,mangrove_stairs,맹그로브 계단,건축,8
+block,mangrove_slab,맹그로브 반 블록,건축,3
+block,mangrove_mosaic_stairs,맹그로브 쪽매널 계단,건축,8
+block,mangrove_mosaic_slab,맹그로브 쪽매널 반 블록,건축,3
+block,mangrove_fence,맹그로브 울타리,건축,1
+block,mangrove_gate,맹그로브 울타리 문,건축,4
+block,mangrove_door,맹그로브 문,기능,16
+block,mangrove_trapdoor,맹그로브 다락문,기능,8
+block,mangrove_button,맹그로브 버튼,기능,12
+block,mangrove_plate,맹그로브 압력판,기능,2
+block,mangrove_sign,맹그로브 표지판,기능,8
+block,mangrove_ladder,맹그로브 사다리,기능,4
+block,mangrove_crate,맹그로브 나무 상자,기능,1
+block,mangrove_barrel,맹그로브 통,기능,3
+block,mangrove_shelf,맹그로브 책장,건축,1
+block,mangrove_drawer,맹그로브 서랍장,기능,4
+block,mangrove_chair,맹그로브 의자,장식,4
+block,mangrove_stool,맹그로브 걸상,장식,1
+block,mangrove_table,맹그로브 탁자,장식,1
+block,mangrove_beam,맹그로브 들보,장식,1
+block,palm_log,야자나무 통나무,자연,3
+block,palm_leaves,야자나무 잎,자연,1
+block,palm_planks,야자나무 판자,건축,1
+block,palm_sapling,야자나무 묘목,자연,1
+block,palm_stripped_log,껍질 벗긴 야자나무 통나무,건축,3
+block,palm_wood,야자나무 원목,건축,3
+block,palm_panel,야자나무 장식 판자,건축,1
+block,palm_mosaic,야자나무 쪽매널,건축,1
+block,palm_stairs,야자나무 계단,건축,8
+block,palm_slab,야자나무 반 블록,건축,3
+block,palm_mosaic_stairs,야자나무 쪽매널 계단,건축,8
+block,palm_mosaic_slab,야자나무 쪽매널 반 블록,건축,3
+block,palm_fence,야자나무 울타리,건축,1
+block,palm_gate,야자나무 울타리 문,건축,4
+block,palm_door,야자나무 문,기능,16
+block,palm_trapdoor,야자나무 다락문,기능,8
+block,palm_button,야자나무 버튼,기능,12
+block,palm_plate,야자나무 압력판,기능,2
+block,palm_sign,야자나무 표지판,기능,8
+block,palm_ladder,야자나무 사다리,기능,4
+block,palm_crate,야자나무 나무 상자,기능,1
+block,palm_barrel,야자나무 통,기능,3
+block,palm_shelf,야자나무 책장,건축,1
+block,palm_drawer,야자나무 서랍장,기능,4
+block,palm_chair,야자나무 의자,장식,4
+block,palm_stool,야자나무 걸상,장식,1
+block,palm_table,야자나무 탁자,장식,1
+block,palm_beam,야자나무 들보,장식,1
+block,willow_log,버드나무 통나무,자연,3
+block,willow_leaves,버드나무 잎,자연,1
+block,willow_planks,버드나무 판자,건축,1
+block,willow_sapling,버드나무 묘목,자연,1
+block,willow_stripped_log,껍질 벗긴 버드나무 통나무,건축,3
+block,willow_wood,버드나무 원목,건축,3
+block,willow_panel,버드나무 장식 판자,건축,1
+block,willow_mosaic,버드나무 쪽매널,건축,1
+block,willow_stairs,버드나무 계단,건축,8
+block,willow_slab,버드나무 반 블록,건축,3
+block,willow_mosaic_stairs,버드나무 쪽매널 계단,건축,8
+block,willow_mosaic_slab,버드나무 쪽매널 반 블록,건축,3
+block,willow_fence,버드나무 울타리,건축,1
+block,willow_gate,버드나무 울타리 문,건축,4
+block,willow_door,버드나무 문,기능,16
+block,willow_trapdoor,버드나무 다락문,기능,8
+block,willow_button,버드나무 버튼,기능,12
+block,willow_plate,버드나무 압력판,기능,2
+block,willow_sign,버드나무 표지판,기능,8
+block,willow_ladder,버드나무 사다리,기능,4
+block,willow_crate,버드나무 나무 상자,기능,1
+block,willow_barrel,버드나무 통,기능,3
+block,willow_shelf,버드나무 책장,건축,1
+block,willow_drawer,버드나무 서랍장,기능,4
+block,willow_chair,버드나무 의자,장식,4
+block,willow_stool,버드나무 걸상,장식,1
+block,willow_table,버드나무 탁자,장식,1
+block,willow_beam,버드나무 들보,장식,1
+block,ebony_log,흑단 통나무,자연,3
+block,ebony_leaves,흑단 잎,자연,1
+block,ebony_planks,흑단 판자,건축,1
+block,ebony_sapling,흑단 묘목,자연,1
+block,ebony_stripped_log,껍질 벗긴 흑단 통나무,건축,3
+block,ebony_wood,흑단 원목,건축,3
+block,ebony_panel,흑단 장식 판자,건축,1
+block,ebony_mosaic,흑단 쪽매널,건축,1
+block,ebony_stairs,흑단 계단,건축,8
+block,ebony_slab,흑단 반 블록,건축,3
+block,ebony_mosaic_stairs,흑단 쪽매널 계단,건축,8
+block,ebony_mosaic_slab,흑단 쪽매널 반 블록,건축,3
+block,ebony_fence,흑단 울타리,건축,1
+block,ebony_gate,흑단 울타리 문,건축,4
+block,ebony_door,흑단 문,기능,16
+block,ebony_trapdoor,흑단 다락문,기능,8
+block,ebony_button,흑단 버튼,기능,12
+block,ebony_plate,흑단 압력판,기능,2
+block,ebony_sign,흑단 표지판,기능,8
+block,ebony_ladder,흑단 사다리,기능,4
+block,ebony_crate,흑단 나무 상자,기능,1
+block,ebony_barrel,흑단 통,기능,3
+block,ebony_shelf,흑단 책장,건축,1
+block,ebony_drawer,흑단 서랍장,기능,4
+block,ebony_chair,흑단 의자,장식,4
+block,ebony_stool,흑단 걸상,장식,1
+block,ebony_table,흑단 탁자,장식,1
+block,ebony_beam,흑단 들보,장식,1
+block,ghostwood_log,유령나무 통나무,자연,3
+block,ghostwood_leaves,유령나무 잎,자연,1
+block,ghostwood_planks,유령나무 판자,건축,1
+block,ghostwood_sapling,유령나무 묘목,자연,1
+block,ghostwood_stripped_log,껍질 벗긴 유령나무 통나무,건축,3
+block,ghostwood_wood,유령나무 원목,건축,3
+block,ghostwood_panel,유령나무 장식 판자,건축,1
+block,ghostwood_mosaic,유령나무 쪽매널,건축,1
+block,ghostwood_stairs,유령나무 계단,건축,8
+block,ghostwood_slab,유령나무 반 블록,건축,3
+block,ghostwood_mosaic_stairs,유령나무 쪽매널 계단,건축,8
+block,ghostwood_mosaic_slab,유령나무 쪽매널 반 블록,건축,3
+block,ghostwood_fence,유령나무 울타리,건축,1
+block,ghostwood_gate,유령나무 울타리 문,건축,4
+block,ghostwood_door,유령나무 문,기능,16
+block,ghostwood_trapdoor,유령나무 다락문,기능,8
+block,ghostwood_button,유령나무 버튼,기능,12
+block,ghostwood_plate,유령나무 압력판,기능,2
+block,ghostwood_sign,유령나무 표지판,기능,8
+block,ghostwood_ladder,유령나무 사다리,기능,4
+block,ghostwood_crate,유령나무 나무 상자,기능,1
+block,ghostwood_barrel,유령나무 통,기능,3
+block,ghostwood_shelf,유령나무 책장,건축,1
+block,ghostwood_drawer,유령나무 서랍장,기능,4
+block,ghostwood_chair,유령나무 의자,장식,4
+block,ghostwood_stool,유령나무 걸상,장식,1
+block,ghostwood_table,유령나무 탁자,장식,1
+block,ghostwood_beam,유령나무 들보,장식,1
+block,emberwood_log,잿불나무 통나무,자연,3
+block,emberwood_leaves,잿불나무 잎,자연,1
+block,emberwood_planks,잿불나무 판자,건축,1
+block,emberwood_sapling,잿불나무 묘목,자연,1
+block,emberwood_stripped_log,껍질 벗긴 잿불나무 통나무,건축,3
+block,emberwood_wood,잿불나무 원목,건축,3
+block,emberwood_panel,잿불나무 장식 판자,건축,1
+block,emberwood_mosaic,잿불나무 쪽매널,건축,1
+block,emberwood_stairs,잿불나무 계단,건축,8
+block,emberwood_slab,잿불나무 반 블록,건축,3
+block,emberwood_mosaic_stairs,잿불나무 쪽매널 계단,건축,8
+block,emberwood_mosaic_slab,잿불나무 쪽매널 반 블록,건축,3
+block,emberwood_fence,잿불나무 울타리,건축,1
+block,emberwood_gate,잿불나무 울타리 문,건축,4
+block,emberwood_door,잿불나무 문,기능,16
+block,emberwood_trapdoor,잿불나무 다락문,기능,8
+block,emberwood_button,잿불나무 버튼,기능,12
+block,emberwood_plate,잿불나무 압력판,기능,2
+block,emberwood_sign,잿불나무 표지판,기능,8
+block,emberwood_ladder,잿불나무 사다리,기능,4
+block,emberwood_crate,잿불나무 나무 상자,기능,1
+block,emberwood_barrel,잿불나무 통,기능,3
+block,emberwood_shelf,잿불나무 책장,건축,1
+block,emberwood_drawer,잿불나무 서랍장,기능,4
+block,emberwood_chair,잿불나무 의자,장식,4
+block,emberwood_stool,잿불나무 걸상,장식,1
+block,emberwood_table,잿불나무 탁자,장식,1
+block,emberwood_beam,잿불나무 들보,장식,1
+block,polished_stone,윤나는 석재,건축,1
+block,stone_tiles,석재 타일,건축,1
+block,chiseled_stone,조각된 석재,건축,1
+block,stone_pillar,석재 기둥,건축,3
+block,cracked_stone_bricks,금 간 석재 벽돌,건축,1
+block,rock_slab,석재 반 블록,건축,3
+block,stone_stairs,석재 계단,건축,8
+block,stone_wall,석재 담장,건축,1
+block,polished_stone_stairs,윤나는 석재 계단,건축,8
+block,polished_stone_slab,윤나는 석재 반 블록,건축,3
+block,polished_stone_wall,윤나는 석재 담장,건축,1
+block,stone_bricks_stairs,석재 벽돌 계단,건축,8
+block,stone_bricks_wall,석재 벽돌 담장,건축,1
+block,stone_tiles_stairs,석재 타일 계단,건축,8
+block,stone_tiles_slab,석재 타일 반 블록,건축,3
+block,stone_tiles_wall,석재 타일 담장,건축,1
+block,polished_deepstone,윤나는 심층암,건축,1
+block,deepstone_tiles,심층암 타일,건축,1
+block,chiseled_deepstone,조각된 심층암,건축,1
+block,deepstone_pillar,심층암 기둥,건축,3
+block,cracked_deep_bricks,금 간 심층암 벽돌,건축,1
+block,mossy_deep_bricks,이끼 낀 심층암 벽돌,건축,1
+block,deepstone_stairs,심층암 계단,건축,8
+block,deepstone_slab,심층암 반 블록,건축,3
+block,deepstone_wall,심층암 담장,건축,1
+block,polished_deepstone_stairs,윤나는 심층암 계단,건축,8
+block,polished_deepstone_slab,윤나는 심층암 반 블록,건축,3
+block,polished_deepstone_wall,윤나는 심층암 담장,건축,1
+block,deep_bricks_stairs,심층암 벽돌 계단,건축,8
+block,deep_bricks_slab,심층암 벽돌 반 블록,건축,3
+block,deep_bricks_wall,심층암 벽돌 담장,건축,1
+block,deepstone_tiles_stairs,심층암 타일 계단,건축,8
+block,deepstone_tiles_slab,심층암 타일 반 블록,건축,3
+block,deepstone_tiles_wall,심층암 타일 담장,건축,1
+block,polished_voidrock,윤나는 공허암,건축,1
+block,voidrock_bricks,공허암 벽돌,건축,1
+block,voidrock_tiles,공허암 타일,건축,1
+block,chiseled_voidrock,조각된 공허암,건축,1
+block,voidrock_pillar,공허암 기둥,건축,3
+block,cracked_voidrock_bricks,금 간 공허암 벽돌,건축,1
+block,mossy_voidrock_bricks,이끼 낀 공허암 벽돌,건축,1
+block,voidrock_stairs,공허암 계단,건축,8
+block,voidrock_slab,공허암 반 블록,건축,3
+block,voidrock_wall,공허암 담장,건축,1
+block,polished_voidrock_stairs,윤나는 공허암 계단,건축,8
+block,polished_voidrock_slab,윤나는 공허암 반 블록,건축,3
+block,polished_voidrock_wall,윤나는 공허암 담장,건축,1
+block,voidrock_bricks_stairs,공허암 벽돌 계단,건축,8
+block,voidrock_bricks_slab,공허암 벽돌 반 블록,건축,3
+block,voidrock_bricks_wall,공허암 벽돌 담장,건축,1
+block,voidrock_tiles_stairs,공허암 타일 계단,건축,8
+block,voidrock_tiles_slab,공허암 타일 반 블록,건축,3
+block,voidrock_tiles_wall,공허암 타일 담장,건축,1
+block,polished_sandstone,윤나는 사암,건축,1
+block,sandstone_bricks,사암 벽돌,건축,1
+block,sandstone_tiles,사암 타일,건축,1
+block,chiseled_sandstone,조각된 사암,건축,1
+block,sandstone_pillar,사암 기둥,건축,3
+block,cracked_sandstone_bricks,금 간 사암 벽돌,건축,1
+block,mossy_sandstone_bricks,이끼 낀 사암 벽돌,건축,1
+block,sandstone_stairs,사암 계단,건축,8
+block,sandstone_slab,사암 반 블록,건축,3
+block,sandstone_wall,사암 담장,건축,1
+block,polished_sandstone_stairs,윤나는 사암 계단,건축,8
+block,polished_sandstone_slab,윤나는 사암 반 블록,건축,3
+block,polished_sandstone_wall,윤나는 사암 담장,건축,1
+block,sandstone_bricks_stairs,사암 벽돌 계단,건축,8
+block,sandstone_bricks_slab,사암 벽돌 반 블록,건축,3
+block,sandstone_bricks_wall,사암 벽돌 담장,건축,1
+block,sandstone_tiles_stairs,사암 타일 계단,건축,8
+block,sandstone_tiles_slab,사암 타일 반 블록,건축,3
+block,sandstone_tiles_wall,사암 타일 담장,건축,1
+block,polished_obsidian,윤나는 흑요석,건축,1
+block,obsidian_tiles,흑요석 타일,건축,1
+block,chiseled_obsidian,조각된 흑요석,건축,1
+block,obsidian_pillar,흑요석 기둥,건축,3
+block,cracked_obsidian_bricks,금 간 흑요석 벽돌,건축,1
+block,mossy_obsidian_bricks,이끼 낀 흑요석 벽돌,건축,1
+block,obsidian_stairs,흑요석 계단,건축,8
+block,obsidian_slab,흑요석 반 블록,건축,3
+block,obsidian_wall,흑요석 담장,건축,1
+block,polished_obsidian_stairs,윤나는 흑요석 계단,건축,8
+block,polished_obsidian_slab,윤나는 흑요석 반 블록,건축,3
+block,polished_obsidian_wall,윤나는 흑요석 담장,건축,1
+block,obsidian_bricks_stairs,흑요석 벽돌 계단,건축,8
+block,obsidian_bricks_slab,흑요석 벽돌 반 블록,건축,3
+block,obsidian_bricks_wall,흑요석 벽돌 담장,건축,1
+block,obsidian_tiles_stairs,흑요석 타일 계단,건축,8
+block,obsidian_tiles_slab,흑요석 타일 반 블록,건축,3
+block,obsidian_tiles_wall,흑요석 타일 담장,건축,1
+block,granite,화강암,자연,1
+block,polished_granite,윤나는 화강암,건축,1
+block,granite_bricks,화강암 벽돌,건축,1
+block,granite_tiles,화강암 타일,건축,1
+block,chiseled_granite,조각된 화강암,건축,1
+block,granite_pillar,화강암 기둥,건축,3
+block,cracked_granite_bricks,금 간 화강암 벽돌,건축,1
+block,mossy_granite_bricks,이끼 낀 화강암 벽돌,건축,1
+block,granite_stairs,화강암 계단,건축,8
+block,granite_slab,화강암 반 블록,건축,3
+block,granite_wall,화강암 담장,건축,1
+block,polished_granite_stairs,윤나는 화강암 계단,건축,8
+block,polished_granite_slab,윤나는 화강암 반 블록,건축,3
+block,polished_granite_wall,윤나는 화강암 담장,건축,1
+block,granite_bricks_stairs,화강암 벽돌 계단,건축,8
+block,granite_bricks_slab,화강암 벽돌 반 블록,건축,3
+block,granite_bricks_wall,화강암 벽돌 담장,건축,1
+block,granite_tiles_stairs,화강암 타일 계단,건축,8
+block,granite_tiles_slab,화강암 타일 반 블록,건축,3
+block,granite_tiles_wall,화강암 타일 담장,건축,1
+block,marble,대리석,자연,1
+block,polished_marble,윤나는 대리석,건축,1
+block,marble_bricks,대리석 벽돌,건축,1
+block,marble_tiles,대리석 타일,건축,1
+block,chiseled_marble,조각된 대리석,건축,1
+block,marble_pillar,대리석 기둥,건축,3
+block,cracked_marble_bricks,금 간 대리석 벽돌,건축,1
+block,mossy_marble_bricks,이끼 낀 대리석 벽돌,건축,1
+block,marble_stairs,대리석 계단,건축,8
+block,marble_slab,대리석 반 블록,건축,3
+block,marble_wall,대리석 담장,건축,1
+block,polished_marble_stairs,윤나는 대리석 계단,건축,8
+block,polished_marble_slab,윤나는 대리석 반 블록,건축,3
+block,polished_marble_wall,윤나는 대리석 담장,건축,1
+block,marble_bricks_stairs,대리석 벽돌 계단,건축,8
+block,marble_bricks_slab,대리석 벽돌 반 블록,건축,3
+block,marble_bricks_wall,대리석 벽돌 담장,건축,1
+block,marble_tiles_stairs,대리석 타일 계단,건축,8
+block,marble_tiles_slab,대리석 타일 반 블록,건축,3
+block,marble_tiles_wall,대리석 타일 담장,건축,1
+block,basalt,현무암,자연,1
+block,polished_basalt,윤나는 현무암,건축,1
+block,basalt_bricks,현무암 벽돌,건축,1
+block,basalt_tiles,현무암 타일,건축,1
+block,chiseled_basalt,조각된 현무암,건축,1
+block,basalt_pillar,현무암 기둥,건축,3
+block,cracked_basalt_bricks,금 간 현무암 벽돌,건축,1
+block,mossy_basalt_bricks,이끼 낀 현무암 벽돌,건축,1
+block,basalt_stairs,현무암 계단,건축,8
+block,basalt_slab,현무암 반 블록,건축,3
+block,basalt_wall,현무암 담장,건축,1
+block,polished_basalt_stairs,윤나는 현무암 계단,건축,8
+block,polished_basalt_slab,윤나는 현무암 반 블록,건축,3
+block,polished_basalt_wall,윤나는 현무암 담장,건축,1
+block,basalt_bricks_stairs,현무암 벽돌 계단,건축,8
+block,basalt_bricks_slab,현무암 벽돌 반 블록,건축,3
+block,basalt_bricks_wall,현무암 벽돌 담장,건축,1
+block,basalt_tiles_stairs,현무암 타일 계단,건축,8
+block,basalt_tiles_slab,현무암 타일 반 블록,건축,3
+block,basalt_tiles_wall,현무암 타일 담장,건축,1
+block,limestone,석회암,자연,1
+block,polished_limestone,윤나는 석회암,건축,1
+block,limestone_bricks,석회암 벽돌,건축,1
+block,limestone_tiles,석회암 타일,건축,1
+block,chiseled_limestone,조각된 석회암,건축,1
+block,limestone_pillar,석회암 기둥,건축,3
+block,cracked_limestone_bricks,금 간 석회암 벽돌,건축,1
+block,mossy_limestone_bricks,이끼 낀 석회암 벽돌,건축,1
+block,limestone_stairs,석회암 계단,건축,8
+block,limestone_slab,석회암 반 블록,건축,3
+block,limestone_wall,석회암 담장,건축,1
+block,polished_limestone_stairs,윤나는 석회암 계단,건축,8
+block,polished_limestone_slab,윤나는 석회암 반 블록,건축,3
+block,polished_limestone_wall,윤나는 석회암 담장,건축,1
+block,limestone_bricks_stairs,석회암 벽돌 계단,건축,8
+block,limestone_bricks_slab,석회암 벽돌 반 블록,건축,3
+block,limestone_bricks_wall,석회암 벽돌 담장,건축,1
+block,limestone_tiles_stairs,석회암 타일 계단,건축,8
+block,limestone_tiles_slab,석회암 타일 반 블록,건축,3
+block,limestone_tiles_wall,석회암 타일 담장,건축,1
+block,slate,점판암,자연,1
+block,polished_slate,윤나는 점판암,건축,1
+block,slate_bricks,점판암 벽돌,건축,1
+block,slate_tiles,점판암 타일,건축,1
+block,chiseled_slate,조각된 점판암,건축,1
+block,slate_pillar,점판암 기둥,건축,3
+block,cracked_slate_bricks,금 간 점판암 벽돌,건축,1
+block,mossy_slate_bricks,이끼 낀 점판암 벽돌,건축,1
+block,slate_stairs,점판암 계단,건축,8
+block,slate_slab,점판암 반 블록,건축,3
+block,slate_wall,점판암 담장,건축,1
+block,polished_slate_stairs,윤나는 점판암 계단,건축,8
+block,polished_slate_slab,윤나는 점판암 반 블록,건축,3
+block,polished_slate_wall,윤나는 점판암 담장,건축,1
+block,slate_bricks_stairs,점판암 벽돌 계단,건축,8
+block,slate_bricks_slab,점판암 벽돌 반 블록,건축,3
+block,slate_bricks_wall,점판암 벽돌 담장,건축,1
+block,slate_tiles_stairs,점판암 타일 계단,건축,8
+block,slate_tiles_slab,점판암 타일 반 블록,건축,3
+block,slate_tiles_wall,점판암 타일 담장,건축,1
+block,red_sandstone,붉은 사암,자연,1
+block,polished_red_sandstone,윤나는 붉은 사암,건축,1
+block,red_sandstone_bricks,붉은 사암 벽돌,건축,1
+block,red_sandstone_tiles,붉은 사암 타일,건축,1
+block,chiseled_red_sandstone,조각된 붉은 사암,건축,1
+block,red_sandstone_pillar,붉은 사암 기둥,건축,3
+block,cracked_red_sandstone_bricks,금 간 붉은 사암 벽돌,건축,1
+block,mossy_red_sandstone_bricks,이끼 낀 붉은 사암 벽돌,건축,1
+block,red_sandstone_stairs,붉은 사암 계단,건축,8
+block,red_sandstone_slab,붉은 사암 반 블록,건축,3
+block,red_sandstone_wall,붉은 사암 담장,건축,1
+block,polished_red_sandstone_stairs,윤나는 붉은 사암 계단,건축,8
+block,polished_red_sandstone_slab,윤나는 붉은 사암 반 블록,건축,3
+block,polished_red_sandstone_wall,윤나는 붉은 사암 담장,건축,1
+block,red_sandstone_bricks_stairs,붉은 사암 벽돌 계단,건축,8
+block,red_sandstone_bricks_slab,붉은 사암 벽돌 반 블록,건축,3
+block,red_sandstone_bricks_wall,붉은 사암 벽돌 담장,건축,1
+block,red_sandstone_tiles_stairs,붉은 사암 타일 계단,건축,8
+block,red_sandstone_tiles_slab,붉은 사암 타일 반 블록,건축,3
+block,red_sandstone_tiles_wall,붉은 사암 타일 담장,건축,1
+block,tuff,응회암,자연,1
+block,polished_tuff,윤나는 응회암,건축,1
+block,tuff_bricks,응회암 벽돌,건축,1
+block,tuff_tiles,응회암 타일,건축,1
+block,chiseled_tuff,조각된 응회암,건축,1
+block,tuff_pillar,응회암 기둥,건축,3
+block,cracked_tuff_bricks,금 간 응회암 벽돌,건축,1
+block,mossy_tuff_bricks,이끼 낀 응회암 벽돌,건축,1
+block,tuff_stairs,응회암 계단,건축,8
+block,tuff_slab,응회암 반 블록,건축,3
+block,tuff_wall,응회암 담장,건축,1
+block,polished_tuff_stairs,윤나는 응회암 계단,건축,8
+block,polished_tuff_slab,윤나는 응회암 반 블록,건축,3
+block,polished_tuff_wall,윤나는 응회암 담장,건축,1
+block,tuff_bricks_stairs,응회암 벽돌 계단,건축,8
+block,tuff_bricks_slab,응회암 벽돌 반 블록,건축,3
+block,tuff_bricks_wall,응회암 벽돌 담장,건축,1
+block,tuff_tiles_stairs,응회암 타일 계단,건축,8
+block,tuff_tiles_slab,응회암 타일 반 블록,건축,3
+block,tuff_tiles_wall,응회암 타일 담장,건축,1
+block,jade,옥석,자연,1
+block,polished_jade,윤나는 옥석,건축,1
+block,jade_bricks,옥석 벽돌,건축,1
+block,jade_tiles,옥석 타일,건축,1
+block,chiseled_jade,조각된 옥석,건축,1
+block,jade_pillar,옥석 기둥,건축,3
+block,cracked_jade_bricks,금 간 옥석 벽돌,건축,1
+block,mossy_jade_bricks,이끼 낀 옥석 벽돌,건축,1
+block,jade_stairs,옥석 계단,건축,8
+block,jade_slab,옥석 반 블록,건축,3
+block,jade_wall,옥석 담장,건축,1
+block,polished_jade_stairs,윤나는 옥석 계단,건축,8
+block,polished_jade_slab,윤나는 옥석 반 블록,건축,3
+block,polished_jade_wall,윤나는 옥석 담장,건축,1
+block,jade_bricks_stairs,옥석 벽돌 계단,건축,8
+block,jade_bricks_slab,옥석 벽돌 반 블록,건축,3
+block,jade_bricks_wall,옥석 벽돌 담장,건축,1
+block,jade_tiles_stairs,옥석 타일 계단,건축,8
+block,jade_tiles_slab,옥석 타일 반 블록,건축,3
+block,jade_tiles_wall,옥석 타일 담장,건축,1
+block,moonstone,월석,자연,1
+block,polished_moonstone,윤나는 월석,건축,1
+block,moonstone_bricks,월석 벽돌,건축,1
+block,moonstone_tiles,월석 타일,건축,1
+block,chiseled_moonstone,조각된 월석,건축,1
+block,moonstone_pillar,월석 기둥,건축,3
+block,cracked_moonstone_bricks,금 간 월석 벽돌,건축,1
+block,mossy_moonstone_bricks,이끼 낀 월석 벽돌,건축,1
+block,moonstone_stairs,월석 계단,건축,8
+block,moonstone_slab,월석 반 블록,건축,3
+block,moonstone_wall,월석 담장,건축,1
+block,polished_moonstone_stairs,윤나는 월석 계단,건축,8
+block,polished_moonstone_slab,윤나는 월석 반 블록,건축,3
+block,polished_moonstone_wall,윤나는 월석 담장,건축,1
+block,moonstone_bricks_stairs,월석 벽돌 계단,건축,8
+block,moonstone_bricks_slab,월석 벽돌 반 블록,건축,3
+block,moonstone_bricks_wall,월석 벽돌 담장,건축,1
+block,moonstone_tiles_stairs,월석 타일 계단,건축,8
+block,moonstone_tiles_slab,월석 타일 반 블록,건축,3
+block,moonstone_tiles_wall,월석 타일 담장,건축,1
+block,cobble_stairs,조약돌 계단,건축,8
+block,cobble_wall,조약돌 담장,건축,1
+block,mossy_cobble,이끼 낀 조약돌,건축,1
+block,mossy_cobble_stairs,이끼 낀 조약돌 계단,건축,8
+block,mossy_cobble_slab,이끼 낀 조약돌 반 블록,건축,3
+block,mossy_cobble_wall,이끼 낀 조약돌 담장,건축,1
+block,bricks_stairs,벽돌 계단,건축,8
+block,bricks_slab,벽돌 반 블록,건축,3
+block,bricks_wall,벽돌 담장,건축,1
+block,mud_bricks,흙벽돌,건축,1
+block,mud_bricks_stairs,흙벽돌 계단,건축,8
+block,mud_bricks_slab,흙벽돌 반 블록,건축,3
+block,mud_bricks_wall,흙벽돌 담장,건축,1
+block,carpet_white,하얀색 양탄자,장식,1
+block,concrete_white,하얀색 콘크리트,건축,1
+block,concrete_white_stairs,하얀색 콘크리트 계단,건축,8
+block,concrete_white_slab,하얀색 콘크리트 반 블록,건축,3
+block,concrete_white_wall,하얀색 콘크리트 담장,건축,1
+block,terracotta_white,하얀색 테라코타,건축,1
+block,glazed_white,하얀색 유약 타일,건축,1
+block,glass_white,하얀색 색유리,건축,1
+block,pane_white,하얀색 색유리판,건축,1
+block,bed_white,하얀색 침대,기능,1
+block,lamp_white,하얀색 마력등,기능,2
+block,candle_white,하얀색 양초,장식,2
+block,sofa_white,하얀색 소파,장식,4
+block,cushion_white,하얀색 방석,장식,1
+block,roof_white,하얀색 기와,건축,1
+block,roof_white_stairs,하얀색 기와 계단,건축,8
+block,roof_white_slab,하얀색 기와 반 블록,건축,3
+block,painted_white,하얀색 칠한 판자,건축,1
+block,painted_white_stairs,하얀색 칠한 판자 계단,건축,8
+block,painted_white_slab,하얀색 칠한 판자 반 블록,건축,3
+block,banner_white,하얀색 깃발,장식,4
+block,carpet_red,빨간색 양탄자,장식,1
+block,concrete_red,빨간색 콘크리트,건축,1
+block,concrete_red_stairs,빨간색 콘크리트 계단,건축,8
+block,concrete_red_slab,빨간색 콘크리트 반 블록,건축,3
+block,concrete_red_wall,빨간색 콘크리트 담장,건축,1
+block,terracotta_red,빨간색 테라코타,건축,1
+block,glazed_red,빨간색 유약 타일,건축,1
+block,glass_red,빨간색 색유리,건축,1
+block,pane_red,빨간색 색유리판,건축,1
+block,lamp_red,빨간색 마력등,기능,2
+block,candle_red,빨간색 양초,장식,2
+block,sofa_red,빨간색 소파,장식,4
+block,cushion_red,빨간색 방석,장식,1
+block,roof_red,빨간색 기와,건축,1
+block,roof_red_stairs,빨간색 기와 계단,건축,8
+block,roof_red_slab,빨간색 기와 반 블록,건축,3
+block,painted_red,빨간색 칠한 판자,건축,1
+block,painted_red_stairs,빨간색 칠한 판자 계단,건축,8
+block,painted_red_slab,빨간색 칠한 판자 반 블록,건축,3
+block,banner_red,빨간색 깃발,장식,4
+block,carpet_orange,주황색 양탄자,장식,1
+block,concrete_orange,주황색 콘크리트,건축,1
+block,concrete_orange_stairs,주황색 콘크리트 계단,건축,8
+block,concrete_orange_slab,주황색 콘크리트 반 블록,건축,3
+block,concrete_orange_wall,주황색 콘크리트 담장,건축,1
+block,terracotta_orange,주황색 테라코타,건축,1
+block,glazed_orange,주황색 유약 타일,건축,1
+block,glass_orange,주황색 색유리,건축,1
+block,pane_orange,주황색 색유리판,건축,1
+block,bed_orange,주황색 침대,기능,1
+block,lamp_orange,주황색 마력등,기능,2
+block,candle_orange,주황색 양초,장식,2
+block,sofa_orange,주황색 소파,장식,4
+block,cushion_orange,주황색 방석,장식,1
+block,roof_orange,주황색 기와,건축,1
+block,roof_orange_stairs,주황색 기와 계단,건축,8
+block,roof_orange_slab,주황색 기와 반 블록,건축,3
+block,painted_orange,주황색 칠한 판자,건축,1
+block,painted_orange_stairs,주황색 칠한 판자 계단,건축,8
+block,painted_orange_slab,주황색 칠한 판자 반 블록,건축,3
+block,banner_orange,주황색 깃발,장식,4
+block,carpet_yellow,노란색 양탄자,장식,1
+block,concrete_yellow,노란색 콘크리트,건축,1
+block,concrete_yellow_stairs,노란색 콘크리트 계단,건축,8
+block,concrete_yellow_slab,노란색 콘크리트 반 블록,건축,3
+block,concrete_yellow_wall,노란색 콘크리트 담장,건축,1
+block,terracotta_yellow,노란색 테라코타,건축,1
+block,glazed_yellow,노란색 유약 타일,건축,1
+block,glass_yellow,노란색 색유리,건축,1
+block,pane_yellow,노란색 색유리판,건축,1
+block,bed_yellow,노란색 침대,기능,1
+block,lamp_yellow,노란색 마력등,기능,2
+block,candle_yellow,노란색 양초,장식,2
+block,sofa_yellow,노란색 소파,장식,4
+block,cushion_yellow,노란색 방석,장식,1
+block,roof_yellow,노란색 기와,건축,1
+block,roof_yellow_stairs,노란색 기와 계단,건축,8
+block,roof_yellow_slab,노란색 기와 반 블록,건축,3
+block,painted_yellow,노란색 칠한 판자,건축,1
+block,painted_yellow_stairs,노란색 칠한 판자 계단,건축,8
+block,painted_yellow_slab,노란색 칠한 판자 반 블록,건축,3
+block,banner_yellow,노란색 깃발,장식,4
+block,carpet_green,초록색 양탄자,장식,1
+block,concrete_green,초록색 콘크리트,건축,1
+block,concrete_green_stairs,초록색 콘크리트 계단,건축,8
+block,concrete_green_slab,초록색 콘크리트 반 블록,건축,3
+block,concrete_green_wall,초록색 콘크리트 담장,건축,1
+block,terracotta_green,초록색 테라코타,건축,1
+block,glazed_green,초록색 유약 타일,건축,1
+block,glass_green,초록색 색유리,건축,1
+block,pane_green,초록색 색유리판,건축,1
+block,bed_green,초록색 침대,기능,1
+block,lamp_green,초록색 마력등,기능,2
+block,candle_green,초록색 양초,장식,2
+block,sofa_green,초록색 소파,장식,4
+block,cushion_green,초록색 방석,장식,1
+block,roof_green,초록색 기와,건축,1
+block,roof_green_stairs,초록색 기와 계단,건축,8
+block,roof_green_slab,초록색 기와 반 블록,건축,3
+block,painted_green,초록색 칠한 판자,건축,1
+block,painted_green_stairs,초록색 칠한 판자 계단,건축,8
+block,painted_green_slab,초록색 칠한 판자 반 블록,건축,3
+block,banner_green,초록색 깃발,장식,4
+block,carpet_blue,파란색 양탄자,장식,1
+block,concrete_blue,파란색 콘크리트,건축,1
+block,concrete_blue_stairs,파란색 콘크리트 계단,건축,8
+block,concrete_blue_slab,파란색 콘크리트 반 블록,건축,3
+block,concrete_blue_wall,파란색 콘크리트 담장,건축,1
+block,terracotta_blue,파란색 테라코타,건축,1
+block,glazed_blue,파란색 유약 타일,건축,1
+block,glass_blue,파란색 색유리,건축,1
+block,pane_blue,파란색 색유리판,건축,1
+block,bed_blue,파란색 침대,기능,1
+block,lamp_blue,파란색 마력등,기능,2
+block,candle_blue,파란색 양초,장식,2
+block,sofa_blue,파란색 소파,장식,4
+block,cushion_blue,파란색 방석,장식,1
+block,roof_blue,파란색 기와,건축,1
+block,roof_blue_stairs,파란색 기와 계단,건축,8
+block,roof_blue_slab,파란색 기와 반 블록,건축,3
+block,painted_blue,파란색 칠한 판자,건축,1
+block,painted_blue_stairs,파란색 칠한 판자 계단,건축,8
+block,painted_blue_slab,파란색 칠한 판자 반 블록,건축,3
+block,banner_blue,파란색 깃발,장식,4
+block,carpet_purple,보라색 양탄자,장식,1
+block,concrete_purple,보라색 콘크리트,건축,1
+block,concrete_purple_stairs,보라색 콘크리트 계단,건축,8
+block,concrete_purple_slab,보라색 콘크리트 반 블록,건축,3
+block,concrete_purple_wall,보라색 콘크리트 담장,건축,1
+block,terracotta_purple,보라색 테라코타,건축,1
+block,glazed_purple,보라색 유약 타일,건축,1
+block,glass_purple,보라색 색유리,건축,1
+block,pane_purple,보라색 색유리판,건축,1
+block,bed_purple,보라색 침대,기능,1
+block,lamp_purple,보라색 마력등,기능,2
+block,candle_purple,보라색 양초,장식,2
+block,sofa_purple,보라색 소파,장식,4
+block,cushion_purple,보라색 방석,장식,1
+block,roof_purple,보라색 기와,건축,1
+block,roof_purple_stairs,보라색 기와 계단,건축,8
+block,roof_purple_slab,보라색 기와 반 블록,건축,3
+block,painted_purple,보라색 칠한 판자,건축,1
+block,painted_purple_stairs,보라색 칠한 판자 계단,건축,8
+block,painted_purple_slab,보라색 칠한 판자 반 블록,건축,3
+block,banner_purple,보라색 깃발,장식,4
+block,carpet_black,검은색 양탄자,장식,1
+block,concrete_black,검은색 콘크리트,건축,1
+block,concrete_black_stairs,검은색 콘크리트 계단,건축,8
+block,concrete_black_slab,검은색 콘크리트 반 블록,건축,3
+block,concrete_black_wall,검은색 콘크리트 담장,건축,1
+block,terracotta_black,검은색 테라코타,건축,1
+block,glazed_black,검은색 유약 타일,건축,1
+block,glass_black,검은색 색유리,건축,1
+block,pane_black,검은색 색유리판,건축,1
+block,bed_black,검은색 침대,기능,1
+block,lamp_black,검은색 마력등,기능,2
+block,candle_black,검은색 양초,장식,2
+block,sofa_black,검은색 소파,장식,4
+block,cushion_black,검은색 방석,장식,1
+block,roof_black,검은색 기와,건축,1
+block,roof_black_stairs,검은색 기와 계단,건축,8
+block,roof_black_slab,검은색 기와 반 블록,건축,3
+block,painted_black,검은색 칠한 판자,건축,1
+block,painted_black_stairs,검은색 칠한 판자 계단,건축,8
+block,painted_black_slab,검은색 칠한 판자 반 블록,건축,3
+block,banner_black,검은색 깃발,장식,4
+block,carpet_pink,분홍색 양탄자,장식,1
+block,concrete_pink,분홍색 콘크리트,건축,1
+block,concrete_pink_stairs,분홍색 콘크리트 계단,건축,8
+block,concrete_pink_slab,분홍색 콘크리트 반 블록,건축,3
+block,concrete_pink_wall,분홍색 콘크리트 담장,건축,1
+block,terracotta_pink,분홍색 테라코타,건축,1
+block,glazed_pink,분홍색 유약 타일,건축,1
+block,glass_pink,분홍색 색유리,건축,1
+block,pane_pink,분홍색 색유리판,건축,1
+block,bed_pink,분홍색 침대,기능,1
+block,lamp_pink,분홍색 마력등,기능,2
+block,candle_pink,분홍색 양초,장식,2
+block,sofa_pink,분홍색 소파,장식,4
+block,cushion_pink,분홍색 방석,장식,1
+block,roof_pink,분홍색 기와,건축,1
+block,roof_pink_stairs,분홍색 기와 계단,건축,8
+block,roof_pink_slab,분홍색 기와 반 블록,건축,3
+block,painted_pink,분홍색 칠한 판자,건축,1
+block,painted_pink_stairs,분홍색 칠한 판자 계단,건축,8
+block,painted_pink_slab,분홍색 칠한 판자 반 블록,건축,3
+block,banner_pink,분홍색 깃발,장식,4
+block,carpet_cyan,청록색 양탄자,장식,1
+block,concrete_cyan,청록색 콘크리트,건축,1
+block,concrete_cyan_stairs,청록색 콘크리트 계단,건축,8
+block,concrete_cyan_slab,청록색 콘크리트 반 블록,건축,3
+block,concrete_cyan_wall,청록색 콘크리트 담장,건축,1
+block,terracotta_cyan,청록색 테라코타,건축,1
+block,glazed_cyan,청록색 유약 타일,건축,1
+block,glass_cyan,청록색 색유리,건축,1
+block,pane_cyan,청록색 색유리판,건축,1
+block,bed_cyan,청록색 침대,기능,1
+block,lamp_cyan,청록색 마력등,기능,2
+block,candle_cyan,청록색 양초,장식,2
+block,sofa_cyan,청록색 소파,장식,4
+block,cushion_cyan,청록색 방석,장식,1
+block,roof_cyan,청록색 기와,건축,1
+block,roof_cyan_stairs,청록색 기와 계단,건축,8
+block,roof_cyan_slab,청록색 기와 반 블록,건축,3
+block,painted_cyan,청록색 칠한 판자,건축,1
+block,painted_cyan_stairs,청록색 칠한 판자 계단,건축,8
+block,painted_cyan_slab,청록색 칠한 판자 반 블록,건축,3
+block,banner_cyan,청록색 깃발,장식,4
+block,wool_brown,갈색 양털,건축,1
+block,carpet_brown,갈색 양탄자,장식,1
+block,concrete_brown,갈색 콘크리트,건축,1
+block,concrete_brown_stairs,갈색 콘크리트 계단,건축,8
+block,concrete_brown_slab,갈색 콘크리트 반 블록,건축,3
+block,concrete_brown_wall,갈색 콘크리트 담장,건축,1
+block,terracotta_brown,갈색 테라코타,건축,1
+block,glazed_brown,갈색 유약 타일,건축,1
+block,glass_brown,갈색 색유리,건축,1
+block,pane_brown,갈색 색유리판,건축,1
+block,bed_brown,갈색 침대,기능,1
+block,lamp_brown,갈색 마력등,기능,2
+block,candle_brown,갈색 양초,장식,2
+block,sofa_brown,갈색 소파,장식,4
+block,cushion_brown,갈색 방석,장식,1
+block,roof_brown,갈색 기와,건축,1
+block,roof_brown_stairs,갈색 기와 계단,건축,8
+block,roof_brown_slab,갈색 기와 반 블록,건축,3
+block,painted_brown,갈색 칠한 판자,건축,1
+block,painted_brown_stairs,갈색 칠한 판자 계단,건축,8
+block,painted_brown_slab,갈색 칠한 판자 반 블록,건축,3
+block,banner_brown,갈색 깃발,장식,4
+block,wool_gray,회색 양털,건축,1
+block,carpet_gray,회색 양탄자,장식,1
+block,concrete_gray,회색 콘크리트,건축,1
+block,concrete_gray_stairs,회색 콘크리트 계단,건축,8
+block,concrete_gray_slab,회색 콘크리트 반 블록,건축,3
+block,concrete_gray_wall,회색 콘크리트 담장,건축,1
+block,terracotta_gray,회색 테라코타,건축,1
+block,glazed_gray,회색 유약 타일,건축,1
+block,glass_gray,회색 색유리,건축,1
+block,pane_gray,회색 색유리판,건축,1
+block,bed_gray,회색 침대,기능,1
+block,lamp_gray,회색 마력등,기능,2
+block,candle_gray,회색 양초,장식,2
+block,sofa_gray,회색 소파,장식,4
+block,cushion_gray,회색 방석,장식,1
+block,roof_gray,회색 기와,건축,1
+block,roof_gray_stairs,회색 기와 계단,건축,8
+block,roof_gray_slab,회색 기와 반 블록,건축,3
+block,painted_gray,회색 칠한 판자,건축,1
+block,painted_gray_stairs,회색 칠한 판자 계단,건축,8
+block,painted_gray_slab,회색 칠한 판자 반 블록,건축,3
+block,banner_gray,회색 깃발,장식,4
+block,wool_silver_gray,연회색 양털,건축,1
+block,carpet_silver_gray,연회색 양탄자,장식,1
+block,concrete_silver_gray,연회색 콘크리트,건축,1
+block,concrete_silver_gray_stairs,연회색 콘크리트 계단,건축,8
+block,concrete_silver_gray_slab,연회색 콘크리트 반 블록,건축,3
+block,concrete_silver_gray_wall,연회색 콘크리트 담장,건축,1
+block,terracotta_silver_gray,연회색 테라코타,건축,1
+block,glazed_silver_gray,연회색 유약 타일,건축,1
+block,glass_silver_gray,연회색 색유리,건축,1
+block,pane_silver_gray,연회색 색유리판,건축,1
+block,bed_silver_gray,연회색 침대,기능,1
+block,lamp_silver_gray,연회색 마력등,기능,2
+block,candle_silver_gray,연회색 양초,장식,2
+block,sofa_silver_gray,연회색 소파,장식,4
+block,cushion_silver_gray,연회색 방석,장식,1
+block,roof_silver_gray,연회색 기와,건축,1
+block,roof_silver_gray_stairs,연회색 기와 계단,건축,8
+block,roof_silver_gray_slab,연회색 기와 반 블록,건축,3
+block,painted_silver_gray,연회색 칠한 판자,건축,1
+block,painted_silver_gray_stairs,연회색 칠한 판자 계단,건축,8
+block,painted_silver_gray_slab,연회색 칠한 판자 반 블록,건축,3
+block,banner_silver_gray,연회색 깃발,장식,4
+block,wool_lime,연두색 양털,건축,1
+block,carpet_lime,연두색 양탄자,장식,1
+block,concrete_lime,연두색 콘크리트,건축,1
+block,concrete_lime_stairs,연두색 콘크리트 계단,건축,8
+block,concrete_lime_slab,연두색 콘크리트 반 블록,건축,3
+block,concrete_lime_wall,연두색 콘크리트 담장,건축,1
+block,terracotta_lime,연두색 테라코타,건축,1
+block,glazed_lime,연두색 유약 타일,건축,1
+block,glass_lime,연두색 색유리,건축,1
+block,pane_lime,연두색 색유리판,건축,1
+block,bed_lime,연두색 침대,기능,1
+block,lamp_lime,연두색 마력등,기능,2
+block,candle_lime,연두색 양초,장식,2
+block,sofa_lime,연두색 소파,장식,4
+block,cushion_lime,연두색 방석,장식,1
+block,roof_lime,연두색 기와,건축,1
+block,roof_lime_stairs,연두색 기와 계단,건축,8
+block,roof_lime_slab,연두색 기와 반 블록,건축,3
+block,painted_lime,연두색 칠한 판자,건축,1
+block,painted_lime_stairs,연두색 칠한 판자 계단,건축,8
+block,painted_lime_slab,연두색 칠한 판자 반 블록,건축,3
+block,banner_lime,연두색 깃발,장식,4
+block,wool_sky,하늘색 양털,건축,1
+block,carpet_sky,하늘색 양탄자,장식,1
+block,concrete_sky,하늘색 콘크리트,건축,1
+block,concrete_sky_stairs,하늘색 콘크리트 계단,건축,8
+block,concrete_sky_slab,하늘색 콘크리트 반 블록,건축,3
+block,concrete_sky_wall,하늘색 콘크리트 담장,건축,1
+block,terracotta_sky,하늘색 테라코타,건축,1
+block,glazed_sky,하늘색 유약 타일,건축,1
+block,glass_sky,하늘색 색유리,건축,1
+block,pane_sky,하늘색 색유리판,건축,1
+block,bed_sky,하늘색 침대,기능,1
+block,lamp_sky,하늘색 마력등,기능,2
+block,candle_sky,하늘색 양초,장식,2
+block,sofa_sky,하늘색 소파,장식,4
+block,cushion_sky,하늘색 방석,장식,1
+block,roof_sky,하늘색 기와,건축,1
+block,roof_sky_stairs,하늘색 기와 계단,건축,8
+block,roof_sky_slab,하늘색 기와 반 블록,건축,3
+block,painted_sky,하늘색 칠한 판자,건축,1
+block,painted_sky_stairs,하늘색 칠한 판자 계단,건축,8
+block,painted_sky_slab,하늘색 칠한 판자 반 블록,건축,3
+block,banner_sky,하늘색 깃발,장식,4
+block,wool_magenta,자홍색 양털,건축,1
+block,carpet_magenta,자홍색 양탄자,장식,1
+block,concrete_magenta,자홍색 콘크리트,건축,1
+block,concrete_magenta_stairs,자홍색 콘크리트 계단,건축,8
+block,concrete_magenta_slab,자홍색 콘크리트 반 블록,건축,3
+block,concrete_magenta_wall,자홍색 콘크리트 담장,건축,1
+block,terracotta_magenta,자홍색 테라코타,건축,1
+block,glazed_magenta,자홍색 유약 타일,건축,1
+block,glass_magenta,자홍색 색유리,건축,1
+block,pane_magenta,자홍색 색유리판,건축,1
+block,bed_magenta,자홍색 침대,기능,1
+block,lamp_magenta,자홍색 마력등,기능,2
+block,candle_magenta,자홍색 양초,장식,2
+block,sofa_magenta,자홍색 소파,장식,4
+block,cushion_magenta,자홍색 방석,장식,1
+block,roof_magenta,자홍색 기와,건축,1
+block,roof_magenta_stairs,자홍색 기와 계단,건축,8
+block,roof_magenta_slab,자홍색 기와 반 블록,건축,3
+block,painted_magenta,자홍색 칠한 판자,건축,1
+block,painted_magenta_stairs,자홍색 칠한 판자 계단,건축,8
+block,painted_magenta_slab,자홍색 칠한 판자 반 블록,건축,3
+block,banner_magenta,자홍색 깃발,장식,4
+block,terracotta,테라코타,건축,1
+block,terracotta_stairs,테라코타 계단,건축,8
+block,terracotta_slab,테라코타 반 블록,건축,3
+block,terracotta_wall,테라코타 담장,건축,1
+block,glass_pane,유리판,건축,1
+block,framed_glass,강화 유리,건축,1
+block,frosted_glass,서리 유리,건축,1
+block,copper_ore,구리 광석,자연,1
+block,deep_copper_ore,심층 구리 광석,자연,1
+block,copper_block,구리 블록,건축,1
+block,copper_sheet,구리 강판,건축,1
+block,copper_cut,구리 절단판,건축,1
+block,copper_cut_stairs,구리 절단판 계단,건축,8
+block,copper_cut_slab,구리 절단판 반 블록,건축,3
+block,copper_grate,구리 격자판,건축,1
+block,copper_bars,구리 창살,건축,1
+block,copper_chain,구리 사슬,장식,1
+block,copper_lantern,구리 등불,장식,1
+block,copper_door,구리 문,기능,16
+block,copper_trapdoor,구리 다락문,기능,8
+block,copper_beam,구리 들보,장식,1
+block,tin_ore,주석 광석,자연,1
+block,deep_tin_ore,심층 주석 광석,자연,1
+block,tin_block,주석 블록,건축,1
+block,tin_sheet,주석 강판,건축,1
+block,tin_cut,주석 절단판,건축,1
+block,tin_cut_stairs,주석 절단판 계단,건축,8
+block,tin_cut_slab,주석 절단판 반 블록,건축,3
+block,tin_grate,주석 격자판,건축,1
+block,tin_bars,주석 창살,건축,1
+block,tin_chain,주석 사슬,장식,1
+block,tin_lantern,주석 등불,장식,1
+block,tin_door,주석 문,기능,16
+block,tin_trapdoor,주석 다락문,기능,8
+block,tin_beam,주석 들보,장식,1
+block,bronze_block,청동 블록,건축,1
+block,bronze_sheet,청동 강판,건축,1
+block,bronze_cut,청동 절단판,건축,1
+block,bronze_cut_stairs,청동 절단판 계단,건축,8
+block,bronze_cut_slab,청동 절단판 반 블록,건축,3
+block,bronze_grate,청동 격자판,건축,1
+block,bronze_bars,청동 창살,건축,1
+block,bronze_chain,청동 사슬,장식,1
+block,bronze_lantern,청동 등불,장식,1
+block,bronze_door,청동 문,기능,16
+block,bronze_trapdoor,청동 다락문,기능,8
+block,bronze_beam,청동 들보,장식,1
+block,iron_sheet,철 강판,건축,1
+block,iron_cut,철 절단판,건축,1
+block,iron_cut_stairs,철 절단판 계단,건축,8
+block,iron_cut_slab,철 절단판 반 블록,건축,3
+block,iron_grate,철 격자판,건축,1
+block,iron_bars,철 창살,건축,1
+block,iron_chain,철 사슬,장식,1
+block,iron_lantern,철 등불,장식,1
+block,iron_door,철 문,기능,16
+block,iron_trapdoor,철 다락문,기능,8
+block,iron_beam,철 들보,장식,1
+block,silver_ore,은 광석,자연,1
+block,deep_silver_ore,심층 은 광석,자연,1
+block,silver_block,은 블록,건축,1
+block,silver_sheet,은 강판,건축,1
+block,silver_cut,은 절단판,건축,1
+block,silver_cut_stairs,은 절단판 계단,건축,8
+block,silver_cut_slab,은 절단판 반 블록,건축,3
+block,silver_grate,은 격자판,건축,1
+block,silver_bars,은 창살,건축,1
+block,silver_chain,은 사슬,장식,1
+block,silver_lantern,은 등불,장식,1
+block,silver_door,은 문,기능,16
+block,silver_trapdoor,은 다락문,기능,8
+block,silver_beam,은 들보,장식,1
+block,gold_sheet,금 강판,건축,1
+block,gold_cut,금 절단판,건축,1
+block,gold_cut_stairs,금 절단판 계단,건축,8
+block,gold_cut_slab,금 절단판 반 블록,건축,3
+block,gold_grate,금 격자판,건축,1
+block,gold_bars,금 창살,건축,1
+block,gold_chain,금 사슬,장식,1
+block,gold_lantern,금 등불,장식,1
+block,gold_door,금 문,기능,16
+block,gold_trapdoor,금 다락문,기능,8
+block,gold_beam,금 들보,장식,1
+block,steel_block,강철 블록,건축,1
+block,steel_sheet,강철 강판,건축,1
+block,steel_cut,강철 절단판,건축,1
+block,steel_cut_stairs,강철 절단판 계단,건축,8
+block,steel_cut_slab,강철 절단판 반 블록,건축,3
+block,steel_grate,강철 격자판,건축,1
+block,steel_bars,강철 창살,건축,1
+block,steel_chain,강철 사슬,장식,1
+block,steel_lantern,강철 등불,장식,1
+block,steel_door,강철 문,기능,16
+block,steel_trapdoor,강철 다락문,기능,8
+block,steel_beam,강철 들보,장식,1
+block,mythril_ore,미스릴 광석,자연,1
+block,deep_mythril_ore,심층 미스릴 광석,자연,1
+block,mythril_block,미스릴 블록,건축,1
+block,mythril_sheet,미스릴 강판,건축,1
+block,mythril_cut,미스릴 절단판,건축,1
+block,mythril_cut_stairs,미스릴 절단판 계단,건축,8
+block,mythril_cut_slab,미스릴 절단판 반 블록,건축,3
+block,mythril_grate,미스릴 격자판,건축,1
+block,mythril_bars,미스릴 창살,건축,1
+block,mythril_chain,미스릴 사슬,장식,1
+block,mythril_lantern,미스릴 등불,장식,1
+block,mythril_door,미스릴 문,기능,16
+block,mythril_trapdoor,미스릴 다락문,기능,8
+block,mythril_beam,미스릴 들보,장식,1
+block,obsidium_block,흑요강 블록,건축,1
+block,obsidium_sheet,흑요강 강판,건축,1
+block,obsidium_cut,흑요강 절단판,건축,1
+block,obsidium_cut_stairs,흑요강 절단판 계단,건축,8
+block,obsidium_cut_slab,흑요강 절단판 반 블록,건축,3
+block,obsidium_grate,흑요강 격자판,건축,1
+block,obsidium_bars,흑요강 창살,건축,1
+block,obsidium_chain,흑요강 사슬,장식,1
+block,obsidium_lantern,흑요강 등불,장식,1
+block,obsidium_door,흑요강 문,기능,16
+block,obsidium_trapdoor,흑요강 다락문,기능,8
+block,obsidium_beam,흑요강 들보,장식,1
+block,ruby_ore,루비 광석,자연,1
+block,deep_ruby_ore,심층 루비 광석,자연,1
+block,ruby_block,루비 블록,건축,1
+block,ruby_cluster,루비 군집,자연,1
+block,ruby_lamp,루비 보석등,장식,1
+block,sapphire_ore,사파이어 광석,자연,1
+block,deep_sapphire_ore,심층 사파이어 광석,자연,1
+block,sapphire_block,사파이어 블록,건축,1
+block,sapphire_cluster,사파이어 군집,자연,1
+block,sapphire_lamp,사파이어 보석등,장식,1
+block,topaz_ore,황옥 광석,자연,1
+block,deep_topaz_ore,심층 황옥 광석,자연,1
+block,topaz_block,황옥 블록,건축,1
+block,topaz_cluster,황옥 군집,자연,1
+block,topaz_lamp,황옥 보석등,장식,1
+block,emerald_ore,에메랄드 광석,자연,1
+block,deep_emerald_ore,심층 에메랄드 광석,자연,1
+block,emerald_block,에메랄드 블록,건축,1
+block,emerald_cluster,에메랄드 군집,자연,1
+block,emerald_lamp,에메랄드 보석등,장식,1
+block,amethyst_ore,자수정 광석,자연,1
+block,deep_amethyst_ore,심층 자수정 광석,자연,1
+block,amethyst_block,자수정 블록,건축,1
+block,amethyst_cluster,자수정 군집,자연,1
+block,amethyst_lamp,자수정 보석등,장식,1
+block,podzol,부엽토,자연,1
+block,mycel,균사토,자연,1
+block,red_sand,붉은 모래,자연,1
+block,ash,화산재,자연,1
+block,frozen_dirt,얼어붙은 흙,자연,1
+block,peat,이탄,자연,1
+block,coarse_dirt,거친 흙,자연,1
+block,salt,소금 블록,자연,1
+block,packed_ice,단단한 얼음,자연,1
+block,blue_ice,푸른 얼음,자연,1
+block,pumice,부석,자연,1
+block,magma,마그마 블록,자연,1
+block,lush_moss,무성한 이끼,자연,1
+block,spore_soil,포자 흙,자연,1
+block,crystal_soil,수정 흙,자연,1
+block,sulfur,유황,자연,1
+block,quicksand,유사,자연,1
+block,honey_block,꿀 블록,자연,1
+block,slime_block,점액 블록,자연,1
+block,snow_layer,쌓인 눈,자연,1
+block,moss_carpet,이끼 양탄자,자연,1
+block,petal_carpet,꽃잎 더미,자연,1
+block,leaf_litter,낙엽 더미,자연,1
+block,lavender,라벤더,자연,1
+block,tulip_red,붉은 튤립,자연,1
+block,tulip_yellow,노란 튤립,자연,1
+block,tulip_pink,분홍 튤립,자연,1
+block,daisy,데이지,자연,1
+block,orchid,난초,자연,1
+block,lily,백합,자연,1
+block,sunflower,해바라기,자연,1
+block,poppy,양귀비,자연,1
+block,cornflower,수레국화,자연,1
+block,marigold,금잔화,자연,1
+block,violet,제비꽃,자연,1
+block,rose,장미,자연,1
+block,blue_rose,푸른 장미,자연,1
+block,bellflower,초롱꽃,자연,1
+block,hibiscus,무궁화,자연,1
+block,chrysanthemum,국화,자연,1
+block,camellia,동백꽃,자연,1
+block,snowdrop,설강화,자연,1
+block,fire_lily,불꽃나리,자연,1
+block,moonflower,달맞이꽃,자연,1
+block,ghost_orchid,유령난초,자연,1
+block,spore_blossom,포자꽃,자연,1
+block,desert_bloom,사막꽃,자연,1
+block,crimson_cap,붉은갓버섯,자연,1
+block,brown_cap,갈색갓버섯,자연,1
+block,golden_cap,황금버섯,자연,1
+block,poison_cap,독버섯,자연,1
+block,ice_cap,서리버섯,자연,1
+block,ember_cap,잿불버섯,자연,1
+block,truffle,송로버섯,자연,1
+block,pine_shroom,송이버섯,자연,1
+block,fern,고사리,자연,1
+block,dry_grass,마른 풀,자연,1
+block,ember_grass,잿불 풀,자연,1
+block,spore_grass,포자풀,자연,1
+block,ghost_grass,유령풀,자연,1
+block,red_fern,붉은 고사리,자연,1
+block,crystal_grass,수정풀,자연,1
+block,heather,히스,자연,1
+block,vines,덩굴,자연,4
+block,glow_vines,빛덩굴,자연,4
+block,lily_pad,연잎,자연,1
+block,seagrass,해초,자연,1
+block,kelp,다시마,자연,1
+block,coral_red,붉은 산호 블록,자연,1
+block,coral_fan_red,붉은 부채산호,자연,1
+block,coral_blue,푸른 산호 블록,자연,1
+block,coral_fan_blue,푸른 부채산호,자연,1
+block,coral_yellow,노란 산호 블록,자연,1
+block,coral_fan_yellow,노란 부채산호,자연,1
+block,coral_pink,분홍 산호 블록,자연,1
+block,coral_fan_pink,분홍 부채산호,자연,1
+block,coral_purple,보라 산호 블록,자연,1
+block,coral_fan_purple,보라 부채산호,자연,1
+block,coral_orange,주황 산호 블록,자연,1
+block,coral_fan_orange,주황 부채산호,자연,1
+block,sponge,해면,자연,1
+block,bamboo,대나무,자연,1
+block,bamboo_planks,대나무 판자,건축,1
+block,bamboo_stairs,대나무 계단,건축,8
+block,bamboo_slab,대나무 반 블록,건축,3
+block,strawberry_bush,딸기 덤불,자연,3
+block,blueberry_bush,블루베리 덤불,자연,3
+block,raspberry_bush,라즈베리 덤불,자연,3
+block,blackberry_bush,블랙베리 덤불,자연,3
+block,gooseberry_bush,구스베리 덤불,자연,3
+block,glowberry_bush,빛나는 열매 덤불,자연,3
+block,frostberry_bush,서리 열매 덤불,자연,3
+block,fireberry_bush,불꽃 열매 덤불,자연,3
+block,coffee_bush,커피나무,자연,3
+block,grape_bush,포도나무,자연,3
+block,carrot_crop,당근 작물,자연,4
+block,potato_crop,감자 작물,자연,4
+block,radish_crop,무 작물,자연,4
+block,beet_crop,비트 작물,자연,4
+block,onion_crop,양파 작물,자연,4
+block,garlic_crop,마늘 작물,자연,4
+block,ginger_crop,생강 작물,자연,4
+block,rice_crop,벼 작물,자연,4
+block,barley_crop,보리 작물,자연,4
+block,corn_crop,옥수수 작물,자연,4
+block,rye_crop,호밀 작물,자연,4
+block,tomato_crop,토마토 작물,자연,4
+block,chili_crop,고추 작물,자연,4
+block,eggplant_crop,가지 작물,자연,4
+block,cucumber_crop,오이 작물,자연,4
+block,bean_crop,콩 작물,자연,4
+block,soybean_crop,대두 작물,자연,4
+block,cabbage_crop,양배추 작물,자연,4
+block,napa_crop,배추 작물,자연,4
+block,lettuce_crop,상추 작물,자연,4
+block,spinach_crop,시금치 작물,자연,4
+block,cotton_crop,목화 작물,자연,4
+block,peanut_crop,땅콩 작물,자연,4
+block,tea_crop,찻잎 작물,자연,4
+block,pepper_corn_crop,후추 작물,자연,4
+block,sesame_crop,참깨 작물,자연,4
+block,pumpkin,호박,자연,1
+block,carved_pumpkin,조각 호박,장식,4
+block,jack_lantern,호박등,장식,4
+block,melon,수박,자연,1
+block,pumpkin_stem,호박 덩굴,자연,4
+block,melon_stem,수박 덩굴,자연,4
+block,hay_bale,건초 더미,건축,3
+block,giant_red_cap,거대 붉은버섯 갓,자연,1
+block,giant_brown_cap,거대 갈색버섯 갓,자연,1
+block,giant_glow_cap,거대 빛버섯 갓,자연,1
+block,giant_stem,거대 버섯 자루,자연,1
+block,cobweb,거미줄,자연,1
+block,pebbles,조약돌 더미,자연,1
+block,seashells,조개 무더기,자연,1
+block,bone_pile,뼈 더미,자연,1
+block,twigs,잔가지,자연,1
+block,blast_furnace,용광로,기능,8
+block,smoker,훈연기,기능,8
+block,kiln,가마,기능,8
+block,alloy_smelter,합금로,기능,8
+block,crusher,분쇄기,기능,8
+block,press,압착기,기능,8
+block,mill,제분기,기능,8
+block,cooking_pot,가마솥 조리대,기능,8
+block,oven,오븐,기능,8
+block,juicer,착즙기,기능,8
+block,drying_rack,건조대,기능,8
+block,fermenter,발효통,기능,8
+block,brewing_stand,양조대,기능,8
+block,composter,퇴비통,기능,8
+block,churn,교유기,기능,8
+block,freezer,냉동고,기능,8
+block,recycler,분해기,기능,8
+block,extractor,추출기,기능,8
+block,campfire,모닥불,기능,1
+block,sawmill,제재소,기능,4
+block,stonecutter,석재 절단기,기능,4
+block,loom,직조기,기능,4
+block,smithy,대장간 작업대,기능,4
+block,jeweler,세공대,기능,4
+block,engineer,기계 제작대,기능,4
+block,altar,각인대,기능,4
+block,anvil,수리 모루,기능,4
+block,tannery,무두질대,기능,4
+block,lever,레버,기능,12
+block,stone_button,돌 버튼,기능,12
+block,stone_plate,돌 압력판,기능,2
+block,gold_plate_trigger,황금 압력판,기능,2
+block,iron_plate_trigger,철 압력판,기능,2
+block,wire,마력선,기능,2
+block,day_sensor,햇빛 감지기,기능,8
+block,motion_sensor,움직임 감지기,기능,8
+block,signal_inverter,신호 반전기,기능,8
+block,signal_clock,신호 시계,기능,8
+block,hopper,깔때기,기능,1
+block,conveyor,운반 벨트,기능,4
+block,dropper,투하기,기능,4
+block,dispenser,발사기,기능,4
+block,breaker,자동 채굴기,기능,4
+block,placer,자동 설치기,기능,4
+block,harvester,자동 수확기,기능,4
+block,sprinkler,살수기,기능,1
+block,vacuum,자석 수집기,기능,4
+block,fan,송풍기,기능,4
+block,jump_pad,점프대,기능,1
+block,elevator,승강기 발판,기능,1
+block,repeller,수호석,기능,1
+block,beacon,치유의 등대,기능,1
+block,trough,여물통,기능,1
+block,fish_trap,통발,기능,1
+block,quarry,조약돌 생성기,기능,4
+block,mob_trap,자동 창살,기능,1
+block,beehive,벌통,기능,4
+block,wild_hive,야생 벌집,자연,1
+block,note_block,소리 블록,기능,1
+block,jukebox,주크박스,기능,1
+block,bell,종,기능,1
+block,waypoint,이정표 석,기능,1
+block,trash,휴지통,기능,1
+block,safe,금고,기능,4
+block,void_chest,공허 상자,기능,4
+block,large_chest,대형 상자,기능,1
+block,clock,벽시계,기능,4
+block,barometer,날씨 관측기,기능,1
+block,sink,개수대,기능,1
+block,planter,화단 상자,기능,1
+block,scarecrow,허수아비,기능,1
+block,crystal_torch,수정 횃불,기능,5
+block,ghost_torch,유령 횃불,기능,5
+block,copper_torch,구리 횃불,기능,5
+block,pig_statue,선돼지 동상,장식,4
+block,golem_statue,골렘 석상,장식,4
+block,clay_vase,토기 화병,장식,1
+block,marble_vase,대리석 화병,장식,1
+block,jade_vase,옥 화병,장식,1
+block,fireplace,벽난로,장식,4
+block,street_lamp,가로등,장식,1
+block,candelabra,촛대,장식,1
+block,bathtub,욕조,장식,1
+block,bench,정원 벤치,장식,4
+block,globe,지구본,장식,1
+block,hourglass,모래시계,장식,1
+block,weapon_rack,무기 거치대,장식,4
+block,book_pile,책 더미,장식,1
+block,sandcastle,모래성,장식,1
+block,snowman,눈사람,장식,1
+block,tombstone,묘비,장식,4
+block,feast_table,잔칫상,장식,1
+block,jangdok,장독,장식,1
+block,painting_sunset,그림: 노을,장식,4
+block,painting_mountain,그림: 산수,장식,4
+block,painting_pig,그림: 선돼지 초상,장식,4
+block,painting_obsidian,그림: 흑요석 성,장식,4
+block,painting_sea,그림: 바다,장식,4
+block,painting_forest,그림: 숲,장식,4
+block,painting_night,그림: 밤하늘,장식,4
+block,painting_flower,그림: 꽃병,장식,4
+block,loot_chest_smith,대장간 보물 상자,자연,1
+block,loot_chest_library,서고 보물 상자,자연,1
+block,loot_chest_food,식량 보물 상자,자연,1
+block,loot_chest_potion,약방 보물 상자,자연,1
+block,loot_chest_bandit,산적 보물 상자,자연,1
+block,loot_chest_pyramid,피라미드 보물 상자,자연,1
+block,loot_chest_jungle,밀림 보물 상자,자연,1
+block,loot_chest_sea,바다 보물 상자,자연,1
+block,loot_chest_mine,폐광 보물 상자,자연,1
+block,loot_chest_mansion,저택 보물 상자,자연,1
+block,loot_chest_frost,서리 보물 상자,자연,1
+block,loot_chest_fire,화염 보물 상자,자연,1
+block,loot_chest_forest,성역 보물 상자,자연,1
+block,loot_chest_gold,황금 보물 상자,자연,1
+block,loot_chest_dragon,용 보물 상자,자연,1
+block,loot_chest_storm,폭풍 보물 상자,자연,1
+block,loot_chest_sky,하늘 보물 상자,자연,1
+block,loot_chest_crystal,수정 보물 상자,자연,1
+block,loot_chest_spider,거미 보물 상자,자연,1
+item,wood_pickaxe,나무 곡괭이,도구,
+item,wood_axe,나무 도끼,도구,
+item,wood_shovel,나무 삽,도구,
+item,wood_hoe,나무 괭이,도구,
+item,wood_sword,나무 검,전투,
+item,stone_pickaxe,돌 곡괭이,도구,
+item,stone_axe,돌 도끼,도구,
+item,stone_shovel,돌 삽,도구,
+item,stone_hoe,돌 괭이,도구,
+item,stone_sword,돌 검,전투,
+item,iron_pickaxe,철 곡괭이,도구,
+item,iron_axe,철 도끼,도구,
+item,iron_shovel,철 삽,도구,
+item,iron_hoe,철 괭이,도구,
+item,iron_sword,철 검,전투,
+item,crystal_pickaxe,수정 곡괭이,도구,
+item,crystal_axe,수정 도끼,도구,
+item,crystal_shovel,수정 삽,도구,
+item,crystal_hoe,수정 괭이,도구,
+item,crystal_sword,수정 검,전투,
+item,obsidian_pickaxe,흑요석 곡괭이,도구,
+item,obsidian_axe,흑요석 도끼,도구,
+item,obsidian_shovel,흑요석 삽,도구,
+item,obsidian_hoe,흑요석 괭이,도구,
+item,obsidian_sword,흑요석 검,전투,
+item,leather_helmet,가죽 투구,전투,
+item,leather_chestplate,가죽 흉갑,전투,
+item,leather_leggings,가죽 각반,전투,
+item,leather_boots,가죽 장화,전투,
+item,iron_helmet,철 투구,전투,
+item,iron_chestplate,철 흉갑,전투,
+item,iron_leggings,철 각반,전투,
+item,iron_boots,철 장화,전투,
+item,obsidian_helmet,흑요석 투구,전투,
+item,obsidian_chestplate,흑요석 흉갑,전투,
+item,obsidian_leggings,흑요석 각반,전투,
+item,obsidian_boots,흑요석 장화,전투,
+item,stick,막대기,재료,
+item,coal,석탄,재료,
+item,charcoal,숯,재료,
+item,raw_iron,철 원석,재료,
+item,raw_gold,금 원석,재료,
+item,iron_ingot,철 주괴,재료,
+item,gold_ingot,금 주괴,재료,
+item,crystal,수정,재료,
+item,ember_dust,잿불 가루,재료,
+item,obsidian_shard,흑요석 조각,재료,
+item,leather,가죽,재료,
+item,feather,깃털,재료,
+item,string,실,재료,
+item,bone,뼈,재료,
+item,shadow_essence,그림자 정수,재료,
+item,slime_gel,늪 점액,재료,
+item,wheat,밀,재료,
+item,wheat_seeds,밀 씨앗,재료,
+item,yam,고구마,재료,
+item,baked_yam,군고구마,재료,
+item,bread,빵,재료,
+item,apple,사과,재료,
+item,raw_pork,생돼지고기,재료,
+item,cooked_pork,구운 돼지고기,재료,
+item,raw_beef,생소고기,재료,
+item,cooked_beef,구운 소고기,재료,
+item,raw_chicken,생닭고기,재료,
+item,cooked_chicken,구운 닭고기,재료,
+item,raw_mutton,생양고기,재료,
+item,cooked_mutton,구운 양고기,재료,
+item,mushroom_stew,버섯 스튜,재료,
+item,bucket,양동이,도구,
+item,water_bucket,물 양동이,도구,
+item,lava_bucket,용암 양동이,도구,
+item,bow,활,전투,
+item,arrow,화살,전투,
+item,ember_orb,잿불 구슬,전투,
+item,edit_wand,건축 지팡이,도구,
+item,healing_salve,치유 연고,물약,
+item,shears,가위,도구,
+item,piggy_charm,선돼지 부적,재료,
+item,copper_ingot,구리 주괴,재료,
+item,copper_nugget,구리 조각,재료,
+item,copper_dust,구리 가루,재료,
+item,copper_plate,구리 판,재료,
+item,raw_copper,구리 원석,재료,
+item,tin_ingot,주석 주괴,재료,
+item,tin_nugget,주석 조각,재료,
+item,tin_dust,주석 가루,재료,
+item,tin_plate,주석 판,재료,
+item,raw_tin,주석 원석,재료,
+item,bronze_ingot,청동 주괴,재료,
+item,bronze_nugget,청동 조각,재료,
+item,bronze_dust,청동 가루,재료,
+item,bronze_plate,청동 판,재료,
+item,iron_nugget,철 조각,재료,
+item,iron_dust,철 가루,재료,
+item,iron_plate,철 판,재료,
+item,silver_ingot,은 주괴,재료,
+item,silver_nugget,은 조각,재료,
+item,silver_dust,은 가루,재료,
+item,silver_plate,은 판,재료,
+item,raw_silver,은 원석,재료,
+item,gold_nugget,금 조각,재료,
+item,gold_dust,금 가루,재료,
+item,gold_plate,금 판,재료,
+item,steel_ingot,강철 주괴,재료,
+item,steel_nugget,강철 조각,재료,
+item,steel_dust,강철 가루,재료,
+item,steel_plate,강철 판,재료,
+item,mythril_ingot,미스릴 주괴,재료,
+item,mythril_nugget,미스릴 조각,재료,
+item,mythril_dust,미스릴 가루,재료,
+item,mythril_plate,미스릴 판,재료,
+item,raw_mythril,미스릴 원석,재료,
+item,obsidium_ingot,흑요강 주괴,재료,
+item,obsidium_nugget,흑요강 조각,재료,
+item,obsidium_dust,흑요강 가루,재료,
+item,obsidium_plate,흑요강 판,재료,
+item,ruby,루비,재료,
+item,ruby_dust,루비 가루,재료,
+item,sapphire,사파이어,재료,
+item,sapphire_dust,사파이어 가루,재료,
+item,topaz,황옥,재료,
+item,topaz_dust,황옥 가루,재료,
+item,emerald,에메랄드,재료,
+item,emerald_dust,에메랄드 가루,재료,
+item,amethyst,자수정,재료,
+item,amethyst_dust,자수정 가루,재료,
+item,dye_white,하얀 염료,재료,
+item,dye_red,빨간 염료,재료,
+item,dye_orange,주황 염료,재료,
+item,dye_yellow,노란 염료,재료,
+item,dye_green,초록 염료,재료,
+item,dye_blue,파란 염료,재료,
+item,dye_purple,보라 염료,재료,
+item,dye_black,검은 염료,재료,
+item,dye_pink,분홍 염료,재료,
+item,dye_cyan,청록 염료,재료,
+item,dye_brown,갈 염료,재료,
+item,dye_gray,회 염료,재료,
+item,dye_silver_gray,연회 염료,재료,
+item,dye_lime,연두 염료,재료,
+item,dye_sky,하늘 염료,재료,
+item,dye_magenta,자홍 염료,재료,
+item,gear,톱니바퀴,재료,
+item,spring,용수철,재료,
+item,paper,종이,재료,
+item,book,책,재료,
+item,flint,부싯돌,재료,
+item,shell,조개껍데기,재료,
+item,pearl,진주,재료,
+item,salt_pile,소금,재료,
+item,sulfur_dust,유황 가루,재료,
+item,snowball,눈뭉치,전투,
+item,beeswax,밀랍,재료,
+item,honeycomb,벌집 조각,재료,
+item,rope,밧줄,재료,
+item,cloth,천,재료,
+item,fertilizer,비료,재료,
+item,fur,모피,재료,
+item,scale,비늘,재료,
+item,dragon_scale,용의 비늘,재료,
+item,fang,송곳니,재료,
+item,claw,발톱,재료,
+item,horn,뿔,재료,
+item,venom_gland,독샘,재료,
+item,fire_core,불의 핵,재료,
+item,frost_core,서리 핵,재료,
+item,storm_core,폭풍 핵,재료,
+item,void_core,공허 핵,재료,
+item,nature_core,생명 핵,재료,
+item,ectoplasm,영혼 점액,재료,
+item,crab_shell,게 껍데기,재료,
+item,ink_sac,먹물 주머니,재료,
+item,spider_eye,거미 눈알,재료,
+item,silk,명주실,재료,
+item,golem_heart,골렘의 심장,재료,
+item,rune_stone,룬석,재료,
+item,ancient_coin,고대 주화,재료,
+item,vial,빈 병,재료,
+item,water_bottle,물병,재료,
+item,plant_fiber,식물 섬유,재료,
+item,map_paper,양피지,재료,
+item,wood_dagger,나무 단검,전투,
+item,wood_spear,나무 창,전투,
+item,wood_hammer,나무 망치,도구,
+item,wood_scythe,나무 낫,도구,
+item,wood_battleaxe,나무 전투 도끼,전투,
+item,stone_dagger,돌 단검,전투,
+item,stone_spear,돌 창,전투,
+item,stone_hammer,돌 망치,도구,
+item,stone_scythe,돌 낫,도구,
+item,stone_battleaxe,돌 전투 도끼,전투,
+item,iron_dagger,철 단검,전투,
+item,iron_spear,철 창,전투,
+item,iron_hammer,철 망치,도구,
+item,iron_scythe,철 낫,도구,
+item,iron_battleaxe,철 전투 도끼,전투,
+item,crystal_dagger,수정 단검,전투,
+item,crystal_spear,수정 창,전투,
+item,crystal_hammer,수정 망치,도구,
+item,crystal_scythe,수정 낫,도구,
+item,crystal_battleaxe,수정 전투 도끼,전투,
+item,obsidian_dagger,흑요석 단검,전투,
+item,obsidian_spear,흑요석 창,전투,
+item,obsidian_hammer,흑요석 망치,도구,
+item,obsidian_scythe,흑요석 낫,도구,
+item,obsidian_battleaxe,흑요석 전투 도끼,전투,
+item,copper_pickaxe,구리 곡괭이,도구,
+item,copper_axe,구리 도끼,도구,
+item,copper_shovel,구리 삽,도구,
+item,copper_hoe,구리 괭이,도구,
+item,copper_sword,구리 검,전투,
+item,copper_dagger,구리 단검,전투,
+item,copper_spear,구리 창,전투,
+item,copper_hammer,구리 망치,도구,
+item,copper_scythe,구리 낫,도구,
+item,copper_battleaxe,구리 전투 도끼,전투,
+item,bronze_pickaxe,청동 곡괭이,도구,
+item,bronze_axe,청동 도끼,도구,
+item,bronze_shovel,청동 삽,도구,
+item,bronze_hoe,청동 괭이,도구,
+item,bronze_sword,청동 검,전투,
+item,bronze_dagger,청동 단검,전투,
+item,bronze_spear,청동 창,전투,
+item,bronze_hammer,청동 망치,도구,
+item,bronze_scythe,청동 낫,도구,
+item,bronze_battleaxe,청동 전투 도끼,전투,
+item,silver_pickaxe,은 곡괭이,도구,
+item,silver_axe,은 도끼,도구,
+item,silver_shovel,은 삽,도구,
+item,silver_hoe,은 괭이,도구,
+item,silver_sword,은 검,전투,
+item,silver_dagger,은 단검,전투,
+item,silver_spear,은 창,전투,
+item,silver_hammer,은 망치,도구,
+item,silver_scythe,은 낫,도구,
+item,silver_battleaxe,은 전투 도끼,전투,
+item,gold_pickaxe,금 곡괭이,도구,
+item,gold_axe,금 도끼,도구,
+item,gold_shovel,금 삽,도구,
+item,gold_hoe,금 괭이,도구,
+item,gold_sword,금 검,전투,
+item,gold_dagger,금 단검,전투,
+item,gold_spear,금 창,전투,
+item,gold_hammer,금 망치,도구,
+item,gold_scythe,금 낫,도구,
+item,gold_battleaxe,금 전투 도끼,전투,
+item,steel_pickaxe,강철 곡괭이,도구,
+item,steel_axe,강철 도끼,도구,
+item,steel_shovel,강철 삽,도구,
+item,steel_hoe,강철 괭이,도구,
+item,steel_sword,강철 검,전투,
+item,steel_dagger,강철 단검,전투,
+item,steel_spear,강철 창,전투,
+item,steel_hammer,강철 망치,도구,
+item,steel_scythe,강철 낫,도구,
+item,steel_battleaxe,강철 전투 도끼,전투,
+item,mythril_pickaxe,미스릴 곡괭이,도구,
+item,mythril_axe,미스릴 도끼,도구,
+item,mythril_shovel,미스릴 삽,도구,
+item,mythril_hoe,미스릴 괭이,도구,
+item,mythril_sword,미스릴 검,전투,
+item,mythril_dagger,미스릴 단검,전투,
+item,mythril_spear,미스릴 창,전투,
+item,mythril_hammer,미스릴 망치,도구,
+item,mythril_scythe,미스릴 낫,도구,
+item,mythril_battleaxe,미스릴 전투 도끼,전투,
+item,obsidium_pickaxe,흑요강 곡괭이,도구,
+item,obsidium_axe,흑요강 도끼,도구,
+item,obsidium_shovel,흑요강 삽,도구,
+item,obsidium_hoe,흑요강 괭이,도구,
+item,obsidium_sword,흑요강 검,전투,
+item,obsidium_dagger,흑요강 단검,전투,
+item,obsidium_spear,흑요강 창,전투,
+item,obsidium_hammer,흑요강 망치,도구,
+item,obsidium_scythe,흑요강 낫,도구,
+item,obsidium_battleaxe,흑요강 전투 도끼,전투,
+item,copper_helmet,구리 투구,전투,
+item,copper_chestplate,구리 흉갑,전투,
+item,copper_leggings,구리 각반,전투,
+item,copper_boots,구리 장화,전투,
+item,bronze_helmet,청동 투구,전투,
+item,bronze_chestplate,청동 흉갑,전투,
+item,bronze_leggings,청동 각반,전투,
+item,bronze_boots,청동 장화,전투,
+item,silver_helmet,은 투구,전투,
+item,silver_chestplate,은 흉갑,전투,
+item,silver_leggings,은 각반,전투,
+item,silver_boots,은 장화,전투,
+item,gold_helmet,금 투구,전투,
+item,gold_chestplate,금 흉갑,전투,
+item,gold_leggings,금 각반,전투,
+item,gold_boots,금 장화,전투,
+item,steel_helmet,강철 투구,전투,
+item,steel_chestplate,강철 흉갑,전투,
+item,steel_leggings,강철 각반,전투,
+item,steel_boots,강철 장화,전투,
+item,crystal_helmet,수정 투구,전투,
+item,crystal_chestplate,수정 흉갑,전투,
+item,crystal_leggings,수정 각반,전투,
+item,crystal_boots,수정 장화,전투,
+item,mythril_helmet,미스릴 투구,전투,
+item,mythril_chestplate,미스릴 흉갑,전투,
+item,mythril_leggings,미스릴 각반,전투,
+item,mythril_boots,미스릴 장화,전투,
+item,obsidium_helmet,흑요강 투구,전투,
+item,obsidium_chestplate,흑요강 흉갑,전투,
+item,obsidium_leggings,흑요강 각반,전투,
+item,obsidium_boots,흑요강 장화,전투,
+item,fur_helmet,모피 투구,전투,
+item,fur_chestplate,모피 흉갑,전투,
+item,fur_leggings,모피 각반,전투,
+item,fur_boots,모피 장화,전투,
+item,scale_helmet,비늘 투구,전투,
+item,scale_chestplate,비늘 흉갑,전투,
+item,scale_leggings,비늘 각반,전투,
+item,scale_boots,비늘 장화,전투,
+item,dragon_helmet,용비늘 투구,전투,
+item,dragon_chestplate,용비늘 흉갑,전투,
+item,dragon_leggings,용비늘 각반,전투,
+item,dragon_boots,용비늘 장화,전투,
+item,cloth_helmet,천 투구,전투,
+item,cloth_chestplate,천 흉갑,전투,
+item,cloth_leggings,천 각반,전투,
+item,cloth_boots,천 장화,전투,
+item,wooden_shield,나무 방패,전투,
+item,copper_shield,구리 방패,전투,
+item,iron_shield,철 방패,전투,
+item,steel_shield,강철 방패,전투,
+item,mythril_shield,미스릴 방패,전투,
+item,obsidium_shield,흑요강 방패,전투,
+item,short_bow,단궁,전투,
+item,long_bow,장궁,전투,
+item,crystal_bow,수정 활,전투,
+item,shadow_bow,그림자 활,전투,
+item,crossbow,석궁,전투,
+item,heavy_crossbow,중석궁,전투,
+item,rapid_crossbow,연발 석궁,전투,
+item,fire_arrow,불화살,전투,
+item,ice_arrow,얼음 화살,전투,
+item,poison_arrow,독화살,전투,
+item,blast_arrow,폭발 화살,전투,
+item,light_arrow,빛 화살,전투,
+item,crystal_arrow,수정 화살,전투,
+item,silver_arrow,은 화살,전투,
+item,warp_arrow,귀환 화살,전투,
+item,frost_orb,서리 구슬,전투,
+item,bomb,폭탄,전투,
+item,mega_bomb,대형 폭탄,전투,
+item,smoke_bomb,연막탄,전투,
+item,warp_orb,도약 구슬,전투,
+item,shuriken,표창,전투,
+item,holy_water,성수,전투,
+item,spark_orb,번개 구슬,전투,
+item,ember_staff,잿불 지팡이,전투,
+item,frost_staff,서리 지팡이,전투,
+item,storm_staff,폭풍 지팡이,전투,
+item,void_staff,공허 지팡이,전투,
+item,nature_staff,생명 지팡이,전투,
+item,fishing_rod,낚싯대,도구,
+item,steel_rod,강철 낚싯대,도구,
+item,master_rod,명인의 낚싯대,도구,
+item,compass,나침반,도구,
+item,pocket_clock,회중시계,도구,
+item,spyglass,망원경,도구,
+item,wrench,렌치,도구,
+item,watering_can,물뿌리개,도구,
+item,recall_scroll,귀환 두루마리,도구,
+item,growth_scroll,성장 두루마리,도구,
+item,rain_scroll,기우 두루마리,도구,
+item,light_scroll,광명 두루마리,도구,
+item,seeker_scroll,탐색 두루마리,도구,
+item,flint_steel,부시,도구,
+item,bag,가방,도구,
+item,saddle_whistle,길들임 피리,도구,
+item,name_tag,이름표,도구,
+item,mob_net,포획망,도구,
+item,speed_ring,질풍의 반지,전투,
+item,strength_ring,힘의 반지,전투,
+item,miner_ring,광부의 반지,전투,
+item,life_ring,생명의 반지,전투,
+item,frost_ring,온기의 반지,전투,
+item,luck_ring,행운의 반지,전투,
+item,guard_amulet,수호 부적,전투,
+item,fire_amulet,화염 부적,전투,
+item,sea_amulet,바다 부적,전투,
+item,owl_amulet,올빼미 부적,전투,
+item,magnet_amulet,자석 부적,전투,
+item,feather_cape,깃털 망토,전투,
+item,leap_cape,도약 망토,전투,
+item,shadow_cape,그림자 망토,전투,
+item,hero_cape,영웅의 망토,전투,
+item,travel_cape,여행자 망토,전투,
+item,milk_bucket,우유 양동이,음식,
+item,carrot,당근,음식,
+item,potato,감자,음식,
+item,radish,무,음식,
+item,radish_seeds,무 씨앗,자연,
+item,beet,비트,음식,
+item,beet_seeds,비트 씨앗,자연,
+item,onion,양파,음식,
+item,garlic,마늘,음식,
+item,ginger,생강,음식,
+item,rice,벼,재료,
+item,rice_seeds,벼 씨앗,자연,
+item,barley,보리,재료,
+item,barley_seeds,보리 씨앗,자연,
+item,corn,옥수수,음식,
+item,corn_seeds,옥수수 씨앗,자연,
+item,rye,호밀,재료,
+item,rye_seeds,호밀 씨앗,자연,
+item,tomato,토마토,음식,
+item,tomato_seeds,토마토 씨앗,자연,
+item,chili,고추,음식,
+item,chili_seeds,고추 씨앗,자연,
+item,eggplant,가지,음식,
+item,eggplant_seeds,가지 씨앗,자연,
+item,cucumber,오이,음식,
+item,cucumber_seeds,오이 씨앗,자연,
+item,bean,콩,음식,
+item,bean_seeds,콩 씨앗,자연,
+item,soybean,대두,음식,
+item,soybean_seeds,대두 씨앗,자연,
+item,cabbage,양배추,음식,
+item,cabbage_seeds,양배추 씨앗,자연,
+item,napa,배추,음식,
+item,napa_seeds,배추 씨앗,자연,
+item,lettuce,상추,음식,
+item,lettuce_seeds,상추 씨앗,자연,
+item,spinach,시금치,음식,
+item,spinach_seeds,시금치 씨앗,자연,
+item,cotton,목화,재료,
+item,cotton_seeds,목화 씨앗,자연,
+item,peanut,땅콩,음식,
+item,peanut_seeds,땅콩 씨앗,자연,
+item,tea,찻잎,재료,
+item,tea_seeds,찻잎 씨앗,자연,
+item,pepper_corn,후추,재료,
+item,pepper_corn_seeds,후추 씨앗,자연,
+item,sesame,참깨,재료,
+item,sesame_seeds,참깨 씨앗,자연,
+item,pumpkin_seeds,호박씨,자연,
+item,melon_seeds,수박씨,자연,
+item,melon_slice,수박 조각,음식,
+item,strawberry,딸기,음식,
+item,blueberry,블루베리,음식,
+item,raspberry,라즈베리,음식,
+item,blackberry,블랙베리,음식,
+item,gooseberry,구스베리,음식,
+item,glowberry,빛나는 열매,음식,
+item,frostberry,서리 열매,음식,
+item,fireberry,불꽃 열매,음식,
+item,grape,포도,음식,
+item,coffee_bean,커피콩,재료,
+item,banana,바나나,음식,
+item,orange,오렌지,음식,
+item,lemon,레몬,음식,
+item,peach,복숭아,음식,
+item,pear,배,음식,
+item,persimmon,감,음식,
+item,mango,망고,음식,
+item,coconut,코코넛,음식,
+item,cherry_fruit,체리,음식,
+item,acorn,도토리,음식,
+item,chestnut,밤,음식,
+item,jujube,대추,음식,
+item,sugar,설탕,재료,
+item,flour,밀가루,재료,
+item,rice_flour,쌀가루,재료,
+item,cocoa,코코아 가루,재료,
+item,yeast,효모,재료,
+item,butter,버터,재료,
+item,cream,생크림,재료,
+item,tofu,두부,재료,
+item,noodles,국수,재료,
+item,gochujang,고추장,재료,
+item,soy_sauce,간장,재료,
+item,vinegar,식초,재료,
+item,curry_powder,카레 가루,재료,
+item,broth,육수,재료,
+item,dough,반죽,재료,
+item,ground_meat,다진 고기,재료,
+item,red_pepper_flakes,고춧가루,재료,
+item,chocolate,초콜릿,음식,
+item,kelp_leaf,다시마 잎,음식,
+item,dried_kelp,마른 다시마,음식,
+item,egg,달걀,재료,
+item,doenjang,된장,재료,
+item,sesame_oil,참기름,재료,
+item,honey_bottle,꿀병,음식,
+item,malt,맥아,재료,
+item,raw_rabbit,생토끼고기,음식,
+item,cooked_rabbit,구운 토끼고기,음식,
+item,raw_venison,생사슴고기,음식,
+item,cooked_venison,구운 사슴고기,음식,
+item,raw_duck,생오리고기,음식,
+item,cooked_duck,구운 오리고기,음식,
+item,raw_bear,생곰고기,음식,
+item,cooked_bear,구운 곰고기,음식,
+item,raw_goat,생염소고기,음식,
+item,cooked_goat,구운 염소고기,음식,
+item,raw_crab,생게살,음식,
+item,cooked_crab,구운 게살,음식,
+item,raw_squid,생오징어,음식,
+item,cooked_squid,구운 오징어,음식,
+item,raw_frog,생개구리 다리,음식,
+item,cooked_frog,구운 개구리 다리,음식,
+item,raw_ostrich,생타조고기,음식,
+item,cooked_ostrich,구운 타조고기,음식,
+item,carp,잉어,음식,
+item,grilled_carp,잉어 구이,음식,
+item,trout,송어,음식,
+item,grilled_trout,송어 구이,음식,
+item,salmon,연어,음식,
+item,grilled_salmon,연어 구이,음식,
+item,cod,대구,음식,
+item,grilled_cod,대구 구이,음식,
+item,tuna,참치,음식,
+item,grilled_tuna,참치 구이,음식,
+item,mackerel,고등어,음식,
+item,grilled_mackerel,고등어 구이,음식,
+item,catfish,메기,음식,
+item,grilled_catfish,메기 구이,음식,
+item,eel,장어,음식,
+item,grilled_eel,장어 구이,음식,
+item,sardine,정어리,음식,
+item,grilled_sardine,정어리 구이,음식,
+item,snapper,도미,음식,
+item,grilled_snapper,도미 구이,음식,
+item,clownfish,흰동가리,음식,
+item,grilled_clownfish,흰동가리 구이,음식,
+item,pufferfish,복어,음식,
+item,grilled_pufferfish,복어 구이,음식,
+item,icefish,얼음고기,음식,
+item,grilled_icefish,얼음고기 구이,음식,
+item,lavafish,용암고기,음식,
+item,grilled_lavafish,용암고기 구이,음식,
+item,cavefish,동굴고기,음식,
+item,grilled_cavefish,동굴고기 구이,음식,
+item,goldfish,금붕어,음식,
+item,grilled_goldfish,금붕어 구이,음식,
+item,piranha,피라냐,음식,
+item,grilled_piranha,피라냐 구이,음식,
+item,sturgeon,철갑상어,음식,
+item,grilled_sturgeon,철갑상어 구이,음식,
+item,rice_bowl,쌀밥,음식,
+item,bibimbap,비빔밥,음식,
+item,kimchi,김치,음식,
+item,kkakdugi,깍두기,음식,
+item,kimchi_stew,김치찌개,음식,
+item,doenjang_stew,된장찌개,음식,
+item,samgyetang,삼계탕,음식,
+item,bulgogi,불고기,음식,
+item,tteokbokki,떡볶이,음식,
+item,gimbap,김밥,음식,
+item,japchae,잡채,음식,
+item,mandu,만두,음식,
+item,mandu_soup,만둣국,음식,
+item,naengmyeon,냉면,음식,
+item,kalguksu,칼국수,음식,
+item,bean_noodles,콩국수,음식,
+item,jajangmyeon,짜장면,음식,
+item,ramen,라면,음식,
+item,pajeon,파전,음식,
+item,songpyeon,송편,음식,
+item,tteok,꿀떡,음식,
+item,yakgwa,약과,음식,
+item,hotteok,호떡,음식,
+item,bungeoppang,붕어빵,음식,
+item,fried_egg,달걀 프라이,음식,
+item,omelette,오믈렛,음식,
+item,steamed_egg,계란찜,음식,
+item,fried_rice,볶음밥,음식,
+item,curry_rice,카레라이스,음식,
+item,meat_skewer,고기 꼬치,음식,
+item,veggie_skewer,채소 꼬치,음식,
+item,fish_skewer,생선 꼬치,음식,
+item,sushi,초밥,음식,
+item,tuna_sushi,참치 초밥,음식,
+item,eel_rice,장어덮밥,음식,
+item,fish_stew,매운탕,음식,
+item,seafood_soup,해물탕,음식,
+item,seaweed_soup,미역국,음식,
+item,beef_stew,소고기 스튜,음식,
+item,vegetable_soup,채소 수프,음식,
+item,pumpkin_soup,호박죽,음식,
+item,onion_soup,양파 수프,음식,
+item,beet_soup,비트 수프,음식,
+item,tomato_soup,토마토 수프,음식,
+item,corn_soup,옥수수 수프,음식,
+item,mushroom_soup,모둠버섯탕,음식,
+item,truffle_pasta,송로 파스타,음식,
+item,tomato_pasta,토마토 파스타,음식,
+item,salad,샐러드,음식,
+item,fruit_salad,과일 샐러드,음식,
+item,sandwich,샌드위치,음식,
+item,burger,햄버거,음식,
+item,pizza,피자,음식,
+item,meat_pizza,고기 피자,음식,
+item,corn_bread,옥수수빵,음식,
+item,rye_bread,호밀빵,음식,
+item,garlic_bread,마늘빵,음식,
+item,croissant,크루아상,음식,
+item,roast_potato,군감자,음식,
+item,roast_corn,군옥수수,음식,
+item,roast_chestnut,군밤,음식,
+item,french_fries,감자튀김,음식,
+item,apple_pie,사과 파이,음식,
+item,berry_pie,베리 파이,음식,
+item,pumpkin_pie,호박 파이,음식,
+item,meat_pie,고기 파이,음식,
+item,peach_pie,복숭아 파이,음식,
+item,strawberry_cake,딸기 케이크,음식,
+item,chocolate_cake,초콜릿 케이크,음식,
+item,cheese_cake,치즈 케이크,음식,
+item,honey_cake,꿀 케이크,음식,
+item,cookie,쿠키,음식,
+item,peanut_cookie,땅콩 쿠키,음식,
+item,pancake,팬케이크,음식,
+item,donut,도넛,음식,
+item,macaron,마카롱,음식,
+item,cheese,치즈,음식,
+item,yogurt,요구르트,음식,
+item,strawberry_ice,딸기 아이스크림,음식,
+item,chocolate_ice,초코 아이스크림,음식,
+item,melon_ice,수박바,음식,
+item,bingsu,팥빙수,음식,
+item,popcorn,팝콘,음식,
+item,candy,사탕,음식,
+item,dalgona,달고나,음식,
+item,jerky,육포,음식,
+item,dried_fish,건어물,음식,
+item,raisin,건포도,음식,
+item,dried_persimmon,곶감,음식,
+item,strawberry_jam,딸기잼,음식,
+item,blueberry_jam,블루베리잼,음식,
+item,jam_toast,잼 토스트,음식,
+item,golden_apple,황금 사과,음식,
+item,golden_carrot,황금 당근,음식,
+item,royal_feast,궁중 수라상,음식,
+item,dragon_steak,용의 스테이크,음식,
+item,apple_juice,사과 주스,음식,
+item,orange_juice,오렌지 주스,음식,
+item,grape_juice,포도 주스,음식,
+item,melon_juice,수박 주스,음식,
+item,carrot_juice,당근 주스,음식,
+item,tomato_juice,토마토 주스,음식,
+item,berry_juice,베리 주스,음식,
+item,mango_juice,망고 주스,음식,
+item,lemonade,레모네이드,음식,
+item,coconut_milk,코코넛 밀크,음식,
+item,peach_juice,복숭아 주스,음식,
+item,pear_juice,배 주스,음식,
+item,green_tea,녹차,음식,
+item,barley_tea,보리차,음식,
+item,coffee,커피,음식,
+item,hot_chocolate,핫초코,음식,
+item,ginger_tea,생강차,음식,
+item,lavender_tea,라벤더차,음식,
+item,jujube_tea,대추차,음식,
+item,sikhye,식혜,음식,
+item,awkward_potion,기본 물약,물약,
+item,potion_speed,신속의 물약,물약,
+item,strong_speed,강한 신속의 물약,물약,
+item,splash_speed,던지는 신속의 물약,물약,
+item,long_speed,오래가는 신속의 물약,물약,
+item,potion_strength,힘의 물약,물약,
+item,strong_strength,강한 힘의 물약,물약,
+item,splash_strength,던지는 힘의 물약,물약,
+item,long_strength,오래가는 힘의 물약,물약,
+item,potion_regen,재생의 물약,물약,
+item,strong_regen,강한 재생의 물약,물약,
+item,splash_regen,던지는 재생의 물약,물약,
+item,long_regen,오래가는 재생의 물약,물약,
+item,potion_resistance,저항의 물약,물약,
+item,strong_resistance,강한 저항의 물약,물약,
+item,splash_resistance,던지는 저항의 물약,물약,
+item,long_resistance,오래가는 저항의 물약,물약,
+item,potion_fire_resist,화염 저항의 물약,물약,
+item,strong_fire_resist,강한 화염 저항의 물약,물약,
+item,splash_fire_resist,던지는 화염 저항의 물약,물약,
+item,long_fire_resist,오래가는 화염 저항의 물약,물약,
+item,potion_water_breathing,수중 호흡의 물약,물약,
+item,strong_water_breathing,강한 수중 호흡의 물약,물약,
+item,splash_water_breathing,던지는 수중 호흡의 물약,물약,
+item,long_water_breathing,오래가는 수중 호흡의 물약,물약,
+item,potion_night_vision,야간 시야의 물약,물약,
+item,strong_night_vision,강한 야간 시야의 물약,물약,
+item,splash_night_vision,던지는 야간 시야의 물약,물약,
+item,long_night_vision,오래가는 야간 시야의 물약,물약,
+item,potion_jump,도약의 물약,물약,
+item,strong_jump,강한 도약의 물약,물약,
+item,splash_jump,던지는 도약의 물약,물약,
+item,long_jump,오래가는 도약의 물약,물약,
+item,potion_haste,성급함의 물약,물약,
+item,strong_haste,강한 성급함의 물약,물약,
+item,splash_haste,던지는 성급함의 물약,물약,
+item,long_haste,오래가는 성급함의 물약,물약,
+item,potion_stealth,은신의 물약,물약,
+item,strong_stealth,강한 은신의 물약,물약,
+item,splash_stealth,던지는 은신의 물약,물약,
+item,long_stealth,오래가는 은신의 물약,물약,
+item,potion_luck,행운의 물약,물약,
+item,strong_luck,강한 행운의 물약,물약,
+item,splash_luck,던지는 행운의 물약,물약,
+item,long_luck,오래가는 행운의 물약,물약,
+item,potion_slow_fall,느린 낙하의 물약,물약,
+item,strong_slow_fall,강한 느린 낙하의 물약,물약,
+item,splash_slow_fall,던지는 느린 낙하의 물약,물약,
+item,long_slow_fall,오래가는 느린 낙하의 물약,물약,
+item,potion_healing,즉시 치유의 물약,물약,
+item,strong_healing,강한 즉시 치유의 물약,물약,
+item,splash_healing,던지는 즉시 치유의 물약,물약,
+item,potion_poison,독의 물약,물약,
+item,strong_poison,강한 독의 물약,물약,
+item,splash_poison,던지는 독의 물약,물약,
+item,long_poison,오래가는 독의 물약,물약,
+item,potion_slow,둔화의 물약,물약,
+item,strong_slow,강한 둔화의 물약,물약,
+item,splash_slow,던지는 둔화의 물약,물약,
+item,long_slow,오래가는 둔화의 물약,물약,
+item,potion_weakness,나약함의 물약,물약,
+item,strong_weakness,강한 나약함의 물약,물약,
+item,splash_weakness,던지는 나약함의 물약,물약,
+item,long_weakness,오래가는 나약함의 물약,물약,
+item,potion_harming,즉시 피해의 물약,물약,
+item,strong_harming,강한 즉시 피해의 물약,물약,
+item,splash_harming,던지는 즉시 피해의 물약,물약,
+item,potion_warm,온기의 물약,물약,
+item,strong_warm,강한 온기의 물약,물약,
+item,splash_warm,던지는 온기의 물약,물약,
+item,long_warm,오래가는 온기의 물약,물약,
+item,tome_sharp_1,각인서: 예리 I,각인,
+item,tome_sharp_2,각인서: 예리 II,각인,
+item,tome_sharp_3,각인서: 예리 III,각인,
+item,tome_smite_1,각인서: 퇴마 I,각인,
+item,tome_smite_2,각인서: 퇴마 II,각인,
+item,tome_smite_3,각인서: 퇴마 III,각인,
+item,tome_knock_1,각인서: 밀쳐내기 I,각인,
+item,tome_knock_2,각인서: 밀쳐내기 II,각인,
+item,tome_flame_1,각인서: 화염 I,각인,
+item,tome_flame_2,각인서: 화염 II,각인,
+item,tome_leech_1,각인서: 흡혈 I,각인,
+item,tome_leech_2,각인서: 흡혈 II,각인,
+item,tome_loot_1,각인서: 약탈 I,각인,
+item,tome_loot_2,각인서: 약탈 II,각인,
+item,tome_loot_3,각인서: 약탈 III,각인,
+item,tome_efficiency_1,각인서: 효율 I,각인,
+item,tome_efficiency_2,각인서: 효율 II,각인,
+item,tome_efficiency_3,각인서: 효율 III,각인,
+item,tome_fortune_1,각인서: 행운 채굴 I,각인,
+item,tome_fortune_2,각인서: 행운 채굴 II,각인,
+item,tome_fortune_3,각인서: 행운 채굴 III,각인,
+item,tome_silk_1,각인서: 섬세한 손길 I,각인,
+item,tome_unbreaking_1,각인서: 견고 I,각인,
+item,tome_unbreaking_2,각인서: 견고 II,각인,
+item,tome_unbreaking_3,각인서: 견고 III,각인,
+item,tome_mending_1,각인서: 자가 수리 I,각인,
+item,tome_protection_1,각인서: 보호 I,각인,
+item,tome_protection_2,각인서: 보호 II,각인,
+item,tome_protection_3,각인서: 보호 III,각인,
+item,tome_fireproof_1,각인서: 방염 I,각인,
+item,tome_fireproof_2,각인서: 방염 II,각인,
+item,tome_feather_1,각인서: 깃털 낙하 I,각인,
+item,tome_feather_2,각인서: 깃털 낙하 II,각인,
+item,tome_feather_3,각인서: 깃털 낙하 III,각인,
+item,tome_thorns_1,각인서: 가시 I,각인,
+item,tome_thorns_2,각인서: 가시 II,각인,
+item,tome_swift_1,각인서: 질주 I,각인,
+item,tome_swift_2,각인서: 질주 II,각인,
+item,tome_power_1,각인서: 강궁 I,각인,
+item,tome_power_2,각인서: 강궁 II,각인,
+item,tome_power_3,각인서: 강궁 III,각인,
+item,tome_multishot_1,각인서: 다중 사격 I,각인,
+item,tome_infinity_1,각인서: 무한 I,각인,
+item,tome_lure_1,각인서: 미끼 I,각인,
+item,tome_lure_2,각인서: 미끼 II,각인,
+item,tome_lure_3,각인서: 미끼 III,각인,
+item,tome_treasure_1,각인서: 보물 낚시 I,각인,
+item,tome_treasure_2,각인서: 보물 낚시 II,각인,
+item,spawn_pig,돼지 소환 구슬,소환,
+item,spawn_sunpig,선돼지 소환 구슬,소환,
+item,spawn_cow,소 소환 구슬,소환,
+item,spawn_sheep,양 소환 구슬,소환,
+item,spawn_chicken,닭 소환 구슬,소환,
+item,spawn_shade,그림자 소환 구슬,소환,
+item,spawn_crawler,수정거미 소환 구슬,소환,
+item,spawn_emberling,잿불정령 소환 구슬,소환,
+item,spawn_bogling,늪도깨비 소환 구슬,소환,
+item,spawn_rabbit,토끼 소환 구슬,소환,
+item,spawn_fox,여우 소환 구슬,소환,
+item,spawn_deer,사슴 소환 구슬,소환,
+item,spawn_goat,염소 소환 구슬,소환,
+item,spawn_horse,말 소환 구슬,소환,
+item,spawn_donkey,당나귀 소환 구슬,소환,
+item,spawn_camel,낙타 소환 구슬,소환,
+item,spawn_llama,라마 소환 구슬,소환,
+item,spawn_wolf,늑대 소환 구슬,소환,
+item,spawn_cat,고양이 소환 구슬,소환,
+item,spawn_bear,곰 소환 구슬,소환,
+item,spawn_polar_bear,북극곰 소환 구슬,소환,
+item,spawn_panda,판다 소환 구슬,소환,
+item,spawn_boar,멧돼지 소환 구슬,소환,
+item,spawn_tiger,호랑이 소환 구슬,소환,
+item,spawn_lion,사자 소환 구슬,소환,
+item,spawn_elephant,코끼리 소환 구슬,소환,
+item,spawn_frog,개구리 소환 구슬,소환,
+item,spawn_turtle,거북 소환 구슬,소환,
+item,spawn_crab,게 소환 구슬,소환,
+item,spawn_duck,오리 소환 구슬,소환,
+item,spawn_ostrich,타조 소환 구슬,소환,
+item,spawn_peacock,공작 소환 구슬,소환,
+item,spawn_penguin,펭귄 소환 구슬,소환,
+item,spawn_hedgehog,고슴도치 소환 구슬,소환,
+item,spawn_sloth,나무늘보 소환 구슬,소환,
+item,spawn_bee,벌 소환 구슬,소환,
+item,spawn_butterfly,나비 소환 구슬,소환,
+item,spawn_firefly,반딧불이 소환 구슬,소환,
+item,spawn_parrot,앵무새 소환 구슬,소환,
+item,spawn_eagle,독수리 소환 구슬,소환,
+item,spawn_owl,부엉이 소환 구슬,소환,
+item,spawn_bat,박쥐 소환 구슬,소환,
+item,spawn_snail,달팽이 소환 구슬,소환,
+item,spawn_spirit_deer,정령 사슴 소환 구슬,소환,
+item,spawn_mooshroom,버섯소 소환 구슬,소환,
+item,spawn_crystal_snail,수정 달팽이 소환 구슬,소환,
+item,spawn_salmon_mob,연어 소환 구슬,소환,
+item,spawn_trout_mob,송어 소환 구슬,소환,
+item,spawn_cod_mob,대구 소환 구슬,소환,
+item,spawn_clown_mob,흰동가리 소환 구슬,소환,
+item,spawn_tuna_mob,참치 소환 구슬,소환,
+item,spawn_goldfish_mob,금붕어 소환 구슬,소환,
+item,spawn_cavefish_mob,동굴고기 소환 구슬,소환,
+item,spawn_icefish_mob,얼음고기 소환 구슬,소환,
+item,spawn_pufferfish_mob,복어 소환 구슬,소환,
+item,spawn_squid,오징어 소환 구슬,소환,
+item,spawn_jellyfish,해파리 소환 구슬,소환,
+item,spawn_dolphin,돌고래 소환 구슬,소환,
+item,spawn_shark,상어 소환 구슬,소환,
+item,spawn_piranha_mob,피라냐 소환 구슬,소환,
+item,spawn_angler,심해아귀 소환 구슬,소환,
+item,spawn_skeleton,해골 궁수 소환 구슬,소환,
+item,spawn_zombie,시체 병사 소환 구슬,소환,
+item,spawn_husk,사막 미라 소환 구슬,소환,
+item,spawn_frostbone,서리 해골 소환 구슬,소환,
+item,spawn_drowned,익사자 소환 구슬,소환,
+item,spawn_cave_spider,동굴거미 소환 구슬,소환,
+item,spawn_tarantula,거대 타란툴라 소환 구슬,소환,
+item,spawn_frost_spider,눈거미 소환 구슬,소환,
+item,spawn_bomb_beetle,폭탄벌레 소환 구슬,소환,
+item,spawn_wraith,망령 소환 구슬,소환,
+item,spawn_banshee,울음귀 소환 구슬,소환,
+item,spawn_void_walker,공허 방랑자 소환 구슬,소환,
+item,spawn_mud_brute,진흙 덩치 소환 구슬,소환,
+item,spawn_sand_scarab,모래 풍뎅이 소환 구슬,소환,
+item,spawn_scorpion,전갈 소환 구슬,소환,
+item,spawn_snake,독사 소환 구슬,소환,
+item,spawn_cobra,코브라 소환 구슬,소환,
+item,spawn_magma_slime,용암 덩이 소환 구슬,소환,
+item,spawn_frost_slime,얼음 덩이 소환 구슬,소환,
+item,spawn_spore_slime,포자 덩이 소환 구슬,소환,
+item,spawn_fire_imp,불도깨비 소환 구슬,소환,
+item,spawn_lava_serpent,용암 뱀 소환 구슬,소환,
+item,spawn_crystal_golem,수정 골렘 소환 구슬,소환,
+item,spawn_mimic,보물 흉내쟁이 소환 구슬,소환,
+item,spawn_cultist,공허 신도 소환 구슬,소환,
+item,spawn_bandit,산적 소환 구슬,소환,
+item,spawn_bandit_archer,산적 궁수 소환 구슬,소환,
+item,spawn_stone_gargoyle,석상 괴물 소환 구슬,소환,
+item,spawn_cave_lurker,동굴 잠복자 소환 구슬,소환,
+item,spawn_knight,저주받은 기사 소환 구슬,소환,
+item,spawn_harpy,하피 소환 구슬,소환,
+item,totem_golem,흑요 골렘의 토템,소환,
+item,totem_pharaoh,모래의 파라오의 토템,소환,
+item,totem_frost_queen,서리 여왕의 토템,소환,
+item,totem_spider_empress,거미 여제의 토템,소환,
+item,totem_forest_guardian,숲의 수호자의 토템,소환,
+item,totem_tide_colossus,심해 거인의 토템,소환,
+item,totem_flame_titan,화염 거신의 토템,소환,
+item,totem_storm_drake,폭풍 비룡의 토템,소환,
+item,totem_obsidian_dragon,흑요룡의 토템,소환,
+item,totem_golden_boar,황금 멧돼지 왕의 토템,소환,
+entity,pig,돼지,passive,
+entity,sunpig,선돼지,passive,
+entity,cow,소,passive,
+entity,sheep,양,passive,
+entity,chicken,닭,passive,
+entity,villager,주민,npc,
+entity,shade,그림자,hostile,
+entity,crawler,수정거미,hostile,
+entity,emberling,잿불정령,hostile,
+entity,bogling,늪도깨비,hostile,
+entity,golem,흑요 골렘,boss,
+entity,rabbit,토끼,passive,
+entity,fox,여우,neutral,
+entity,deer,사슴,passive,
+entity,goat,염소,neutral,
+entity,horse,말,passive,
+entity,donkey,당나귀,passive,
+entity,camel,낙타,passive,
+entity,llama,라마,neutral,
+entity,wolf,늑대,neutral,
+entity,cat,고양이,passive,
+entity,bear,곰,neutral,
+entity,polar_bear,북극곰,neutral,
+entity,panda,판다,neutral,
+entity,boar,멧돼지,neutral,
+entity,tiger,호랑이,neutral,
+entity,lion,사자,neutral,
+entity,elephant,코끼리,neutral,
+entity,frog,개구리,passive,
+entity,turtle,거북,passive,
+entity,crab,게,neutral,
+entity,duck,오리,passive,
+entity,ostrich,타조,neutral,
+entity,peacock,공작,passive,
+entity,penguin,펭귄,passive,
+entity,hedgehog,고슴도치,passive,
+entity,sloth,나무늘보,passive,
+entity,bee,벌,neutral,
+entity,butterfly,나비,flying,
+entity,firefly,반딧불이,flying,
+entity,parrot,앵무새,flying,
+entity,eagle,독수리,neutral,
+entity,owl,부엉이,flying,
+entity,bat,박쥐,flying,
+entity,snail,달팽이,passive,
+entity,spirit_deer,정령 사슴,passive,
+entity,mooshroom,버섯소,passive,
+entity,crystal_snail,수정 달팽이,passive,
+entity,salmon_mob,연어,aquatic,
+entity,trout_mob,송어,aquatic,
+entity,cod_mob,대구,aquatic,
+entity,clown_mob,흰동가리,aquatic,
+entity,tuna_mob,참치,aquatic,
+entity,goldfish_mob,금붕어,aquatic,
+entity,cavefish_mob,동굴고기,aquatic,
+entity,icefish_mob,얼음고기,aquatic,
+entity,pufferfish_mob,복어,aquatic,
+entity,squid,오징어,aquatic,
+entity,jellyfish,해파리,aquatic,
+entity,dolphin,돌고래,aquatic,
+entity,shark,상어,aquatic,
+entity,piranha_mob,피라냐,aquatic,
+entity,angler,심해아귀,aquatic,
+entity,skeleton,해골 궁수,hostile,
+entity,zombie,시체 병사,hostile,
+entity,husk,사막 미라,hostile,
+entity,frostbone,서리 해골,hostile,
+entity,drowned,익사자,hostile,
+entity,cave_spider,동굴거미,hostile,
+entity,tarantula,거대 타란툴라,hostile,
+entity,frost_spider,눈거미,hostile,
+entity,bomb_beetle,폭탄벌레,hostile,
+entity,wraith,망령,hostile,
+entity,banshee,울음귀,hostile,
+entity,void_walker,공허 방랑자,hostile,
+entity,mud_brute,진흙 덩치,hostile,
+entity,sand_scarab,모래 풍뎅이,hostile,
+entity,scorpion,전갈,hostile,
+entity,snake,독사,neutral,
+entity,cobra,코브라,hostile,
+entity,magma_slime,용암 덩이,hostile,
+entity,magma_slimelet,작은 용암 덩이,hostile,
+entity,frost_slime,얼음 덩이,hostile,
+entity,spore_slime,포자 덩이,hostile,
+entity,fire_imp,불도깨비,hostile,
+entity,lava_serpent,용암 뱀,hostile,
+entity,crystal_golem,수정 골렘,hostile,
+entity,mimic,보물 흉내쟁이,hostile,
+entity,cultist,공허 신도,hostile,
+entity,bandit,산적,hostile,
+entity,bandit_archer,산적 궁수,hostile,
+entity,stone_gargoyle,석상 괴물,hostile,
+entity,cave_lurker,동굴 잠복자,hostile,
+entity,knight,저주받은 기사,hostile,
+entity,harpy,하피,hostile,
+entity,pharaoh,모래의 파라오,boss,
+entity,frost_queen,서리 여왕,boss,
+entity,spider_empress,거미 여제,boss,
+entity,forest_guardian,숲의 수호자,boss,
+entity,tide_colossus,심해 거인,boss,
+entity,flame_titan,화염 거신,boss,
+entity,storm_drake,폭풍 비룡,boss,
+entity,obsidian_dragon,흑요룡,boss,
+entity,golden_boar,황금 멧돼지 왕,boss,
+entity,farmer,농부,npc,
+entity,smith_npc,대장장이,npc,
+entity,librarian,사서,npc,
+entity,cook_npc,요리사,npc,
+entity,fisher,어부,npc,
+entity,alchemist,연금술사,npc,
+entity,mason,석공,npc,
+entity,tailor_npc,재봉사,npc,
+entity,wanderer,떠돌이 상인,npc,
+entity,guard,마을 경비병,npc,
+entity,elder,촌장,npc,
+entity,pigfolk,돼지족 상인,npc,
+biome,plains,평원,land,
+biome,forest,숲,land,
+biome,mountains,산악,mountain,
+biome,desert,사막,land,
+biome,snow,설원,land,
+biome,swamp,늪,land,
+biome,ocean,바다,ocean,
+biome,river,강,river,
+biome,beach,해변,beach,
+biome,meadow,초원,land,
+biome,flower_field,꽃 들판,land,
+biome,sunflower_field,해바라기밭,land,
+biome,birch_forest,자작나무 숲,land,
+biome,maple_forest,단풍나무 숲,land,
+biome,autumn_valley,가을 골짜기,land,
+biome,cherry_grove,벚꽃 동산,land,
+biome,orchard,과수원,land,
+biome,highland,고원,land,
+biome,heath,히스 황야,land,
+biome,steppe,스텝,land,
+biome,stone_field,바위 벌판,land,
+biome,acacia_savanna,아카시아 사바나,land,
+biome,red_desert,붉은 사막,land,
+biome,badlands,협곡 황무지,land,
+biome,dunes,모래 언덕,land,
+biome,salt_flat,소금 평원,land,
+biome,oasis,오아시스,land,
+biome,mahogany_jungle,마호가니 밀림,land,
+biome,bamboo_jungle,대나무 숲,land,
+biome,mangrove_swamp,맹그로브 늪,land,
+biome,willow_wetland,버드나무 습지,land,
+biome,palm_coast,야자 해안,beach,
+biome,taiga,침엽수림,land,
+biome,snowy_plains,눈 덮인 평야,land,
+biome,ice_spikes,얼음 첨탑,land,
+biome,glacier,빙하,land,
+biome,frozen_peaks,얼어붙은 봉우리,mountain,
+biome,jagged_peaks,톱니 산맥,mountain,
+biome,volcano,화산,mountain,
+biome,ash_waste,잿빛 황무지,land,
+biome,ember_forest,잿불 숲,land,
+biome,basalt_fields,현무암 지대,mountain,
+biome,ghost_forest,유령 숲,land,
+biome,ebony_grove,흑단 숲,land,
+biome,crystal_fields,수정 평원,land,
+biome,spore_forest,포자 숲,land,
+biome,mushroom_island,버섯 섬,land,
+biome,moon_valley,달빛 골짜기,land,
+biome,obsidian_wastes,흑요석 황야,land,
+biome,sulfur_springs,유황 온천,land,
+biome,lake,호수 지대,land,
+biome,bog,이탄 늪지,land,
+biome,deep_ocean,깊은 바다,ocean,
+biome,warm_ocean,따뜻한 바다,ocean,
+biome,coral_reef,산호초,ocean,
+biome,kelp_forest,다시마 숲,ocean,
+biome,cold_ocean,차가운 바다,ocean,
+biome,frozen_ocean,얼어붙은 바다,ocean,
+biome,frozen_river,얼어붙은 강,river,
+biome,snowy_beach,눈 덮인 해변,beach,
+biome,lush_caves,무성한 동굴,cave,
+biome,crystal_caves,수정 동굴,cave,
+biome,spore_caves,포자 동굴,cave,
+biome,frost_grotto,서리 동굴,cave,
+biome,magma_caves,용암 동굴,cave,
+biome,web_caves,거미 동굴,cave,
+structure,v_plains_house_s,들판 마을 작은 집,village,
+structure,v_plains_house_l,들판 마을 큰 집,village,
+structure,v_plains_house_2f,들판 마을 이층집,village,
+structure,v_plains_smith,들판 마을 대장간,village,
+structure,v_plains_library,들판 마을 도서관,village,
+structure,v_plains_tavern,들판 마을 주막,village,
+structure,v_plains_alchemy,들판 마을 약방,village,
+structure,v_plains_tailor,들판 마을 재봉소,village,
+structure,v_plains_mason,들판 마을 석공소,village,
+structure,v_plains_farm,들판 마을 밭,village,
+structure,v_plains_stable,들판 마을 외양간,village,
+structure,v_plains_market,들판 마을 장터,village,
+structure,v_plains_tower,들판 마을 망루,village,
+structure,v_plains_shrine,들판 마을 사당,village,
+structure,v_plains_well,들판 마을 우물,village,
+structure,v_plains_fountain,들판 마을 분수 광장,village,
+structure,v_plains_lamp,들판 마을 가로등,village,
+structure,abandoned_plains,버려진 들판 집,abandoned,
+structure,v_birch_house_s,숲 마을 작은 집,village,
+structure,v_birch_house_l,숲 마을 큰 집,village,
+structure,v_birch_house_2f,숲 마을 이층집,village,
+structure,v_birch_smith,숲 마을 대장간,village,
+structure,v_birch_library,숲 마을 도서관,village,
+structure,v_birch_tavern,숲 마을 주막,village,
+structure,v_birch_alchemy,숲 마을 약방,village,
+structure,v_birch_tailor,숲 마을 재봉소,village,
+structure,v_birch_mason,숲 마을 석공소,village,
+structure,v_birch_farm,숲 마을 밭,village,
+structure,v_birch_stable,숲 마을 외양간,village,
+structure,v_birch_market,숲 마을 장터,village,
+structure,v_birch_tower,숲 마을 망루,village,
+structure,v_birch_shrine,숲 마을 사당,village,
+structure,v_birch_well,숲 마을 우물,village,
+structure,v_birch_fountain,숲 마을 분수 광장,village,
+structure,v_birch_lamp,숲 마을 가로등,village,
+structure,abandoned_birch,버려진 숲 집,abandoned,
+structure,v_snow_house_s,설원 마을 작은 집,village,
+structure,v_snow_house_l,설원 마을 큰 집,village,
+structure,v_snow_house_2f,설원 마을 이층집,village,
+structure,v_snow_smith,설원 마을 대장간,village,
+structure,v_snow_library,설원 마을 도서관,village,
+structure,v_snow_tavern,설원 마을 주막,village,
+structure,v_snow_alchemy,설원 마을 약방,village,
+structure,v_snow_tailor,설원 마을 재봉소,village,
+structure,v_snow_mason,설원 마을 석공소,village,
+structure,v_snow_farm,설원 마을 밭,village,
+structure,v_snow_stable,설원 마을 외양간,village,
+structure,v_snow_market,설원 마을 장터,village,
+structure,v_snow_tower,설원 마을 망루,village,
+structure,v_snow_shrine,설원 마을 사당,village,
+structure,v_snow_well,설원 마을 우물,village,
+structure,v_snow_fountain,설원 마을 분수 광장,village,
+structure,v_snow_lamp,설원 마을 가로등,village,
+structure,abandoned_snow,버려진 설원 집,abandoned,
+structure,v_desert_house_s,사막 마을 작은 집,village,
+structure,v_desert_house_l,사막 마을 큰 집,village,
+structure,v_desert_house_2f,사막 마을 이층집,village,
+structure,v_desert_smith,사막 마을 대장간,village,
+structure,v_desert_library,사막 마을 도서관,village,
+structure,v_desert_tavern,사막 마을 주막,village,
+structure,v_desert_alchemy,사막 마을 약방,village,
+structure,v_desert_tailor,사막 마을 재봉소,village,
+structure,v_desert_mason,사막 마을 석공소,village,
+structure,v_desert_farm,사막 마을 밭,village,
+structure,v_desert_stable,사막 마을 외양간,village,
+structure,v_desert_market,사막 마을 장터,village,
+structure,v_desert_tower,사막 마을 망루,village,
+structure,v_desert_shrine,사막 마을 사당,village,
+structure,v_desert_well,사막 마을 우물,village,
+structure,v_desert_fountain,사막 마을 분수 광장,village,
+structure,v_desert_lamp,사막 마을 가로등,village,
+structure,abandoned_desert,버려진 사막 집,abandoned,
+structure,v_jungle_house_s,밀림 마을 작은 집,village,
+structure,v_jungle_house_l,밀림 마을 큰 집,village,
+structure,v_jungle_house_2f,밀림 마을 이층집,village,
+structure,v_jungle_smith,밀림 마을 대장간,village,
+structure,v_jungle_library,밀림 마을 도서관,village,
+structure,v_jungle_tavern,밀림 마을 주막,village,
+structure,v_jungle_alchemy,밀림 마을 약방,village,
+structure,v_jungle_tailor,밀림 마을 재봉소,village,
+structure,v_jungle_mason,밀림 마을 석공소,village,
+structure,v_jungle_farm,밀림 마을 밭,village,
+structure,v_jungle_stable,밀림 마을 외양간,village,
+structure,v_jungle_market,밀림 마을 장터,village,
+structure,v_jungle_tower,밀림 마을 망루,village,
+structure,v_jungle_shrine,밀림 마을 사당,village,
+structure,v_jungle_well,밀림 마을 우물,village,
+structure,v_jungle_fountain,밀림 마을 분수 광장,village,
+structure,v_jungle_lamp,밀림 마을 가로등,village,
+structure,abandoned_jungle,버려진 밀림 집,abandoned,
+structure,v_savanna_house_s,사바나 마을 작은 집,village,
+structure,v_savanna_house_l,사바나 마을 큰 집,village,
+structure,v_savanna_house_2f,사바나 마을 이층집,village,
+structure,v_savanna_smith,사바나 마을 대장간,village,
+structure,v_savanna_library,사바나 마을 도서관,village,
+structure,v_savanna_tavern,사바나 마을 주막,village,
+structure,v_savanna_alchemy,사바나 마을 약방,village,
+structure,v_savanna_tailor,사바나 마을 재봉소,village,
+structure,v_savanna_mason,사바나 마을 석공소,village,
+structure,v_savanna_farm,사바나 마을 밭,village,
+structure,v_savanna_stable,사바나 마을 외양간,village,
+structure,v_savanna_market,사바나 마을 장터,village,
+structure,v_savanna_tower,사바나 마을 망루,village,
+structure,v_savanna_shrine,사바나 마을 사당,village,
+structure,v_savanna_well,사바나 마을 우물,village,
+structure,v_savanna_fountain,사바나 마을 분수 광장,village,
+structure,v_savanna_lamp,사바나 마을 가로등,village,
+structure,abandoned_savanna,버려진 사바나 집,abandoned,
+structure,v_hanok_house_s,한옥 마을 작은 집,village,
+structure,v_hanok_house_l,한옥 마을 큰 집,village,
+structure,v_hanok_house_2f,한옥 마을 이층집,village,
+structure,v_hanok_smith,한옥 마을 대장간,village,
+structure,v_hanok_library,한옥 마을 도서관,village,
+structure,v_hanok_tavern,한옥 마을 주막,village,
+structure,v_hanok_alchemy,한옥 마을 약방,village,
+structure,v_hanok_tailor,한옥 마을 재봉소,village,
+structure,v_hanok_mason,한옥 마을 석공소,village,
+structure,v_hanok_farm,한옥 마을 밭,village,
+structure,v_hanok_stable,한옥 마을 외양간,village,
+structure,v_hanok_market,한옥 마을 장터,village,
+structure,v_hanok_tower,한옥 마을 망루,village,
+structure,v_hanok_shrine,한옥 마을 사당,village,
+structure,v_hanok_well,한옥 마을 우물,village,
+structure,v_hanok_fountain,한옥 마을 분수 광장,village,
+structure,v_hanok_lamp,한옥 마을 가로등,village,
+structure,abandoned_hanok,버려진 한옥 집,abandoned,
+structure,v_swamp_house_s,늪지 마을 작은 집,village,
+structure,v_swamp_house_l,늪지 마을 큰 집,village,
+structure,v_swamp_house_2f,늪지 마을 이층집,village,
+structure,v_swamp_smith,늪지 마을 대장간,village,
+structure,v_swamp_library,늪지 마을 도서관,village,
+structure,v_swamp_tavern,늪지 마을 주막,village,
+structure,v_swamp_alchemy,늪지 마을 약방,village,
+structure,v_swamp_tailor,늪지 마을 재봉소,village,
+structure,v_swamp_mason,늪지 마을 석공소,village,
+structure,v_swamp_farm,늪지 마을 밭,village,
+structure,v_swamp_stable,늪지 마을 외양간,village,
+structure,v_swamp_market,늪지 마을 장터,village,
+structure,v_swamp_tower,늪지 마을 망루,village,
+structure,v_swamp_shrine,늪지 마을 사당,village,
+structure,v_swamp_well,늪지 마을 우물,village,
+structure,v_swamp_fountain,늪지 마을 분수 광장,village,
+structure,v_swamp_lamp,늪지 마을 가로등,village,
+structure,abandoned_swamp,버려진 늪지 집,abandoned,
+structure,pyramid,파라오의 피라미드,landmark,
+structure,red_mastaba,붉은 돌무덤,landmark,
+structure,obelisk,오벨리스크,landmark,
+structure,jungle_temple,밀림 신전,landmark,
+structure,step_pyramid,계단 신전,landmark,
+structure,igloo,얼음집,landmark,
+structure,witch_hut,늪지 마녀의 집,landmark,
+structure,mage_tower,마법사의 탑,landmark,
+structure,ruined_tower,무너진 탑,landmark,
+structure,ember_tower,불꽃 망루,landmark,
+structure,stone_circle,고대 돌무리,landmark,
+structure,dolmen,고인돌,landmark,
+structure,graveyard,묘지,landmark,
+structure,bandit_camp,산적 야영지,landmark,
+structure,outpost,산적 전초기지,landmark,
+structure,windmill,풍차,landmark,
+structure,lighthouse,등대,landmark,
+structure,hot_spring,온천 여관,landmark,
+structure,tree_house,나무 위 오두막,landmark,
+structure,mansion,흑단 대저택,landmark,
+structure,frost_palace,서리 여왕의 궁전,landmark,
+structure,flame_forge,화염 거신의 대장간,landmark,
+structure,forest_shrine,숲의 성역,landmark,
+structure,boar_temple,황금 멧돼지 신전,landmark,
+structure,dragon_citadel,흑요룡의 요새,landmark,
+structure,storm_altar,폭풍의 제단,landmark,
+structure,shipwreck,난파선,landmark,
+structure,ghost_ship,유령선 잔해,landmark,
+structure,beached_ship,좌초한 해적선,landmark,
+structure,ocean_ruin,해저 유적,landmark,
+structure,sea_monument,심해 신전,landmark,
+structure,sky_temple,하늘섬 신전,landmark,
+structure,sky_island,떠 있는 섬,landmark,
+structure,meteor,운석 구덩이,landmark,
+structure,buried_treasure,묻힌 보물,landmark,
+structure,mushroom_house,버섯 집,landmark,
+structure,crystal_shrine,수정 제단,landmark,
+structure,pavilion,정자,landmark,
+structure,spirit_gate,신령의 문,landmark,
+structure,nomad_tent,유목민 천막,landmark,
+structure,apiary,양봉장,landmark,
+structure,broken_portal,부서진 귀환문,landmark,
+structure,crypt,지하 묘실,underground,
+structure,web_den,거미 소굴,underground,
+structure,ember_vault,잿불 금고,underground,
+structure,ice_vault,얼음 금고,underground,
+structure,mossy_cistern,이끼 저수조,underground,
+structure,bone_hall,뼈의 전당,underground,
+structure,golem_hall,흑요 골렘의 방,underground,
+structure,spider_lair,거미 여제의 둥지,underground,
+structure,fortress,지하 요새,underground,
+structure,mineshaft,폐광,underground,
+structure,geode,보석 정동,underground,

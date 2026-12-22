@@ -9,7 +9,7 @@ signal chunk_loaded(key: Vector2i, spawns: Array)
 signal chunk_unloaded(key: Vector2i)
 
 var chunks := {}                       # Vector2i -> Chunk
-var gen: WorldGenerator                # null on remote replicas
+var gen: RefCounted                    # null on remote replicas
 var store: WorldStore                  # null on remote replicas
 var tickets: Array = []                # [Vector2i centre, radius] areas kept alive
 var dirty_chunks := {}                 # Vector2i -> true, consumed by the renderer
@@ -41,6 +41,9 @@ func get_block(x: int, y: int, z: int) -> int:
 	var c: Chunk = chunks.get(Vector2i(x >> 4, z >> 4))
 	if c == null or c.blocks.is_empty(): return 0
 	return c.blocks[(y << 8) | ((z & 15) << 4) | (x & 15)]
+func biome_at(x: int, z: int) -> int:
+	var c: Chunk = chunks.get(Vector2i(x >> 4, z >> 4))
+	return c.biomes[((z & 15) << 4) | (x & 15)] if c != null and not c.biomes.is_empty() else 0
 func get_blockv(p: Vector3i) -> int: return get_block(p.x, p.y, p.z)
 func get_light(x: int, y: int, z: int) -> int:
 	if y >= Chunk.H: return 0xF0
@@ -140,19 +143,22 @@ func _job_generate(k: Vector2i, saved: PackedByteArray) -> void:
 	var t := Time.get_ticks_usec()
 	var blocks: PackedInt32Array
 	var spawns := []
+	var bio: PackedByteArray
 	var maxy := Chunk.H - 1
 	var mod := false
 	if not saved.is_empty(): blocks = WorldStore.unpack_blocks(saved)
 	if blocks.size() == Chunk.SIZE:
 		mod = true
+		bio = gen.biome_map(k.x, k.y)
 		maxy = highest(blocks)
 	else:
 		var g := gen.generate(k.x, k.y)
 		blocks = g.blocks
 		maxy = g.max_y
 		spawns = g.spawns
+		bio = g.biomes
 	var light := Lighting.compute(blocks, maxy, Reg.t_opacity, Reg.t_light)
-	_push(["gen", k, 0, blocks, light, maxy, spawns, mod, Time.get_ticks_usec() - t])
+	_push(["gen", k, 0, blocks, light, maxy, spawns, mod, Time.get_ticks_usec() - t, bio])
 
 func _job_self_light(k: Vector2i, rev: int, blocks: PackedInt32Array, maxy: int) -> void:
 	_push(["self", k, rev, Lighting.compute(blocks, maxy, Reg.t_opacity, Reg.t_light)])
@@ -188,6 +194,7 @@ func _drain() -> void:
 			c.light = r[4]
 			c.max_y = r[5]
 			c.modified = r[7]
+			c.biomes = r[9]
 			c.state = Chunk.READY
 			chunks[k] = c
 			stats.gen += 1
@@ -214,11 +221,12 @@ func _dirty_all(k: Vector2i) -> void:
 		dirty_chunks[k] = true
 
 ## Installs a chunk received from the server.
-func insert_remote(k: Vector2i, blocks: PackedInt32Array) -> void:
+func insert_remote(k: Vector2i, blocks: PackedInt32Array, biomes := PackedByteArray()) -> void:
 	var c := Chunk.new()
 	c.cx = k.x
 	c.cz = k.y
 	c.blocks = blocks
+	c.biomes = biomes if biomes.size() == 256 else PackedByteArray()
 	c.max_y = highest(blocks)
 	c.state = Chunk.GENERATING
 	chunks[k] = c
@@ -384,16 +392,21 @@ func raycast(from: Vector3, dir: Vector3, max_d: float, fluids := false) -> Dict
 			if sh == Reg.Shape.CUBE or (sh == Reg.Shape.FLUID and fluids and Reg.t_level[id] == 8):
 				return {"pos": p, "normal": n, "id": id, "dist": d, "point": from + dir * d}
 			if sh == Reg.Shape.BOX or sh == Reg.Shape.CROSS:
-				var bb := AABB(Vector3(p) + Vector3(.15, 0, .15), Vector3(.7, .8, .7))
-				if sh == Reg.Shape.BOX: bb = block_box(id, p)
-				var hit: Variant = bb.intersects_segment(from, from + dir * max_d)
-				if hit != null:
+				var bbs: Array[AABB] = [AABB(Vector3(p) + Vector3(.15, 0, .15), Vector3(.7, .8, .7))]
+				if sh == Reg.Shape.BOX: bbs = block_boxes(id, p)
+				var best := INF
+				var res := {}
+				for bb in bbs:
+					var hit: Variant = bb.intersects_segment(from, from + dir * max_d)
+					if hit == null or from.distance_to(hit) >= best: continue
 					var q: Vector3 = hit
+					best = from.distance_to(q)
 					var nn := n
 					for a in 3:
 						if absf(q[a] - bb.position[a]) < 0.001 and dir[a] > 0: nn = Vector3i.ZERO; nn[a] = -1
 						elif absf(q[a] - bb.end[a]) < 0.001 and dir[a] < 0: nn = Vector3i.ZERO; nn[a] = 1
-					return {"pos": p, "normal": nn, "id": id, "dist": from.distance_to(q), "point": q}
+					res = {"pos": p, "normal": nn, "id": id, "dist": best, "point": q}
+				if not res.is_empty(): return res
 		var ax := 0 if tm.x < tm.y and tm.x < tm.z else (1 if tm.y < tm.z else 2)
 		p[ax] += step[ax]
 		d = tm[ax]
@@ -402,7 +415,19 @@ func raycast(from: Vector3, dir: Vector3, max_d: float, fluids := false) -> Dict
 		n[ax] = -step[ax]
 	return {}
 
+func conn_mask(id: int, p: Vector3i) -> int:
+	var c := Reg.t_conn[id]
+	if c == 0: return 0
+	var m := 0
+	for k in 4: if Reg.joins(c, get_blockv(p + Shapes.CDIR[k])): m |= 1 << k
+	return m
+## World-space boxes of a non-cube block.
+func block_boxes(id: int, p: Vector3i, collide := false) -> Array[AABB]:
+	var out := Reg.boxes(id, conn_mask(id, p), collide)
+	for i in out.size(): out[i].position += Vector3(p)
+	return out
 func block_box(id: int, p: Vector3i) -> AABB:
-	var i := id * 6
-	var a := Vector3(Reg.t_box[i], Reg.t_box[i + 1], Reg.t_box[i + 2])
-	return AABB(Vector3(p) + a, Vector3(Reg.t_box[i + 3], Reg.t_box[i + 4], Reg.t_box[i + 5]) - a)
+	var bs := block_boxes(id, p)
+	var a := bs[0]
+	for i in range(1, bs.size()): a = a.merge(bs[i])
+	return a

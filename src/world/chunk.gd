@@ -16,6 +16,7 @@ var state := GENERATING
 var blocks := PackedInt32Array()
 var light := PackedByteArray()       # sky<<4 | block
 var max_y := 0
+var biomes := PackedByteArray()      # biome index per column (z<<4 | x), used for tints and ambience
 var rev := 0                         # bumped on every block/light write; invalidates in-flight jobs
 var modified := false                # differs from generator output -> must be saved
 var dirty_save := false             # changed since the last write to the store

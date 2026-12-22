@@ -27,7 +27,17 @@ func setup(w: World) -> void:
 	world.chunk_unloaded.connect(_drop)
 
 func refresh_textures() -> void:
-	for m in mats: m.set_shader_parameter("tiles", Reg.tile_array)
+	# tint index = biome * 3 + (grass, foliage, water); 255 = untinted
+	var tints := PackedVector3Array()
+	tints.resize(256)
+	tints.fill(Vector3.ONE)
+	for i in mini(84, Reg.biomes.size()):
+		for k in 3:
+			var c: Array = Reg.biomes[i].get("tint", [])
+			if k < c.size(): tints[i * 3 + k] = Vector3(c[k][0], c[k][1], c[k][2])
+	for m in mats:
+		m.set_shader_parameter("tiles", Reg.tile_array)
+		m.set_shader_parameter("tints", tints)
 func param(k: String, v: Variant) -> void:
 	for m in mats: m.set_shader_parameter(k, v)
 
@@ -74,7 +84,7 @@ func _process(_dt: float) -> void:
 			if ch.dirty & (1 << s) == 0 or _busy.has(key): continue
 			ch.dirty &= ~(1 << s)
 			_busy[key] = true
-			var job := _job.bind(key, bl, li, ch.max_y, bool(Settings.g("smooth")))
+			var job := _job.bind(key, bl, li, ch.biomes, ch.max_y, bool(Settings.g("smooth")))
 			if world.use_threads: _tasks[WorkerThreadPool.add_task(job, e[0] <= 2)] = true
 			else:
 				job.call()
@@ -88,9 +98,9 @@ func _process(_dt: float) -> void:
 			_drop(k)
 			world._dirty_all(k)
 
-func _job(key: Vector3i, bl: Array, li: Array, max_y: int, smooth: bool) -> void:
+func _job(key: Vector3i, bl: Array, li: Array, biomes: PackedByteArray, max_y: int, smooth: bool) -> void:
 	var t := Time.get_ticks_usec()
-	var r := Mesher.build(bl, li, key.y, max_y, Reg.t_shape, Reg.t_opaque, Reg.t_layer, Reg.t_tex, Reg.t_box, Reg.t_level, Reg.t_fluid, Reg.t_light, smooth)
+	var r := Mesher.build(bl, li, biomes, key.y, max_y, smooth)
 	_mutex.lock()
 	_results.append([key, r, Time.get_ticks_usec() - t])
 	_mutex.unlock()
@@ -148,7 +158,7 @@ func block_mesh(id: int) -> ArrayMesh:
 		if i == 4: b[(1 << 8) | (1 << 4) | 1] = id
 		bl.append(b)
 		li.append(l)
-	var r := Mesher.build(bl, li, 0, 1, Reg.t_shape, Reg.t_opaque, Reg.t_layer, Reg.t_tex, Reg.t_box, Reg.t_level, Reg.t_fluid, Reg.t_light, false)
+	var r := Mesher.build(bl, li, PackedByteArray(), 0, 1, false)
 	var m := ArrayMesh.new()
 	for i in 3:
 		if r[i].is_empty(): continue
