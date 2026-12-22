@@ -1,6 +1,6 @@
 # OBSIDIAN CRAFT — BY 선돼지
 
-**버전 1.0.0** · [변경 내역](docs/CHANGELOG.md)
+**버전 1.0.0** · [웹에서 바로 플레이](https://obsidian-craft-sundwaeji.netlify.app) · [변경 내역](docs/CHANGELOG.md)
 
 Godot 4.6 (GDScript)로 만든 오리지널 3D 복셀 샌드박스입니다. 웹 브라우저, Android, Windows, Linux에서 실행됩니다.
 Minecraft의 코드·텍스처·소리는 들어 있지 않습니다. 텍스처, 아이콘, 생물, 소리는 모두 이 저장소의 코드가 생성합니다.
