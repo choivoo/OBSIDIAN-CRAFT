@@ -47,7 +47,9 @@ func on_msg(m: Array) -> void:
 		"blocks": for i in range(0, m[1].size() - 3, 4): blocks[Vector3i(m[1][i], m[1][i + 1], m[1][i + 2])] = m[1][i + 3]
 		"inv": inv = m[1]
 		"chat": chats.append(m[1])
-		"tp": pos = m[1]
+		"tp":
+			print("[OC] tp from ", pos, " to ", m[1], " ahead ", _what(pos), " / ", _what(pos + Vector3.UP), " t=", Time.get_ticks_msec())
+			pos = m[1]
 		"e+": ents[m[1]] = m[2]
 		"es": for i in range(0, m[1].size() - 6, 7): where[int(m[1][i])] = Vector3(m[1][i + 1], m[1][i + 2], m[1][i + 3])
 		"e-": for i: int in m[1]: ents.erase(i)
@@ -55,6 +57,13 @@ func on_msg(m: Array) -> void:
 			opened = true
 			box = m[2].get("s", [])
 		"box": box = m[1].get("s", [])
+func _what(v: Vector3) -> Array:
+	var out := []
+	for dx: float in [-.25, .25]: for dz: float in [-.25, .25]:
+		var c := Vector3i((v + Vector3(dx, .1, dz)).floor())
+		var d: PackedInt32Array = land.get(Vector2i(c.x >> 4, c.z >> 4), PackedInt32Array())
+		out.append(Reg.bname(blocks.get(c, d[(c.y << 8) | ((c.z & 15) << 4) | (c.x & 15)])) if not d.is_empty() else "?")
+	return out
 func connect_(pw := "pw") -> bool:
 	kicked = ""
 	inv = []
