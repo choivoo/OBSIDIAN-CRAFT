@@ -177,10 +177,13 @@ jobs:
           unzip -q godot.zip && sudo mv Godot_v*_linux.x86_64 /usr/local/bin/godot
           d=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable; mkdir -p $d
           unzip -q templates.tpz && mv templates/* $d/
+      - uses: actions/cache@v4
+        with: { path: "~/.gradle/caches", key: "gradle-4.6.3" }
       - name: Build the AAB with Gradle
         run: |
           (yes || true) | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-36" "build-tools;36.1.0" "ndk;29.0.14206865" > /dev/null || true
-          tools/build.sh aab && unzip -l build/android/obsidian-craft.aab | grep -E "BundleConfig|libgodot"
+          tools/build.sh aab || { sleep 90; tools/build.sh aab; }       # Maven Central rate-limits shared runners
+unzip -l build/android/obsidian-craft.aab | grep -E "BundleConfig|libgodot"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

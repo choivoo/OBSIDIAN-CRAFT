@@ -4,7 +4,7 @@ class_name Addons
 
 const DIR := "user://addons"
 const PACK_DIR := "user://resourcepacks"
-const GAME_VERSION := "0.2.0"
+const GAME_VERSION := "1.0.0"
 const MAX_ZIP := 64 * 1024 * 1024
 const MAX_FILES := 6000              # a pack that covers every tile and icon has about 2100
 

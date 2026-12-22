@@ -1,5 +1,7 @@
 # OBSIDIAN CRAFT — BY 선돼지
 
+**버전 1.0.0** · [변경 내역](docs/CHANGELOG.md)
+
 Godot 4.6 (GDScript)로 만든 오리지널 3D 복셀 샌드박스입니다. 웹 브라우저, Android, Windows, Linux에서 실행됩니다.
 Minecraft의 코드·텍스처·소리는 들어 있지 않습니다. 텍스처, 아이콘, 생물, 소리는 모두 이 저장소의 코드가 생성합니다.
 
@@ -13,6 +15,7 @@ godot --path .                 # 개발 실행 (Godot 4.6.3)
 tools/build.sh                 # 웹·Linux·Windows·Android 빌드 → build/
 tools/test.sh                  # 게임 테스트
 tools/test_net.sh              # 별도 프로세스 멀티플레이 테스트
+tools/test_crowd.sh            # 8명 동시 접속 테스트
 ```
 
 ## 문서
