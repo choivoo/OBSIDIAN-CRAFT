@@ -117,7 +117,9 @@ write("pastel_32", {"manifest.json": {"id": "pastel_32", "type": "resourcepack",
 
 # resource pack: every tile at 32x32 - edge-preserving Scale2x plus a fine per-texel grain
 def scale2x(t):
-    B, D, F, H = np.roll(t, 1, 0), np.roll(t, 1, 1), np.roll(t, -1, 1), np.roll(t, -1, 0); eq = lambda a, b: (a == b).all(-1)[..., None]
+    B, D, F, H = np.roll(t, 1, 0), np.roll(t, 1, 1), np.roll(t, -1, 1), np.roll(t, -1, 0)
+    if (t[..., 3] == 0).any(): B[0], D[:, 0], F[:, -1], H[-1] = t[0], t[:, 0], t[:, -1], t[-1]      # plants and sprites do not wrap around
+    eq = lambda a, b: (a == b).all(-1)[..., None]
     ok = ~eq(B, H) & ~eq(D, F); o = np.zeros((32, 32, 4), np.uint8)
     o[::2, ::2] = np.where(ok & eq(D, B), D, t); o[::2, 1::2] = np.where(ok & eq(B, F), F, t); o[1::2, ::2] = np.where(ok & eq(D, H), D, t); o[1::2, 1::2] = np.where(ok & eq(H, F), F, t); return o
 hd = {}; gr = np.random.default_rng(32)

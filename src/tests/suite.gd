@@ -157,7 +157,7 @@ func _wipe_addons() -> void: for a: Dictionary in Addons.installed(): Addons.uni
 
 func test_addon_examples() -> void:
 	_wipe_addons()
-	for f in ["ruby_frontier.ocaddon", "lucky_pig.ocaddon", "pastel_32.ocpack"]: eq(Addons.install("res://assets/examples/" + f), "", f)
+	for f in ["ruby_frontier.ocaddon", "lucky_pig.ocaddon", "pastel_32.ocpack", "sharp_32.ocpack"]: eq(Addons.install("res://assets/examples/" + f), "", f)
 	open_world({"addons": ["ruby_frontier", "lucky_pig"]})
 	ok(Addons.active.size() == 2, "애드온 2개 활성")
 	ok(Reg.missing_textures.is_empty(), "애드온 텍스처 %s" % str(Reg.missing_textures))

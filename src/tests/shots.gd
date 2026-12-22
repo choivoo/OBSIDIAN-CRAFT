@@ -29,6 +29,9 @@ func on(stage: String) -> bool: return not App.args.has("only") or (App.args.onl
 func run() -> void:
 	Settings.data.merge({"view": 5, "scale": 0.5, "volume": 0.0, "name": "선돼지"}, true)
 	App.go_menu()
+	if on("hd"):                                     # the 32 px example pack over the whole world
+		print("install ", Addons.install("res://assets/examples/sharp_32.ocpack"))
+		Settings.data.resource_packs = ["sharp_32"]
 	if on("menu"):
 		await wait(6)
 		await shot("01_menu")
