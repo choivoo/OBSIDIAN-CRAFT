@@ -22,6 +22,7 @@ var modified := false                # differs from generator output -> must be 
 var dirty_save := false             # changed since the last write to the store
 var dirty := 0                       # bitmask of sections needing a new mesh
 var busy := false                    # light job in flight
+var special := PackedInt32Array()    # cells the server must track (growth, automation, spawners)
 var spawns: Array = []               # entity spawns requested by the generator (first generation only)
 
 static func key(x: int, z: int) -> Vector2i: return Vector2i(x >> 4, z >> 4)

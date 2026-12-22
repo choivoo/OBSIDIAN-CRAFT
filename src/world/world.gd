@@ -152,13 +152,18 @@ func _job_generate(k: Vector2i, saved: PackedByteArray) -> void:
 		bio = gen.biome_map(k.x, k.y)
 		maxy = highest(blocks)
 	else:
-		var g := gen.generate(k.x, k.y)
+		var g: Dictionary = gen.generate(k.x, k.y)
 		blocks = g.blocks
 		maxy = g.max_y
 		spawns = g.spawns
 		bio = g.biomes
 	var light := Lighting.compute(blocks, maxy, Reg.t_opacity, Reg.t_light)
-	_push(["gen", k, 0, blocks, light, maxy, spawns, mod, Time.get_ticks_usec() - t, bio])
+	var special := PackedInt32Array()
+	var ts := Reg.t_special
+	for i in (maxy + 1) * 256:
+		var id := blocks[i]
+		if id and ts[id]: special.append(i)
+	_push(["gen", k, 0, blocks, light, maxy, spawns, mod, Time.get_ticks_usec() - t, bio, special])
 
 func _job_self_light(k: Vector2i, rev: int, blocks: PackedInt32Array, maxy: int) -> void:
 	_push(["self", k, rev, Lighting.compute(blocks, maxy, Reg.t_opacity, Reg.t_light)])
@@ -195,6 +200,7 @@ func _drain() -> void:
 			c.max_y = r[5]
 			c.modified = r[7]
 			c.biomes = r[9]
+			c.special = r[10]
 			c.state = Chunk.READY
 			chunks[k] = c
 			stats.gen += 1

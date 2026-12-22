@@ -27,7 +27,7 @@ func _ready() -> void:
 	add_child(_sky)
 	add_child(_cam)
 	_cam.make_current()
-	var sp := _world.gen.find_spawn()
+	var sp: Vector3i = _world.gen.find_spawn()
 	_focus = Vector3(sp) + Vector3(0, 16, 0)
 	_world.tickets = [[Vector2i(sp.x >> 4, sp.z >> 4), _rend.view + 1]]
 	_rend.center = Vector2i(sp.x >> 4, sp.z >> 4)

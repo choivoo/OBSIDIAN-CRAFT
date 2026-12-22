@@ -6,7 +6,11 @@ extends Node3D
 const ANIMS := {
 	"leg_a": {"axis": "x", "amp": 38, "speed": 7, "when": "walk", "phase": 0, "pivot": "top"}, "leg_b": {"axis": "x", "amp": 38, "speed": 7, "when": "walk", "phase": 180, "pivot": "top"},
 	"arm_a": {"axis": "x", "amp": 28, "speed": 7, "when": "walk", "phase": 180, "pivot": "top"}, "arm_b": {"axis": "x", "amp": 28, "speed": 7, "when": "walk", "phase": 0, "pivot": "top"},
-	"head": {"axis": "x", "amp": 3, "speed": 1.5, "when": "always", "phase": 0, "pivot": "center"}, "squash": {"axis": "scale", "amp": 0.1, "speed": 5, "when": "always", "phase": 0, "pivot": "center"}}
+	"head": {"axis": "x", "amp": 3, "speed": 1.5, "when": "always", "phase": 0, "pivot": "center"}, "squash": {"axis": "scale", "amp": 0.1, "speed": 5, "when": "always", "phase": 0, "pivot": "center"},
+	"tail": {"axis": "y", "amp": 16, "speed": 3, "when": "always", "phase": 0, "pivot": "front"}, "fin": {"axis": "y", "amp": 14, "speed": 6, "when": "always", "phase": 0, "pivot": "front"},
+	"wing_a": {"axis": "z", "amp": 42, "speed": 11, "when": "always", "phase": 0, "pivot": "left"}, "wing_b": {"axis": "z", "amp": 42, "speed": 11, "when": "always", "phase": 180, "pivot": "right"},
+	"bob": {"axis": "up", "amp": 0.04, "speed": 2.5, "when": "always", "phase": 0, "pivot": "center"}, "ear": {"axis": "z", "amp": 9, "speed": 2, "when": "always", "phase": 0, "pivot": "center"},
+	"trunk": {"axis": "x", "amp": 14, "speed": 1.4, "when": "always", "phase": 0, "pivot": "top"}}
 
 class View:
 	var id: int

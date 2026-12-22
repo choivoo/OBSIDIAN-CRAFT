@@ -549,7 +549,7 @@ func _camera(dt: float) -> void:
 	var med := Reg.t_fluid[world.get_blockv(cell)]
 	var top := world.top_y(cell.x, cell.z)
 	var snow := false
-	if server: snow = world.gen.biome_at(cell.x, cell.z) == WorldGenerator.Biome.SNOW if Engine.get_process_frames() % 60 == 0 else sky.has_meta("snow") and sky.get_meta("snow")
+	if server: snow = Reg.biomes[world.biome_at(cell.x, cell.z)].get("cold", false) if Engine.get_process_frames() % 60 == 0 else sky.has_meta("snow") and sky.get_meta("snow")
 	else: snow = Reg.bname(world.get_block(cell.x, top, cell.z)).begins_with("snow")
 	sky.set_meta("snow", snow)
 	sky.update(dt, cp, time, weather, renderer.view, med, snow, cell.y >= top - 1)

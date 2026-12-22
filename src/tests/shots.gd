@@ -56,39 +56,32 @@ func run() -> void:
 	# find structures and biomes
 	var gen := s.world.gen
 	p.mode = "creative"; s.to(p, ["mode", "creative"]); g.flying = true
-	if on("world"):
-		var found := {}
-		for r in range(0, 14):
-			for gz in range(-r, r + 1):
-				for gx in range(-r, r + 1):
-					if maxi(absi(gx), absi(gz)) != r: continue
-					for k in 3:
-						var q := gen.structure_in(gx, gz, k)
-						if q.is_empty(): continue
-						var key: String = q.kind + ("_boss" if q.get("boss", false) else "")
-						if not found.has(key): found[key] = q
-		print(found)
-		if found.has("village"):
-			s.teleport(p, Vector3(found.village.x + 24, found.village.y + 17, found.village.z + 24)); g.yaw = .78; g.pitch = -.5
-			await settle(); await shot("07_village")
-		if found.has("ruin"):
-			s.teleport(p, Vector3(found.ruin.x + 9, found.ruin.y + 7, found.ruin.z + 9)); g.yaw = .78; g.pitch = -.5
-			await settle(); await shot("08_ruin")
-		if found.has("dungeon_boss"):
-			s.teleport(p, Vector3(found.dungeon_boss.x + 4.5, found.dungeon_boss.y + 2, found.dungeon_boss.z + 4.5)); g.yaw = .78; g.pitch = 0
-			await settle(); await shot("09_dungeon")
-	if on("biomes"):
-		var seen := {}
-		for i in 6000:
-			var a := i * .13
-			var x := int(cos(a) * i * .7)
-			var z := int(sin(a) * i * .7)
-			var b := gen.biome_at(x, z)
-			if not seen.has(b): seen[b] = Vector3(x, maxi(gen.height(x, z), 48) + 14, z)
-		print("biomes ", seen.keys().map(func(b: int) -> String: return WorldGenerator.BIOME_NAMES[b]))
-		for b: int in seen:
-			s.teleport(p, seen[b]); g.yaw = 2.3; g.pitch = -.32
-			await settle(); await shot("10_biome_" + WorldGenerator.BIOME_KEYS[b])
+	# --only=tour --tour=b:plains,s:pyramid,v:hanok  visits biomes, structures and village styles
+	for spec: String in str(App.args.get("tour", "")).split(",", false) if on("tour") else PackedStringArray():
+		var want := spec.substr(2)
+		var at := Vector3.INF
+		if spec[0] == "b":
+			for i in 40000:
+				var a := i * .13
+				var x := int(cos(a) * i * .35)
+				var z := int(sin(a) * i * .35)
+				if Reg.biomes[gen.biome_at(x, z)].id == want: at = Vector3(x, maxi(gen.height(x, z), 48) + 14, z); break
+			g.yaw = 2.3; g.pitch = -.32
+		else:
+			for r in 40:
+				for gz in range(-r, r + 1):
+					for gx in range(-r, r + 1):
+						if maxi(absi(gx), absi(gz)) != r or at != Vector3.INF: continue
+						for q: Dictionary in ([gen.village_in(gx, gz)] if spec[0] == "v" else [gen.landmark_in(gx, gz), gen.under_in(gx, gz), gen.sky_in(gx, gz)]):
+							if q.is_empty() or (q.style if spec[0] == "v" else q.kind) != want: continue
+							if spec[0] == "v": at = Vector3(q.x + 30, q.y + 22, q.z + 30)
+							elif q.s.place == "under": at = Vector3(q.x0 + q.w * .75, q.y + 2, q.z0 + q.d * .75)
+							else: at = Vector3(q.x + q.w * .5 + 8, q.y + q.h * .6 + 3, q.z + q.d * .5 + 8)
+				if at != Vector3.INF: break
+			g.yaw = .78; g.pitch = -.42
+		if at == Vector3.INF: print("NOT FOUND ", spec); continue
+		s.teleport(p, at); g.flying = true
+		await settle(); await shot("tour_%s_%s" % [spec[0], want])
 	if on("mobs"):
 		# creatures at dusk
 		s.teleport(p, Vector3(s.world_spawn) + Vector3(0, 0, 0)); await settle()

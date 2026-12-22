@@ -134,6 +134,7 @@ static func rename(id: String, name: String) -> void:
 		s.write("level.dat", s.meta)
 
 static func remove_tree(path: String) -> void:
+	if not DirAccess.dir_exists_absolute(path): return
 	for f in DirAccess.get_files_at(path): DirAccess.remove_absolute(path.path_join(f))
 	for d in DirAccess.get_directories_at(path): remove_tree(path.path_join(d))
 	DirAccess.remove_absolute(path)
@@ -152,7 +153,9 @@ static func export_to(id: String, path: String) -> Error:
 	for f in DirAccess.get_files_at(src):
 		if f.ends_with(".tmp") or f.ends_with(".bak"): continue
 		z.start_file("world/" + f)
-		z.write_file(FileAccess.get_file_as_bytes(src.path_join(f)))
+		var fp := src.path_join(f)
+		if f.ends_with(".dat") and read_one(fp) == null and read_one(fp + ".bak") != null: fp += ".bak"      # never archive a damaged copy
+		z.write_file(FileAccess.get_file_as_bytes(fp))
 		z.close_file()
 	return z.close()
 

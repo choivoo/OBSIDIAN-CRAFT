@@ -34,6 +34,8 @@ var t_tex := PackedInt32Array()         # id*6+face -> texture layer
 var t_box := PackedFloat32Array()       # id*6 -> x0 y0 z0 x1 y1 z1
 var t_replace := PackedByteArray()
 var t_random_tick := PackedByteArray()
+var t_signal := PackedByteArray()       # 0 none, 1 source, 2 wire, 3 consumer, 4 inverter
+var t_special := PackedByteArray()      # needs attention when a chunk loads (growth, automation, spawners)
 var t_conn := PackedByteArray()         # 0 none, 1 fence, 2 wall, 3 pane
 var t_ctm := PackedByteArray()          # connected texture (16 consecutive layers)
 var t_tint := PackedByteArray()         # 0 none, 1 grass, 2 foliage, 3 water
@@ -44,6 +46,8 @@ var machines := {}
 var biomes: Array = []
 var anims := {}
 var effects := {}
+var armor_sets := {}
+var structures := {}
 var engravings := {}
 
 var tile_size := 16
@@ -69,8 +73,9 @@ func read_json(path: String) -> Variant:
 
 func _load_core() -> Dictionary:
 	var p := {"id": "core"}
-	for k in ["blocks", "items", "recipes", "tags", "loot", "entities", "worldgen", "machines", "biomes", "effects", "engravings"]:
+	for k in ["blocks", "items", "recipes", "tags", "loot", "entities", "worldgen", "machines", "biomes", "effects", "engravings", "armor_sets"]:
 		p[k] = read_json(CORE_DIR + k + ".json")
+	p.structures = read_json(CORE_DIR + "structures.json")
 	var meta: Dictionary = read_json(CORE_DIR + "atlas.json")
 	var img: Image = (load("res://assets/textures/atlas.png") as Texture2D).get_image()
 	if img == null:  # headless dummy renderer keeps no pixels
@@ -99,6 +104,8 @@ func load_packs(packs: Array, palette: Array = []) -> void:
 	biomes = _core.biomes.duplicate(true)
 	effects = _core.effects
 	engravings = _core.engravings
+	armor_sets = _core.armor_sets
+	structures = {}
 	var defs := {}
 	var order: Array[String] = []
 	for p: Dictionary in [_core] + packs:
@@ -112,12 +119,12 @@ func load_packs(packs: Array, palette: Array = []) -> void:
 			var cur: Array = tags.get(t, [])
 			tags[t] = cur + p.tags[t]
 		for e: Dictionary in p.get("entities", []): entities[e.id] = e
+		for s: Dictionary in p.get("structures", []): structures[s.id] = s
 		var wg: Dictionary = p.get("worldgen", {})
 		if p.id != "core":
 			for k in ["trees", "caves", "height"]:
 				if wg.has(k): worldgen[k] = clampf(float(worldgen[k]) * float(wg[k]), 0.0, 3.0)
 			worldgen.ores = worldgen.ores + wg.get("ores", [])
-			worldgen.structures = worldgen.get("structures", []) + wg.get("structures", [])
 			machines.merge(p.get("machines", {}), false)
 			for bm: Dictionary in p.get("biomes", []): biomes.append(bm)
 	tile_images.merge(resource_overrides, true)
@@ -150,6 +157,7 @@ func load_packs(packs: Array, palette: Array = []) -> void:
 			d.name = "알 수 없는 블록 (%s)" % n
 			base = n
 		d.num = i
+		d.src = defs.get(base, {})
 		d.base = base
 		d.state = st
 		blocks.append(d)
@@ -187,9 +195,10 @@ func _add_recipe(r: Dictionary) -> void:
 	recipe_by_id[r.id] = r
 	by_station.get_or_add(r.station, []).append(r)
 
+func d_shape(b: Dictionary) -> String: return b.src.get("shape", "cube") if b.has("src") else "cube"
 func _build_tables() -> void:
 	var n := blocks.size()
-	for a: PackedByteArray in [t_shape, t_opaque, t_opacity, t_light, t_solid, t_layer, t_fluid, t_level, t_replace, t_random_tick, t_conn, t_ctm, t_tint]:
+	for a: PackedByteArray in [t_shape, t_opaque, t_opacity, t_light, t_solid, t_layer, t_fluid, t_level, t_replace, t_random_tick, t_conn, t_ctm, t_tint, t_signal, t_special]:
 		a.resize(n)
 		a.fill(0)
 	t_tex.resize(n * 6)
@@ -219,7 +228,10 @@ func _build_tables() -> void:
 		t_replace[i] = 1 if b.get("replace", false) else 0
 		t_fluid[i] = {"water": 1, "lava": 2}.get(b.get("fluid", ""), 0)
 		t_level[i] = int(b.get("level", 0))
-		t_random_tick[i] = 1 if b.has("grows") or b.id in ["grass", "dirt", "farmland"] or b.id.ends_with("_leaves") else 0
+		t_random_tick[i] = 1 if b.has("grows") or b.id == "dirt" or b.id.ends_with("_leaves") else 0
+		t_signal[i] = {"source": 1, "wire": 2, "consumer": 3, "inverter": 4}.get(b.get("signal", ""), 0)
+		if d_shape(b) in ["door", "trapdoor", "gate"] and t_signal[i] == 0: t_signal[i] = 3
+		t_special[i] = 1 if b.has("grows") or b.has("auto") or b.base == "spawner" or b.has("spawner") else 0
 		t_conn[i] = int(b.get("conn", 0))
 		t_ctm[i] = 1 if b.get("ctm", false) else 0
 		t_tint[i] = {"grass": 1, "foliage": 2, "water": 3}.get(b.get("tint", ""), 0)
@@ -323,7 +335,7 @@ func can_harvest(block: int, tool_id: String) -> bool:
 	return it.get("tool", "") == b.get("tool", "") and int(it.get("tier", 0)) >= int(b.tier)
 
 ## Seconds needed to break a block; INF = unbreakable. Shared by client and server.
-func break_time(block: int, tool_id: String, in_water := false) -> float:
+func break_time(block: int, tool_id: String, in_water := false, bonus := 1.0) -> float:
 	var b := blocks[block]
 	var h := float(b.get("hardness", 1.0))
 	if h < 0: return INF
@@ -331,24 +343,41 @@ func break_time(block: int, tool_id: String, in_water := false) -> float:
 	var it := item(tool_id)
 	if it.get("tool", "") != "" and it.tool == b.get("tool", ""): speed = float(it.get("speed", 2.0))
 	if in_water: speed *= 0.3
+	speed *= bonus
 	return h * (1.5 if can_harvest(block, tool_id) else 4.0) / speed
 
-func roll_loot(table: String, rng: RandomNumberGenerator) -> Array:
+func roll_loot(table: String, rng: RandomNumberGenerator, luck := 0) -> Array:
 	var out := []
 	for e: Dictionary in loot.get(table, []):
-		if rng.randf() <= float(e.get("chance", 1.0)):
+		if rng.randf() <= float(e.get("chance", 1.0)) * (1.0 + luck * .25):
 			var n := rng.randi_range(int(e.get("min", 1)), int(e.get("max", 1)))
 			if n > 0 and items.has(e.item): out.append({"id": e.item, "n": n})
 	return out
 
-func block_drops(block: int, tool_id: String, rng: RandomNumberGenerator) -> Array:
+## Digging speed multiplier from the "efficiency" engraving and haste.
+static func dig_bonus(eff: int, haste: int) -> float: return (1.0 + eff * .35) * (1.0 + haste * .25)
+func is_ripe(id: int) -> bool:
+	var b := blocks[id]
+	return b.base in ["wheat_3", "yam_3"] or (b.has("src") and b.src.has("stages") and not b.src.has("stem") and b.state == int(b.src.stages) - 1)
+func after_harvest(id: int) -> int:
+	var b := blocks[id]
+	if b.base == "wheat_3": return bid("wheat_0")
+	if b.base == "yam_3": return bid("yam_0")
+	return with_state(id, int(b.src.get("regrow", 0)))
+func machine_speed(kind: String, r: Dictionary) -> float:
+	var m: Dictionary = machines.get(kind, {})
+	return float(m.get("speed", 1.0))
+
+func block_drops(block: int, tool_id: String, rng: RandomNumberGenerator, fortune := 0, silk := false) -> Array:
 	var b := blocks[block]
+	if b.has("src") and b.src.get("shape", "") == "door" and b.state & 8: return []
 	if not can_harvest(block, tool_id): return []
+	if silk and items.has(b.base) and not items[b.base].get("hidden", false) and not b.has("stages"): return [{"id": b.base, "n": int(b.get("count", 1))}]
 	if b.get("loot", "") != "" and tool_id == "shears" and (b.get("cutout", false) or b.get("shearable", false)): return [{"id": b.base, "n": 1}]
 	var out := []
-	if b.get("loot", "") != "": out = roll_loot(b.loot, rng)
+	if b.get("loot", "") != "": out = roll_loot(b.loot, rng, fortune)
 	var d: String = b.get("drop", b.base)
-	if d != "" and items.has(d): out.append({"id": d, "n": int(b.get("count", 1))})
+	if d != "" and items.has(d): out.append({"id": d, "n": int(b.get("count", 1)) + (rng.randi_range(0, fortune) if fortune and d != b.base and b.id.contains("_ore") else 0)})
 	return out
 
 func fuel_time(id: String) -> float: return float(items.get(id, {}).get("fuel", 0))
@@ -362,7 +391,7 @@ func machine_recipe(kind: String, slots: Array) -> Dictionary:
 	if have == 0: return {}
 	for st: String in m.get("recipes", [kind]):
 		for r: Dictionary in by_station.get(st, []):
-			if r["in"].size() != have: continue
+			if r["in"].size() != have or m.has("group") and r.get("group", "") != m.group: continue
 			var ok := true
 			for k: String in r["in"]:
 				var n := 0
@@ -373,10 +402,12 @@ func machine_recipe(kind: String, slots: Array) -> Dictionary:
 func machine_accepts(kind: String, id: String) -> bool:
 	for st: String in machines.get(kind, {}).get("recipes", [kind]):
 		for r: Dictionary in by_station.get(st, []):
+			if machines[kind].has("group") and r.get("group", "") != machines[kind].group: continue
 			for k: String in r["in"]: if matches(k, id): return true
 	return false
 
 ## Shaped / shapeless match of a w x w crafting grid. Returns the recipe or {}.
+## Best match wins: shaped before shapeless, exact items before tags.
 func grid_recipe(grid: Array, w: int, station: String) -> Dictionary:
 	var x0 := 9
 	var x1 := -1
@@ -388,31 +419,37 @@ func grid_recipe(grid: Array, w: int, station: String) -> Dictionary:
 			cnt += 1
 			x0 = mini(x0, i % w); x1 = maxi(x1, i % w); y0 = mini(y0, i / w); y1 = maxi(y1, i / w)
 	if cnt == 0: return {}
-	for st: String in ["hand", station]:
+	var best := {}
+	var score := -1
+	for st: String in (["hand"] if station == "hand" else ["hand", station]):
 		for r: Dictionary in by_station.get(st, []):
+			var ok := true
+			var sc := 0
 			if r.has("pattern"):
 				var pt: Array = r.pattern
 				if pt.size() != y1 - y0 + 1 or str(pt[0]).length() != x1 - x0 + 1: continue
-				for mirror in 2:
-					var ok := true
-					for y in pt.size():
-						for x in str(pt[y]).length():
-							var c: String = pt[y][str(pt[y]).length() - 1 - x if mirror else x]
-							var s: Variant = grid[(y + y0) * w + x + x0]
-							if c == " ": ok = ok and s == null
-							else: ok = ok and s != null and matches(r.key[c], s.id)
-					if ok: return r
+				ok = _shape_ok(grid, w, x0, y0, r, false) or _shape_ok(grid, w, x0, y0, r, true)
+				sc = 2
 			else:
 				var total := 0
 				for k: String in r["in"]: total += int(r["in"][k])
 				if total != cnt: continue
-				var ok := true
 				for k: String in r["in"]:
 					var n := 0
 					for s: Variant in grid: if s != null and matches(k, s.id): n += 1
 					if n != int(r["in"][k]): ok = false; break
-				if ok: return r
-	return {}
+			if not ok: continue
+			if not str(r["in"].keys()).contains("#"): sc += 1
+			if sc > score: score = sc; best = r
+	return best
+func _shape_ok(grid: Array, w: int, x0: int, y0: int, r: Dictionary, mirror: bool) -> bool:
+	for y in r.pattern.size():
+		var row: String = r.pattern[y]
+		for x in row.length():
+			var c := row[row.length() - 1 - x if mirror else x]
+			var s: Variant = grid[(y + y0) * w + x + x0]
+			if (s == null) != (c == " ") or (s != null and not matches(r.key[c], s.id)): return false
+	return true
 
 # ------------------------------------------------------------------ icons
 func icon(id: String) -> Texture2D:

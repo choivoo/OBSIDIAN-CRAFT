@@ -52,6 +52,7 @@ static func state(d: Dictionary, s: int) -> Dictionary:
 		else:
 			o.drop = ""
 			if d.has("regrow"): o.regrow = "%s#%d" % [d.id, int(d.regrow)]
+		o.faces = [o.tex, o.tex, o.tex, o.tex, o.tex, o.tex]
 		return o
 	if d.has("lit"):
 		var half := count(d) / 2
@@ -143,3 +144,23 @@ static func state(d: Dictionary, s: int) -> Dictionary:
 	elif tex is Dictionary and tex.has("front"): faces[FRONT[f if d.get("orient", "") == "facing" else 0]] = tex.front
 	o.faces = faces
 	return o
+
+## State index after turning the block `k` quarter turns (0 -> 1 = front +z -> front -x).
+static func rotate(d: Dictionary, s: int, k: int) -> int:
+	if k & 3 == 0 or d.has("stages"): return s
+	var base := 0
+	if d.has("lit"):
+		var half := count(d) / 2
+		if s >= half: base = half; s -= half
+	match d.get("shape", "cube"):
+		"stairs", "door", "trapdoor", "panel", "sign": s = (s & ~3) | ((s + k) & 3)
+		"gate": s ^= k & 1
+		"torch": if s > 0: s = 1 + ((s - 1 + k) & 3)
+		"button", "lever":
+			var a := s % 6
+			if a > 1: s = s - a + 2 + ((a - 2 + k) & 3)
+		_:
+			match d.get("orient", ""):
+				"axis": if s > 0 and k & 1: s = 3 - s
+				"facing": s = (s + k) & 3
+	return base + s

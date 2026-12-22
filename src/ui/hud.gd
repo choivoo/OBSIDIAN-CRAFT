@@ -119,7 +119,7 @@ func _debug_text() -> String:
 	var s := "Obsidian Craft %s · %d FPS · 드로우콜 %d\n" % [Addons.GAME_VERSION, Engine.get_frames_per_second(), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)]
 	s += "위치 %.1f / %.1f / %.1f · 청크 %d,%d\n빛 하늘 %d 블록 %d · 시간 %.2f · %d일차 · %s\n" % [p.x, p.y, p.z, floori(p.x) >> 4, floori(p.z) >> 4, l >> 4, l & 15, game.time, game.day, game.weather]
 	s += "청크 %d · 메시 %d (평균 %.1fms, 대기 %d) · 엔티티 %d\n" % [w.chunks.size(), rs.meshes, rs.mesh_us / 1000.0 / maxi(1, rs.meshes), rs.pending, game.ents.list.size()]
-	if game.server: s += "생성 평균 %.1fms · 조명 %.1fms · 서버 틱 %.2fms · 바이옴 %s\n" % [w.stats.gen_us / 1000.0 / maxi(1, w.stats.gen), w.stats.light_us / 1000.0 / maxi(1, w.stats.light), game.server.tick_us / 1000.0, WorldGenerator.BIOME_NAMES[w.gen.biome_at(floori(p.x), floori(p.z))]]
+	if game.server: s += "생성 평균 %.1fms · 조명 %.1fms · 서버 틱 %.2fms · 바이옴 %s\n" % [w.stats.gen_us / 1000.0 / maxi(1, w.stats.gen), w.stats.light_us / 1000.0 / maxi(1, w.stats.light), game.server.tick_us / 1000.0, Reg.biomes[w.biome_at(floori(p.x), floori(p.z))].name]
 	else: s += "핑 %dms\n" % game.ping_ms
 	if not game.target.is_empty(): s += "대상 %s %s" % [Reg.blocks[game.target.id].name, game.target.pos]
 	return s
