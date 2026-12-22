@@ -13,7 +13,7 @@ for _ in $(seq 120); do [ "$(cat "$O"/c?.log | grep -c 'crowd ready')" = $N ] &&
 bot full & PS+=($!)
 R=0; for p in "${PS[@]}"; do wait $p || R=1; done
 kill $S $L 2>/dev/null; wait $S $L 2>/dev/null
-grep -hE "^(PASS|FAIL)|SCRIPT ERROR|at: .*res://" "$O"/*.log | sort | uniq -c | sort -rn | grep -E "FAIL|ERROR|full"; grep "tick" "$O/server.log" | tail -1
+grep -hE "^(PASS|FAIL)|missing|SCRIPT ERROR|at: .*res://" "$O"/*.log | sort | uniq -c | sort -rn | grep -E "FAIL|ERROR|full|missing"; grep "tick" "$O/server.log" | tail -1
 E=$(cat "$O"/*.log | grep -c "SCRIPT ERROR"); P=$(cat "$O"/*.log | grep -c ^PASS); F=$(cat "$O"/*.log | grep -c ^FAIL)
 { [ "$E" -gt 0 ] || [ "$F" -gt 0 ]; } && R=1
 echo "CROWD players=$N passed=$P failed=$F script_errors=$E"

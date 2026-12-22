@@ -9,6 +9,7 @@ var pos := Vector3.ZERO
 var chunks := 0
 var blocks := {}
 var ents := {}
+var land := {}
 var where := {}
 var chats: Array[String] = []
 var box: Array = []
@@ -40,7 +41,9 @@ func on_msg(m: Array) -> void:
 		"welcome": pos = m[1].pos; Net.set_meta("spawn", pos.floor() + Vector3(.5, 0, .5))
 		"chunk":
 			chunks += 1
-			if WorldStore.unpack_blocks(m[2]).size() != Chunk.SIZE: check(false, "청크 손상")
+			var data := WorldStore.unpack_blocks(m[2])
+			if data.size() != Chunk.SIZE: check(false, "청크 손상")
+			land[m[1]] = data
 		"blocks": for i in range(0, m[1].size() - 3, 4): blocks[Vector3i(m[1][i], m[1][i + 1], m[1][i + 2])] = m[1][i + 3]
 		"inv": inv = m[1]
 		"chat": chats.append(m[1])
@@ -179,15 +182,18 @@ func crowd(me: int) -> void:
 		Net.request(["move", pos, 0.0, 0.0, 0])
 		await get_tree().create_timer(.1).timeout
 	var mine := []
-	for i in 5:
-		var f := Vector3i(goal.floor()) + Vector3i(0, -1, 1 + i)
-		if i >= 3: f.x += 1; f.z -= 3
-		mine.append(f + Vector3i.UP)
-		Net.request(["use", f, Vector3i.UP, Vector3(f) + Vector3(.5, 1, .5)])
+	var seen := func(c: Vector3i) -> String:
+		var d: PackedInt32Array = land.get(Vector2i(c.x >> 4, c.z >> 4), PackedInt32Array())
+		return Reg.bname(blocks.get(c, d[(c.y << 8) | ((c.z & 15) << 4) | (c.x & 15)])) if not d.is_empty() else "?"
+	for i in 12:                              # an own lane of 2 x 4 cells; plants cannot be built over
+		var c := Vector3i(goal.floor()) + Vector3i(i % 3 - 1, 0, 1 + i / 3)
+		if mine.size() == 5 or seen.call(c) != "air": continue
+		mine.append(c)
+		Net.request(["use", c + Vector3i.DOWN, Vector3i.UP, Vector3(c) + Vector3(.5, 0, .5)])
 		await get_tree().create_timer(.4).timeout
 	check(await until(func() -> bool: return mine.all(func(c: Vector3i) -> bool: return blocks.get(c, 0) == Reg.bid("stone")), 10), "내 블록 %d/5" % mine.filter(func(c: Vector3i) -> bool: return blocks.get(c, 0) == Reg.bid("stone")).size())
 	var built := func() -> int: return blocks.values().count(Reg.bid("stone"))
-	print("[OC] home ", home)
+	for c: Vector3i in mine: if blocks.get(c, 0) != Reg.bid("stone"): print("[OC] missing ", c, " ", seen.call(c), " me ", pos, " near ", where.values().filter(func(v: Vector3) -> bool: return v.distance_to(Vector3(c)) < 2.5))
 	check(await until(func() -> bool: return built.call() == total * 5, 20), "모든 사람의 블록 일치 %d/%d" % [built.call(), total * 5])
 	var t := Time.get_ticks_msec()
 	Net.request(["chat", "PING%d" % me])
