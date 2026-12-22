@@ -1,0 +1,30 @@
+{
+ "ruby_fox": [
+  {
+   "item": "ruby_dust",
+   "min": 1,
+   "max": 2,
+   "chance": 0.7
+  }
+ ],
+ "temple": [
+  {
+   "item": "ruby_dust",
+   "min": 2,
+   "max": 8,
+   "chance": 1
+  },
+  {
+   "item": "bright_ruby",
+   "min": 1,
+   "max": 2,
+   "chance": 0.4
+  },
+  {
+   "item": "bread",
+   "min": 1,
+   "max": 3,
+   "chance": 0.6
+  }
+ ]
+}

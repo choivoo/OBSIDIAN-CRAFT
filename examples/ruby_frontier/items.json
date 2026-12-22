@@ -1,0 +1,24 @@
+[
+ {
+  "id": "ruby_dust",
+  "name": "루비 가루",
+  "category": "재료"
+ },
+ {
+  "id": "bright_ruby",
+  "name": "빛나는 루비",
+  "category": "재료"
+ },
+ {
+  "id": "ruby_pick",
+  "name": "개척자의 루비 곡괭이",
+  "tool": "pickaxe",
+  "tier": 4,
+  "speed": 9,
+  "damage": 5,
+  "durability": 900,
+  "stack": 1,
+  "category": "도구",
+  "mat": "ruby"
+ }
+]

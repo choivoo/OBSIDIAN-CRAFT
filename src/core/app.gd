@@ -153,7 +153,7 @@ func _dedicated() -> void:
 	for w: Dictionary in WorldStore.list(): if w.id == name_ or w.meta.name == name_: id = w.id
 	if id == "":
 		var ids: Array = Array((args.get("addons", "") as String).split(",", false))
-		id = WorldStore.create(name_, args.get("seed", ""), args.get("mode", "survival"), {"addons": ids}).dir.get_file()
+		id = WorldStore.create(name_, args.get("seed", ""), args.get("mode", "survival"), {"addons": ids, "type": args.get("type", "normal"), "difficulty": int(args.get("difficulty", "2"))}).dir.get_file()
 	server = GameServer.new()
 	server.local_pid = 0
 	add_child(server)

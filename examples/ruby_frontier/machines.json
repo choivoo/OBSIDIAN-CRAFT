@@ -1,0 +1,11 @@
+{
+ "polisher": {
+  "name": "연마기",
+  "inputs": 1,
+  "fuel": true,
+  "recipes": [
+   "polisher"
+  ],
+  "speed": 1
+ }
+}

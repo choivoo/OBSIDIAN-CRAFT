@@ -184,6 +184,54 @@ static func import_from(path: String) -> Array:
 			return ["", "월드 파일이 손상되었습니다: " + f]
 	return [id, ""]
 
+## Bundle of several worlds, optionally with the add-ons they use.
+static func export_many(ids: Array, path: String, with_addons := true) -> Error:
+	var z := ZIPPacker.new()
+	if z.open(path) != OK: return ERR_CANT_CREATE
+	var addons := {}
+	var err := OK
+	for id: String in ids:
+		var tmp := "user://bundle_part.tmp"
+		if export_to(id, tmp) != OK: err = FAILED; break
+		z.start_file("worlds/%s.ocworld" % id)
+		if z.write_file(FileAccess.get_file_as_bytes(tmp)) != OK: err = FAILED
+		z.close_file()
+		DirAccess.remove_absolute(tmp)
+		var m: Variant = WorldStore.new(id).read("level.dat")
+		if m is Dictionary: for a: String in m.get("addons", []): addons[a] = true
+	if with_addons:
+		for a: String in addons:
+			var p := Addons.DIR.path_join(a + ".ocaddon")
+			if not FileAccess.file_exists(p): continue
+			z.start_file("addons/%s.ocaddon" % a)
+			z.write_file(FileAccess.get_file_as_bytes(p))
+			z.close_file()
+	z.close()
+	return err
+static func import_many(path: String) -> Array:          # [count, errors]
+	var z := ZIPReader.new()
+	var errors: Array[String] = []
+	if z.open(path) != OK: return [0, ["파일을 열 수 없습니다."] as Array[String]]
+	var n := 0
+	for f in z.get_files():
+		var world := f.begins_with("worlds/") and f.ends_with(".ocworld")
+		if not world and not (f.begins_with("addons/") and f.ends_with(".ocaddon")): continue
+		var tmp := "user://bundle_part.ocworld" if world else "user://bundle_part.ocaddon"
+		var o := FileAccess.open(tmp, FileAccess.WRITE)
+		if o == null: errors.append("저장 공간이 부족합니다."); break
+		o.store_buffer(z.read_file(f))
+		o.close()
+		if world:
+			var r := import_from(tmp)
+			if r[1] == "": n += 1
+			else: errors.append("%s: %s" % [f.get_file(), r[1]])
+		elif not FileAccess.file_exists(Addons.DIR.path_join(f.get_file())):      # never replaces an installed add-on
+			var e := Addons.install(tmp)
+			if e != "": errors.append("%s: %s" % [f.get_file(), e])
+		DirAccess.remove_absolute(tmp)
+	z.close()
+	return [n, errors]
+
 static func backup(id: String) -> String:
 	var d := BACKUPS.path_join(id)
 	DirAccess.make_dir_recursive_absolute(d)

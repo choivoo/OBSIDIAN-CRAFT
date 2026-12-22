@@ -1,0 +1,55 @@
+[
+ {
+  "id": "ruby_brick",
+  "name": "루비 벽돌",
+  "hardness": 2.5,
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone",
+  "category": "건축"
+ },
+ {
+  "id": "ruby_lamp",
+  "name": "루비 등불",
+  "hardness": 1,
+  "light": 14,
+  "sound": "glass",
+  "category": "건축"
+ },
+ {
+  "id": "ruby_soil",
+  "name": "붉은 흙",
+  "hardness": 0.6,
+  "tool": "shovel",
+  "sound": "dirt",
+  "category": "자연"
+ },
+ {
+  "id": "ruby_bloom",
+  "name": "루비꽃",
+  "shape": "cross",
+  "solid": false,
+  "hardness": 0,
+  "sound": "grass",
+  "category": "자연"
+ },
+ {
+  "id": "polisher",
+  "name": "연마기",
+  "tex": {
+   "top": "polisher_side",
+   "side": "polisher_side",
+   "bottom": "polisher_side",
+   "front": "polisher_front"
+  },
+  "orient": "facing",
+  "use": "machine",
+  "machine": "polisher",
+  "hardness": 3,
+  "tool": "pickaxe",
+  "tier": 1,
+  "sound": "stone",
+  "category": "기능",
+  "desc": "루비 가루를 루비로 다듬는다"
+ }
+]

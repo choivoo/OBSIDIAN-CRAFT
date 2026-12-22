@@ -1,0 +1,22 @@
+let bonus = ["coal", "iron_ingot", "bread"]
+
+on player_join(e) {
+  tell(e.player, "선돼지: 어서 와, " + e.player + "! 돌을 캐다 보면 좋은 일이 생길지도 몰라.")
+}
+on block_break(e) {
+  if e.block == "stone" and random(1, 40) == 1 {
+    let item = bonus[random(0, 2)]
+    give(e.player, item, 1)
+    tell(e.player, "행운의 돼지가 선물을 주었습니다!")
+  }
+}
+on tick_second(e) {
+  if load("last_day") != day() and time() > 0.2 {
+    store("last_day", day())
+    for p in players() {
+      let c = player_pos(p)
+      if c != null { spawn("pig", c[0] + 3, c[1] + 1, c[2]) }
+    }
+    broadcast("행운의 돼지가 찾아왔습니다!")
+  }
+}

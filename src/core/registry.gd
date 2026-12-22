@@ -195,6 +195,16 @@ func _add_recipe(r: Dictionary) -> void:
 	recipe_by_id[r.id] = r
 	by_station.get_or_add(r.station, []).append(r)
 
+## Names add-ons may refer to, whichever packs are active.
+func core_stations() -> Array:
+	var d := {"hand": 1, "workbench": 1}
+	for r: Dictionary in _core.recipes: d[r.station] = 1
+	return d.keys()
+func core_biome_kinds() -> Array:
+	var d := {}
+	for b: Dictionary in _core.biomes: d[b.get("kind", "land")] = 1
+	return d.keys()
+
 func d_shape(b: Dictionary) -> String: return b.src.get("shape", "cube") if b.has("src") else "cube"
 func _build_tables() -> void:
 	var n := blocks.size()

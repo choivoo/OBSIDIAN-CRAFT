@@ -1,0 +1,57 @@
+[
+ {
+  "id": "ruby_fields",
+  "name": "루비 들판",
+  "kind": "land",
+  "t": 0.35,
+  "h": -0.1,
+  "w": 0.35,
+  "tint": [
+   [
+    1.3,
+    0.62,
+    0.6
+   ],
+   [
+    1.25,
+    0.6,
+    0.6
+   ],
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  "top": "grass",
+  "fill": "ruby_soil",
+  "trees": [
+   [
+    "maple",
+    2
+   ],
+   [
+    "oak",
+    1
+   ]
+  ],
+  "tree_density": 4,
+  "plants": [
+   [
+    "tall_grass",
+    6
+   ],
+   [
+    "ruby_bloom",
+    2
+   ]
+  ],
+  "plant_density": 22,
+  "flowers": [
+   "poppy",
+   "ruby_bloom"
+  ],
+  "flower_density": 4,
+  "ambient": "petals_rare"
+ }
+]

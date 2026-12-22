@@ -152,19 +152,21 @@ static func load_content(path: String) -> Dictionary:
 	var m: Dictionary = o[1]
 	var id: String = m.id
 	var out := {"id": id, "name": m.name, "version": m.version, "permissions": m.get("permissions", []), "scripts": [], "textures": {}, "sounds": {}}
-	var types := {"blocks": TYPE_ARRAY, "items": TYPE_ARRAY, "recipes": TYPE_ARRAY, "entities": TYPE_ARRAY, "loot": TYPE_DICTIONARY, "tags": TYPE_DICTIONARY, "worldgen": TYPE_DICTIONARY}
+	var types := {"blocks": TYPE_ARRAY, "items": TYPE_ARRAY, "recipes": TYPE_ARRAY, "entities": TYPE_ARRAY, "loot": TYPE_DICTIONARY, "tags": TYPE_DICTIONARY, "worldgen": TYPE_DICTIONARY, "machines": TYPE_DICTIONARY, "biomes": TYPE_ARRAY, "structures": TYPE_ARRAY}
 	for k: String in types:
 		if not z.file_exists(k + ".json"): continue
 		var v: Variant = JSON.parse_string(z.read_file(k + ".json").get_string_from_utf8())
 		if typeof(v) != types[k]: return {"error": "%s.json 형식 오류" % k}
 		out[k] = v
 	var own := {}
-	for k in ["blocks", "items", "entities"]:
+	for k in ["blocks", "items", "entities", "biomes", "structures"]:
 		for d: Variant in out.get(k, []):
 			if not d is Dictionary or not d.get("id") is String or not RegEx.create_from_string("^[a-z0-9_]{1,40}$").search(d.id): return {"error": "%s.json: 잘못된 id %s" % [k, str(d.get("id") if d is Dictionary else d)]}
 			if not d.get("name") is String: return {"error": "%s.json: '%s'에 name이 없습니다" % [k, d.id]}
 			own[d.id] = true
 	for t: String in out.get("loot", {}): own[t] = true
+	for t: String in out.get("machines", {}): own[t] = true
+	for b: Dictionary in out.get("blocks", []): if b.get("station") is String: own[b.station] = true
 	for f in z.get_files():
 		if f.begins_with("textures/") and f.ends_with(".png"):
 			var im := Image.new()
@@ -185,7 +187,7 @@ static func load_content(path: String) -> Dictionary:
 		elif b.tex is Dictionary:
 			for f: String in b.tex: b.tex[f] = q.call(b.tex[f])
 		if b.has("box") and (not b.box is Array or b.box.size() != 6): return {"error": "blocks.json: '%s' box는 숫자 6개여야 합니다" % b.id}
-		for k in ["drop", "loot", "toggles", "grows"]:
+		for k in ["drop", "loot", "toggles", "grows", "machine", "station"]:
 			if b.has(k) and b[k] is String and b[k] != "": b[k] = q.call(b[k])
 		b.id = id + ":" + b.id
 	for it: Dictionary in out.get("items", []):
@@ -205,8 +207,11 @@ static func load_content(path: String) -> Dictionary:
 		if not r is Dictionary or not r.get("out") is String or not r.get("in") is Dictionary or r["in"].is_empty(): return {"error": "recipes.json: %d번째 조합법 오류" % (n + 1)}
 		r.out = q.call(r.out)
 		r.count = clampi(int(r.get("count", 1)), 1, 64)
-		if not r.get("station", "hand") in ["hand", "workbench", "furnace"]: return {"error": "recipes.json: 알 수 없는 station"}
-		r.station = r.get("station", "hand")
+		r.station = q.call(str(r.get("station", "hand")))
+		if not r.station.contains(":") and not Reg.core_stations().has(r.station): return {"error": "recipes.json: 알 수 없는 station '%s'" % r.station}
+		if r.has("pattern"):
+			if not r.pattern is Array or r.pattern.size() > 3 or not r.get("key") is Dictionary: return {"error": "recipes.json: '%s' pattern/key 오류" % r.out}
+			for k: String in r.key: r.key[k] = q.call(r.key[k])
 		var ing := {}
 		for k: String in r["in"]: ing[q.call(k)] = clampi(int(r["in"][k]), 1, 64)
 		r["in"] = ing
@@ -228,10 +233,78 @@ static func load_content(path: String) -> Dictionary:
 		o2.block = q.call(o2.get("block", ""))
 		o2.veins = clampi(int(o2.get("veins", 4)), 0, 40)
 		o2.size = clampi(int(o2.get("size", 4)), 1, 40)
+	var err := _load_world_content(out, id, q)
+	if err != "": return {"error": err}
 	for src: String in out.scripts:
 		var sc := OCScript.new()
 		if not sc.compile(src): return {"error": "스크립트 오류 — " + sc.error}
 	return out
+
+## Machines, biomes and structures. Returns "" or an error message.
+static func _load_world_content(out: Dictionary, id: String, q: Callable) -> String:
+	var mc := {}
+	for k: String in out.get("machines", {}):
+		var m: Variant = out.machines[k]
+		if not m is Dictionary or not m.get("name") is String or not m.get("recipes") is Array or m.recipes.is_empty(): return "machines.json: '%s'에는 name과 recipes가 필요합니다" % k
+		m.inputs = clampi(int(m.get("inputs", 1)), 1, 9)
+		m.fuel = q.call(m.fuel) if m.get("fuel") is String else bool(m.get("fuel", true))
+		m.speed = clampf(float(m.get("speed", 1)), .05, 20)
+		m.recipes = m.recipes.map(q)
+		mc[id + ":" + k] = m
+	out.machines = mc
+	for b: Dictionary in out.get("biomes", []):
+		b.kind = b.get("kind", "land")
+		if not b.kind in Reg.core_biome_kinds(): return "biomes.json: '%s' kind는 %s 중 하나여야 합니다" % [b.id, ", ".join(Reg.core_biome_kinds())]
+		for k in ["top", "fill", "patch", "rock"]: if b.has(k): b[k] = q.call(b[k])
+		for k in ["plants", "flowers", "extra", "ceil", "strata"]:
+			if not b.has(k): continue
+			if not b[k] is Array: return "biomes.json: '%s' %s는 배열이어야 합니다" % [b.id, k]
+			b[k] = b[k].map(func(e: Variant) -> Variant: return [q.call(e[0]), int(e[1])] if e is Array and e.size() == 2 else q.call(e))
+		for t: Variant in b.get("trees", []): if not t is Array or t.size() != 2: return "biomes.json: '%s' trees는 [이름, 비중] 목록이어야 합니다" % b.id
+		for k in ["t", "h", "w"]: b[k] = clampf(float(b.get(k, 0)), -1, 1)
+		if not b.has("tint"): b.tint = [[1.0, 1.0, 1.0], [1.0, 1.0, 1.0], [1.0, 1.0, 1.0]]
+		b.id = id + ":" + b.id
+	for s: Dictionary in out.get("structures", []):
+		if not s.get("place", "surface") in ["surface", "water", "under", "sky"]: return "structures.json: '%s' place 오류" % s.id
+		s.place = s.get("place", "surface")
+		if s.place in ["surface", "water"] and (not s.get("biomes") is Array or s.biomes.is_empty()): return "structures.json: '%s'에 biomes가 필요합니다" % s.id
+		s.biomes = s.get("biomes", []).map(q)
+		if s.has("foundation"): s.foundation = q.call(s.foundation)
+		if s.has("loot"): s.loot = q.call(s.loot)
+		if s.has("layers"):                 # readable form: bottom-up layers of text rows
+			if not s.layers is Array or s.layers.is_empty() or not s.get("key") is Dictionary: return "structures.json: '%s' layers/key 오류" % s.id
+			var pal := ["", "air"]
+			var idx := {" ": 0, ".": 1}
+			for ch: String in s.key: idx[ch] = pal.size(); pal.append(q.call(s.key[ch]))
+			var d: int = (s.layers[0] as Array).size() if s.layers[0] is Array else 0
+			var w: int = str(s.layers[0][0]).length() if d else 0
+			var data := []
+			for ly: Variant in s.layers:
+				if not ly is Array or ly.size() != d: return "structures.json: '%s' 층마다 행 수가 같아야 합니다" % s.id
+				for row: Variant in ly:
+					if str(row).length() != w: return "structures.json: '%s' 행 길이가 다릅니다: \"%s\"" % [s.id, row]
+					for ch in str(row):
+						if not idx.has(ch): return "structures.json: '%s' key에 없는 문자 '%s'" % [s.id, ch]
+						data.append(idx[ch]); data.append(1)
+			s.size = [w, s.layers.size(), d]
+			s.palette = pal
+			s.data = data
+			s.erase("layers")
+		if not s.get("size") is Array or s.size.size() != 3 or not s.get("data") is Array or not s.get("palette") is Array: return "structures.json: '%s'에 layers가 필요합니다" % s.id
+		if int(s.size[0]) < 1 or int(s.size[1]) < 1 or int(s.size[2]) < 1 or int(s.size[0]) > 48 or int(s.size[2]) > 48 or int(s.size[1]) > 60: return "structures.json: '%s' 크기는 최대 48×60×48입니다" % s.id
+		var cells := 0
+		for i in range(0, s.data.size() - 1, 2):
+			if int(s.data[i]) < 0 or int(s.data[i]) >= s.palette.size() or int(s.data[i + 1]) < 1: return "structures.json: '%s' data 오류" % s.id
+			cells += int(s.data[i + 1])
+		if cells != int(s.size[0]) * int(s.size[1]) * int(s.size[2]): return "structures.json: '%s' 데이터 크기 불일치" % s.id
+		var ents := []
+		for e: Variant in s.get("entities", []):
+			if not e is Array or e.size() != 4: return "structures.json: '%s' entities는 [id, x, y, z]여야 합니다" % s.id
+			ents.append([q.call(e[0]), int(e[1]), int(e[2]), int(e[3])])
+		s.entities = ents
+		s.weight = clampi(int(s.get("weight", 5)), 1, 100)
+		s.id = id + ":" + s.id
+	return ""
 
 ## Loads the add-ons a world uses. Missing ones are reported, not fatal: their
 ## blocks turn into placeholders and return once the add-on is installed again.

@@ -1,0 +1,15 @@
+{
+ "id": "lucky_pig",
+ "name": "행운의 돼지 방문",
+ "version": "1.0.0",
+ "description": "스크립트 예제: 접속 인사, 블록을 캘 때 가끔 보너스, 하루 한 번 돼지 방문",
+ "author": "선돼지",
+ "game_version": ">=0.2.0",
+ "permissions": [
+  "chat",
+  "player",
+  "entity",
+  "world.read",
+  "storage"
+ ]
+}

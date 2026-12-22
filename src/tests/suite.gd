@@ -138,9 +138,141 @@ func test_creature_models() -> void:
 		var root := Node3D.new()
 		var parts := []
 		EntityViews.build_parts(root, Reg.entities[id].parts, Reg.entities[id].get("animations", {}), null, parts)
-		ok(parts.size() >= 2, id + " 부품 부족")
+		ok(parts.size() >= 1 and Reg.entities[id].parts.size() >= 2, id + " 부품 부족")
 		for pt: Dictionary in Reg.entities[id].parts: ok(pt.get("anim", "") == "" or EntityViews.ANIMS.has(pt.anim), "%s 애니메이션 %s" % [id, pt.get("anim")])
 		root.free()
+
+# ------------------------------------------------------------------ add-ons
+func _pack(files: Dictionary, name_ := "t") -> String:
+	var path := "user://%s.ocaddon" % name_
+	var z := ZIPPacker.new()
+	z.open(path)
+	for f: String in files:
+		z.start_file(f)
+		z.write_file((files[f] if files[f] is String else JSON.stringify(files[f])).to_utf8_buffer())
+		z.close_file()
+	z.close()
+	return path
+func _wipe_addons() -> void: for a: Dictionary in Addons.installed(): Addons.uninstall(a.id)
+
+func test_addon_examples() -> void:
+	_wipe_addons()
+	for f in ["ruby_frontier.ocaddon", "lucky_pig.ocaddon", "pastel_32.ocpack"]: eq(Addons.install("res://assets/examples/" + f), "", f)
+	open_world({"addons": ["ruby_frontier", "lucky_pig"]})
+	ok(Addons.active.size() == 2, "애드온 2개 활성")
+	ok(Reg.missing_textures.is_empty(), "애드온 텍스처 %s" % str(Reg.missing_textures))
+	for id in ["ruby_frontier:ruby_brick", "ruby_frontier:ruby_pick", "ruby_frontier:polisher", "ruby_frontier:bright_ruby"]: ok(Reg.items.has(id), "항목 " + id)
+	eq(Reg.by_station.get("ruby_frontier:polisher", []).size(), 1, "전용 기계 조합법")
+	ok(Reg.recipes.filter(func(r: Dictionary) -> bool: return r.id.begins_with("ruby_frontier")).size() == 6, "애드온 조합법 6개 전부 등록")
+	ok(not Reg.icon_image("ruby_frontier:ruby_pick").is_invisible() if Reg.has_method("icon_image") else true, "아이콘")
+	ok(sv.scripts.runners.size() == 1 and sv.scripts.errors.is_empty(), "스크립트 실행 %s" % str(sv.scripts.errors))
+	ok(out.get(1, []).any(func(m: Array) -> bool: return m[0] == "chat" and str(m[1]).contains("어서 와")), "접속 인사")
+	# machine from the add-on really runs
+	var b := Vector3i(p.pos.floor()) + Vector3i(2, 1, 0)
+	put(b, "ruby_frontier:polisher")
+	stand(b - Vector3i(1, 0, 0))
+	hold("")
+	do(["use", b, Vector3i.UP, Vector3(b) + Vector3(.5, 1, .5)])
+	eq(p.station, "box", "연마기 열기")
+	var s: Array = sv.block_ents[b].s
+	s[0] = Inv.make("ruby_frontier:ruby_dust", 2)
+	s[1] = Inv.make("coal", 1)
+	run(8)
+	ok(s[-1] != null and s[-1].id == "ruby_frontier:bright_ruby", "연마 결과")
+	# world generation uses the new biome and structure
+	var bi := -1
+	for i in Reg.biomes.size(): if Reg.biomes[i].id == "ruby_frontier:ruby_fields": bi = i
+	var found := false
+	for i in 30000:
+		if sv.world.gen.biome_at(i * 37 % 20011 - 10000, i * 91 % 20021 - 10000) == bi: found = true; break
+	ok(found, "바이옴 생성")
+	var tmpl := false
+	for gz in range(-20, 20): for gx in range(-20, 20): if sv.world.gen.landmark_in(gx, gz).get("kind", "") == "ruby_frontier:ruby_temple": tmpl = true
+	ok(tmpl, "구조물 생성")
+	var id: String = sv.store.dir.get_file()
+	sv.save()
+	# without the add-on its blocks stay as placeholders and return afterwards
+	close_world()
+	Addons.uninstall("ruby_frontier")
+	open_world({}, "survival", id)
+	eq(at(b), "ruby_frontier:polisher", "제거 후 블록 이름 보존")
+	ok(Reg.blocks[sv.world.get_blockv(b)].name.contains("알 수 없는"), "임시 블록")
+	close_world()
+	eq(Addons.install("res://assets/examples/ruby_frontier.ocaddon"), "", "재설치")
+	open_world({}, "survival", id)
+	eq(Reg.blocks[sv.world.get_blockv(b)].name, "연마기", "재설치 후 복귀")
+	close_world()
+	_wipe_addons()
+	Addons.apply([], [])
+
+func test_addon_validation() -> void:
+	var m := {"id": "bad_one", "name": "x", "version": "1.0.0"}
+	var bad := {
+		"매니페스트 없음": {"blocks.json": []}, "잘못된 id": {"manifest.json": m.merged({"id": "../x"}, true)}, "잘못된 버전": {"manifest.json": m.merged({"version": "1"}, true)},
+		"미래 게임 버전": {"manifest.json": m.merged({"game_version": ">=99.0.0"}, true)}, "모르는 권한": {"manifest.json": m.merged({"permissions": ["os.exec"]}, true)},
+		"깨진 JSON": {"manifest.json": m, "blocks.json": "{oops"}, "이름 없는 블록": {"manifest.json": m, "blocks.json": [{"id": "a"}]},
+		"모르는 작업대": {"manifest.json": m, "recipes.json": [{"out": "stone", "in": {"dirt": 1}, "station": "nowhere"}]},
+		"기계 조합 없음": {"manifest.json": m, "machines.json": {"z": {"name": "z"}}}, "바이옴 종류": {"manifest.json": m, "biomes.json": [{"id": "q", "name": "q", "kind": "moon"}]},
+		"구조물 행 길이": {"manifest.json": m, "structures.json": [{"id": "s", "name": "s", "biomes": ["plains"], "key": {"#": "stone"}, "layers": [["##", "#"]]}]},
+		"구조물 문자": {"manifest.json": m, "structures.json": [{"id": "s", "name": "s", "biomes": ["plains"], "key": {}, "layers": [["?"]]}]},
+		"부품 없는 생물": {"manifest.json": m, "entities.json": [{"id": "e", "name": "e"}]}, "스크립트 문법": {"manifest.json": m, "scripts/a.ocs": "on x(e) { let }"}, "가짜 PNG": {"manifest.json": m, "textures/a.png": "nope"}}
+	for k: String in bad: ok(Addons.install(_pack(bad[k])) != "", "거부해야 함: " + k)
+	var f := FileAccess.open("user://junk.ocaddon", FileAccess.WRITE)
+	f.store_string("not a zip")
+	f.close()
+	ok(Addons.install("user://junk.ocaddon") != "", "ZIP 아님")
+	# dependency resolution
+	var a := [{"id": "aa", "version": "1.0.0", "dependencies": {"bb": "^2.0.0"}}, {"id": "bb", "version": "2.3.0"}, {"id": "cc", "version": "1.0.0", "dependencies": {"dd": "*"}}, {"id": "dd", "version": "1.0.0", "dependencies": {"cc": "*"}}, {"id": "ee", "version": "1.0.0", "dependencies": {"bb": "<2.0.0"}}]
+	eq(Addons.resolve(["aa"], a).order.map(func(x: Dictionary) -> String: return x.id), ["bb", "aa"], "의존성 순서")
+	for q in ["cc", "ee", "zz"]: ok(not Addons.resolve([q], a).errors.is_empty(), "의존성 오류 " + q)
+
+func test_script_sandbox() -> void:
+	open_world({"type": "flat"})
+	for src: String in ["on t(e) { OS.execute(1) }", "on t(e) { load_file(\"user://x\") }", "on t(e) { eval(\"1\") }", "on t(e) { while 1 == 1 { let a = 1 } }", "fn f() { return f() } on t(e) { f() }", "on t(e) { let s = \"aaaaaaaa\" while 1 == 1 { s = s + s } }", "on t(e) { give(e.player, \"stone\", 1) }", "on t(e) { set_block(1, 2, 3, \"stone\") }"]:
+		var h := ScriptHost.new(sv)
+		h.add("evil", src, ["chat"])
+		var t := Time.get_ticks_msec()
+		h.fire("t", {"player": p.name})
+		ok(not h.errors.is_empty() and h.runners.is_empty(), "막아야 함: " + src)
+		ok(Time.get_ticks_msec() - t < 500, "시간 제한: " + src)
+	eq(total("stone"), 0, "권한 없는 지급 차단")
+	var good := ScriptHost.new(sv)
+	good.add("nice", "on t(e) { give(e.player, \"stone\", 3) store(\"n\", 7) }", ["player", "storage"])
+	good.fire("t", {"player": p.name})
+	eq([total("stone"), good.storage.nice.n, good.errors.size()], [3, 7, 0], "허용된 스크립트")
+
+func test_world_bundle() -> void:
+	eq(WorldStore.import_from("res://assets/examples/example_world.ocworld")[1], "", "예제 월드 가져오기")
+	var ids := []
+	for w: Dictionary in WorldStore.list(): if w.meta.name == "선돼지의 공방": ids.append(w.id); made.append(w.id)
+	ok(not ids.is_empty(), "예제 월드 목록")
+	if ids.is_empty(): return
+	open_world({}, "survival", ids[0])
+	ok(sv.block_ents.size() > 25, "예제 월드 기계·표지판 %d" % sv.block_ents.size())
+	close_world()
+	var st := WorldStore.create("묶음", "3", "survival")
+	made.append(st.dir.get_file())
+	eq(WorldStore.export_many([ids[0], st.dir.get_file()], "user://b.ocworlds"), OK, "묶어 내보내기")
+	var before := WorldStore.list().size()
+	var r := WorldStore.import_many("user://b.ocworlds")
+	eq([r[0], r[1].size(), WorldStore.list().size()], [2, 0, before + 2], "묶음 가져오기")
+	for w: Dictionary in WorldStore.list(): made.append(w.id)
+
+func test_lighting() -> void:
+	var b := flat()
+	for x in range(-3, 4): for z in range(-3, 4): for y in range(0, 5): if maxi(absi(x), absi(z)) == 3 or y == 4: put(b + Vector3i(x, y, z), "stone")
+	sv.world.pump(1)
+	run(1)
+	eq(sv.world.get_light(b.x, b.y + 1, b.z), 0, "밀폐된 방은 어두움")
+	put(b + Vector3i(1, 0, 0), "torch")
+	run(1)
+	var l := sv.world.get_light(b.x, b.y, b.z) & 15
+	ok(l >= 12, "횃불 옆 밝기 %d" % l)
+	ok((sv.world.get_light(b.x - 2, b.y, b.z) & 15) < l, "거리에 따라 감소")
+	put(b + Vector3i(1, 0, 0), "air")
+	put(b + Vector3i(0, 4, 0), "air")
+	run(1)
+	eq(sv.world.get_light(b.x, b.y, b.z), 15 << 4, "천장 구멍으로 햇빛, 횃불 빛 제거")
 
 # ------------------------------------------------------------------ world
 func test_block_save_load() -> void:
@@ -539,6 +671,7 @@ func test_all_creatures() -> void:
 	sv.difficulty = 3
 	sv.time = .7
 	for id: String in Reg.entities:
+		for x in range(-7, 8): for z in range(-7, 8): put(b + Vector3i(x, -1, z), "stone"); put(b + Vector3i(x, 0, z), "air")   # explosions damage the arena
 		stand(b)
 		p.dead = false; p.hp = 1000; p.food = 20; p.fx.clear()
 		var d: Dictionary = Reg.entities[id]

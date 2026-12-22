@@ -1,0 +1,11 @@
+{
+ "ores": [
+  {
+   "block": "ruby_soil",
+   "min": 30,
+   "max": 60,
+   "veins": 1,
+   "size": 14
+  }
+ ]
+}

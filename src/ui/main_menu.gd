@@ -152,13 +152,48 @@ func worlds() -> void:
 		pc.add_theme_stylebox_override("panel", Kit.box(Color("150e26"), Color("3c2a68"), 1, 8))
 		pc.add_child(Kit.row([t, info, play, Kit.button("관리", manage.bind(w), 80)]))
 		s[1].add_child(pc)
-	v.add_child(Kit.row([Kit.button("새로운 월드", new_world), Kit.button("월드 가져오기", _import_world), Kit.spacer(), Kit.button("뒤로", home)]))
+	v.add_child(Kit.row([Kit.button("새로운 월드", new_world), Kit.button("월드 가져오기", _import_world), Kit.button("여러 월드 내보내기", _export_many), Kit.button("예제 월드", _example_world), Kit.spacer(), Kit.button("뒤로", home)]))
 
 func _import_world() -> void:
-	App.pick_file("월드 가져오기", PackedStringArray(["*.ocworld"]), func(p: String) -> void:
-		var r := WorldStore.import_from(p)
-		if r[1] != "": App.dialog("가져오기 실패", r[1])
-		else: worlds(); App.dialog("완료", "월드를 가져왔습니다."))
+	App.pick_file("월드 가져오기", PackedStringArray(["*.ocworld", "*.ocworlds"]), func(p: String) -> void:
+		var e := import_any(p)
+		worlds()
+		App.dialog("월드 가져오기", e))
+static func import_any(p: String) -> String:
+	if p.ends_with(".ocworlds"):
+		var r := WorldStore.import_many(p)
+		return "월드 %d개를 가져왔습니다.%s" % [r[0], "" if r[1].is_empty() else "\n\n실패:\n" + "\n".join(r[1])]
+	var r := WorldStore.import_from(p)
+	return r[1] if r[1] != "" else "월드를 가져왔습니다."
+func _example_world() -> void:
+	App.dialog("예제 월드", import_any("res://assets/examples/example_world.ocworld"))
+	worlds()
+func _export_many() -> void:
+	var m := App.modal("여러 월드 내보내기", 520)
+	var s := Kit.scroll(280)
+	m[1].add_child(Kit.label("선택한 월드를 하나의 .ocworlds 파일로 묶습니다.", 15, Kit.DIM))
+	m[1].add_child(s[0])
+	var sel := {}
+	for w: Dictionary in WorldStore.list():
+		if w.meta.get("broken", false): continue
+		sel[w.id] = true
+		var c := CheckBox.new()
+		c.text = w.meta.name
+		c.button_pressed = true
+		c.toggled.connect(func(on: bool) -> void:
+			if on: sel[w.id] = true
+			else: sel.erase(w.id))
+		s[1].add_child(c)
+	var ad := CheckBox.new()
+	ad.text = "월드에 쓰인 애드온도 함께 저장"
+	ad.button_pressed = true
+	m[1].add_child(ad)
+	m[1].add_child(Kit.row([Kit.button("내보내기", func() -> void:
+		var tmp := "user://export.ocworlds"
+		var e := WorldStore.export_many(sel.keys(), tmp, ad.button_pressed) if not sel.is_empty() else ERR_INVALID_PARAMETER
+		m[0].queue_free()
+		if e == OK: App.save_file("obsidian_worlds.ocworlds", tmp)
+		else: App.dialog("내보내기 실패", "저장 공간이 부족하거나 선택한 월드가 없습니다.")), Kit.button("취소", m[0].queue_free)]))
 
 func manage(w: Dictionary) -> void:
 	var m := App.modal("월드 관리 — " + w.meta.name, 560)
@@ -218,6 +253,23 @@ func _addon_checks(v: VBoxContainer, sel: Dictionary) -> void:
 			else: sel.erase(a.id))
 		v.add_child(c)
 
+## Seeds verified by tools (src/tests/seed_scan.gd): [name, seed, type index, what is near the start]
+func seeds(sd: LineEdit, type: OptionButton, n: LineEdit) -> void:
+	var m := App.modal("추천 시드", 640)
+	var s := Kit.scroll(360)
+	m[1].add_child(s[0])
+	for e: Dictionary in Reg.read_json("res://data/seeds.json"):
+		var l := VBoxContainer.new()
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.add_child(Kit.label(e.name, 18))
+		l.add_child(Kit.label("%s  ·  시드 %s" % [e.desc, str(e.seed)], 13, Kit.DIM, true))
+		s[1].add_child(Kit.row([l, Kit.button("사용", func() -> void:
+			sd.text = str(e.seed)
+			type.select(["normal", "flat", "sky", "islands", "amplified"].find(e.type))
+			n.text = e.name
+			m[0].queue_free(), 80)]))
+	m[1].add_child(Kit.button("닫기", m[0].queue_free))
+
 func new_world() -> void:
 	var v := _panel("새로운 월드", 640)
 	var n := Kit.edit("월드 이름", "새로운 월드", 32)
@@ -230,6 +282,7 @@ func new_world() -> void:
 		l.custom_minimum_size.x = 120
 		e[1].size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		v.add_child(Kit.row([l, e[1]]))
+	v.add_child(Kit.button("추천 시드 둘러보기", func() -> void: seeds(sd, type, n)))
 	var sel := {}
 	v.add_child(Kit.label("이 월드에서 사용할 애드온", 15, Kit.DIM))
 	_addon_checks(v, sel)
@@ -368,7 +421,17 @@ func addons_page(packs: bool) -> void:
 	if not packs: v.add_child(Kit.label("애드온은 월드마다 켜고 끕니다: 새로운 월드 또는 월드 관리 → 애드온 설정. 같은 id를 다시 설치하면 업데이트됩니다.", 14, Kit.DIM, true))
 	else: v.add_child(Kit.label("Bedrock 형식(.mcpack)은 리소스 팩의 블록·아이템 PNG 텍스처 일부만 변환합니다.", 14, Kit.DIM, true))
 	var filters := PackedStringArray(["*.ocpack", "*.mcpack", "*.zip"]) if packs else PackedStringArray(["*.ocaddon", "*.zip"])
-	v.add_child(Kit.row([Kit.button("파일에서 설치 / 업데이트", func() -> void: App.pick_file("설치", filters, func(p: String) -> void: _install(p, packs))), Kit.spacer(), Kit.button("뒤로", home)]))
+	v.add_child(Kit.row([Kit.button("파일에서 설치 / 업데이트", func() -> void: App.pick_file("설치", filters, func(p: String) -> void: _install(p, packs))), Kit.button("예제 설치", _install_examples.bind(packs)), Kit.button("도움말", _addon_help), Kit.spacer(), Kit.button("뒤로", home)]))
+
+func _install_examples(packs: bool) -> void:
+	var done: Array[String] = []
+	for f: String in ["ruby_frontier.ocaddon", "lucky_pig.ocaddon"] if not packs else ["pastel_32.ocpack"]:
+		var e := Addons.install("res://assets/examples/" + f)
+		done.append("%s — %s" % [f, e if e != "" else "설치됨"])
+	addons_page(packs)
+	App.dialog("예제 설치", "\n".join(done))
+func _addon_help() -> void:
+	App.dialog("애드온 도움말", "애드온(.ocaddon)은 manifest.json이 든 ZIP 파일입니다.\n\n넣을 수 있는 것: 블록, 아이템, 조합법, 생물, 전리품, 태그, 기계, 바이옴, 구조물, 광석 생성, 텍스처, 소리, 스크립트.\n\n1. 파일에서 설치합니다. 형식이 잘못되면 어느 파일의 무엇이 문제인지 알려 줍니다.\n2. 새로운 월드를 만들 때, 또는 월드 관리 → 애드온 설정에서 켭니다.\n3. 스크립트는 표시된 권한만 쓸 수 있고 파일·네트워크·운영체제에는 접근할 수 없습니다.\n4. 친구와 함께하려면 모두 같은 버전을 설치해야 합니다.\n\n만드는 방법: docs/ADDON_GUIDE.md")
 
 func _install(p: String, packs: bool) -> void:
 	var e := Addons.install(p)
@@ -377,9 +440,8 @@ func _install(p: String, packs: bool) -> void:
 
 func dropped(files: PackedStringArray) -> void:
 	for f in files:
-		if f.ends_with(".ocworld"):
-			var r := WorldStore.import_from(f)
-			App.dialog("월드 가져오기", r[1] if r[1] != "" else "월드를 가져왔습니다.")
+		if f.get_extension() in ["ocworld", "ocworlds"]:
+			App.dialog("월드 가져오기", import_any(f))
 			worlds()
 		elif f.get_extension() in ["ocaddon", "ocpack", "mcpack", "zip"]: _install(f, f.get_extension() in ["ocpack", "mcpack"])
 

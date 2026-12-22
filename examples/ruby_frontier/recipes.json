@@ -1,0 +1,70 @@
+[
+ {
+  "out": "ruby_brick",
+  "count": 8,
+  "in": {
+   "cobble": 8,
+   "ruby_dust": 1
+  },
+  "station": "workbench",
+  "pattern": [
+   "CCC",
+   "CDC",
+   "CCC"
+  ],
+  "key": {
+   "C": "cobble",
+   "D": "ruby_dust"
+  }
+ },
+ {
+  "out": "ruby_lamp",
+  "count": 2,
+  "in": {
+   "bright_ruby": 1,
+   "torch": 1
+  },
+  "station": "hand"
+ },
+ {
+  "out": "ruby_dust",
+  "count": 3,
+  "in": {
+   "ruby_bloom": 1
+  },
+  "station": "hand"
+ },
+ {
+  "out": "polisher",
+  "in": {
+   "stone": 5,
+   "iron_ingot": 3
+  },
+  "station": "workbench"
+ },
+ {
+  "out": "bright_ruby",
+  "in": {
+   "ruby_dust": 2
+  },
+  "station": "polisher",
+  "time": 6
+ },
+ {
+  "out": "ruby_pick",
+  "in": {
+   "bright_ruby": 3,
+   "stick": 2
+  },
+  "station": "workbench",
+  "pattern": [
+   "RRR",
+   " S ",
+   " S "
+  ],
+  "key": {
+   "R": "bright_ruby",
+   "S": "stick"
+  }
+ }
+]

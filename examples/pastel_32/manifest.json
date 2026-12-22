@@ -1,0 +1,8 @@
+{
+ "id": "pastel_32",
+ "type": "resourcepack",
+ "name": "파스텔 32",
+ "version": "1.0.0",
+ "description": "기본 블록을 부드러운 32×32 파스텔 톤으로 바꾸는 예제 리소스팩",
+ "author": "선돼지"
+}
