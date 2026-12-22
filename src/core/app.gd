@@ -25,6 +25,7 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		var kv := a.trim_prefix("--").split("=", true, 1)
 		args[kv[0]] = kv[1] if kv.size() > 1 else "1"
+	if OS.has_feature("web") and JavaScriptBridge.eval("new URLSearchParams(location.search).has('uitest')", true): args.uitest = "1"
 	Net.joined.connect(_on_joined)
 	Net.failed.connect(_on_failed)
 	get_tree().root.files_dropped.connect(func(f: PackedStringArray) -> void: if menu: menu.dropped(f))
@@ -33,6 +34,9 @@ func _ready() -> void:
 func boot() -> void:
 	if args.has("server"): return _dedicated()
 	go_menu()
+	if OS.has_feature("web"):                  # invitation link: index.html?join=wss://host/path
+		var q: Variant = JavaScriptBridge.eval("new URLSearchParams(location.search).get('join') || ''", true)
+		if q is String and q != "" and q.length() < 200: return confirm("서버 접속", "'%s' 서버에 접속할까요?\n모르는 사람이 보낸 링크라면 취소하세요." % q, "접속", func() -> void: join_server(q, ""))
 	if args.has("join"): join_server(args.join, args.get("password", ""))
 
 # ------------------------------------------------------------------ menu

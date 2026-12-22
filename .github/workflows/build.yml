@@ -1,0 +1,62 @@
+name: build
+on:
+  push:
+    branches: [main, "claude/**"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GODOT_VERSION: "4.6.3"
+jobs:
+  test-and-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install Godot and export templates
+        run: |
+          base=https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable
+          curl -fsSL -o godot.zip $base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
+          curl -fsSL -o templates.tpz $base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz
+          curl -fsSL -o SHA512-SUMS.txt $base/SHA512-SUMS.txt
+          for f in "godot.zip Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" "templates.tpz Godot_v${GODOT_VERSION}-stable_export_templates.tpz"; do
+            set -- $f; echo "$(grep " $2\$" SHA512-SUMS.txt | cut -d' ' -f1)  $1" | sha512sum -c -
+          done
+          unzip -q godot.zip && sudo mv Godot_v*_linux.x86_64 /usr/local/bin/godot
+          d=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable; mkdir -p $d
+          unzip -q templates.tpz && mv templates/* $d/
+      - name: Validate content
+        run: pip install numpy pillow && python3 tools/build_content.py --check
+      - name: Import
+        run: timeout 300 godot --headless --path . --import
+      - name: Game tests
+        run: tools/test.sh
+      - name: Multiplayer tests
+        run: tools/test_net.sh
+      - name: Build all platforms
+        run: tools/build.sh
+      - name: Verify APK
+        run: |
+          bt=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $bt/apksigner verify --print-certs build/android/obsidian-craft.apk
+          $bt/aapt2 dump badging build/android/obsidian-craft.apk | head -3
+      - name: Browser test
+        run: |
+          npm install --no-save playwright@1.56 && npx playwright install --with-deps chromium
+          node tools/test_web.js build/web_test desktop && node tools/test_web.js build/web_test mobile
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: obsidian-craft
+          path: |
+            build/web
+            build/linux
+            build/windows
+            build/android/*.apk
+            build/web_test
+            reports

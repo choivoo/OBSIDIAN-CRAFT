@@ -145,6 +145,7 @@ func role_b() -> void:
 	for i in 90:                                                    # walk over to the dropped stack
 		var to := pos
 		for id: int in ents: if ents[id] == "item": to = where.get(id, pos)
+		if absf(to.x - pos.x) > .4: to = Vector3(to.x if absf(pos.z - c.z) > 1.8 else pos.x, 0, c.z + 2.6)   # around the chest
 		pos = pos.move_toward(Vector3(to.x, pos.y, to.z), .3)
 		Net.request(["move", pos, 0.0, 0.0, 0])
 		await get_tree().create_timer(.08).timeout

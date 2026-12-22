@@ -23,7 +23,7 @@ void vertex() {
 	if (kind > 2.5 && UV.y < 0.5) VERTEX.xz += vec2(sin(clock * 1.9 + w.x * 0.7 + w.z), cos(clock * 1.4 + w.z * 0.8)) * 0.05 * wind;
 	float s = COLOR.r * COLOR.r * day;
 	float b = COLOR.g * COLOR.g;
-	vec3 l = max(sky_tint * s, vec3(1.0, 0.82, 0.58) * b * 1.1) + vec3(0.012, 0.012, 0.018);
+	vec3 l = max(sky_tint * s, vec3(1.0, 0.82, 0.58) * b * 1.1) + vec3(0.045, 0.05, 0.075);
 	l = mix(l, vec3(1.0), gamma);
 	if (kind > 0.5 && kind < 1.5) l = max(l, vec3(0.95));
 	v_light = l * COLOR.b * COLOR.b;

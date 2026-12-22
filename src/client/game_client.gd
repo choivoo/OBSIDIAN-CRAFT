@@ -351,8 +351,10 @@ func ui_open() -> bool: return hud.blocking() or App.dialog_open()
 func look(d: Vector2) -> void:
 	yaw = wrapf(yaw - d.x, -PI, PI)
 	pitch = clampf(pitch - d.y * (-1 if Settings.g("invert_y") else 1), -1.55, 1.55)
+var _cap_t := 0
 func capture(on: bool) -> void:
 	if Settings.is_touch() or DisplayServer.get_name() == "headless": return
+	if on and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED: _cap_t = Time.get_ticks_msec()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if on else Input.MOUSE_MODE_VISIBLE
 func select(i: int) -> void:
 	sel = wrapi(i, 0, 9)
@@ -366,7 +368,8 @@ func _unhandled_input(e: InputEvent) -> void:
 	if not ready_ or ui_open(): return
 	if e is InputEventJoypadButton: _pad_button(e.button_index, e.pressed)
 	if e is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		look(e.relative * .0025 * float(Settings.g("sens")))
+		# browsers report the jump to the centre as movement: ignore it
+		if Time.get_ticks_msec() - _cap_t > 200 and e.relative.length() < 400: look(e.relative * .0025 * float(Settings.g("sens")))
 	elif e is InputEventMouseButton and e.pressed and not Settings.is_touch():
 		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 			capture(true)
@@ -496,13 +499,13 @@ func _process(dt: float) -> void:
 			for dx in range(-1, 2): if renderer.has_mesh(cc + Vector2i(dx, dz)): n += 1
 		App.set_loading("지형을 불러오는 중…", n / 9.0)
 		if world.area_ready(pos, 1) and n >= 9:
-			ready_ = true
+			ready_ = true; print("[OC] world ready, meshes ", renderer.stats.meshes, ", ", Time.get_ticks_msec(), " ms")
 			if VoxelPhysics.overlaps(world, pos, HALF, HEIGHT) and mode != "creative" and not dead:
 				for i in 60:
 					if not VoxelPhysics.overlaps(world, pos, HALF, HEIGHT): break
 					pos.y = floorf(pos.y) + 1
 			App.set_loading("", 1)
-			if not ui_open(): capture(true)
+			if not ui_open() and not OS.has_feature("web"): capture(true)      # browsers need a click first
 	else:
 		if not dead and not sleeping and mount != -1: _move(dt)
 		elif mount == -1 and not ui_open() and (sneaking() or Input.is_physical_key_pressed(KEY_SPACE) or touch.held("jump")): Net.request(["dismount"])

@@ -103,6 +103,26 @@ func run() -> void:
 				v.from = g.pos + Vector3((i % 8 - 3.5) * 2.3, 3.0 - (i / 8) * 2.7, -9)
 				v.to = v.from; v.t = 1.0; v.fresh = false; v.yaw = PI + .6; v.to_yaw = PI + .6
 			await wait(.8); await shot("gal_%03d" % page)
+	if on("touch"):
+		Settings.put("touch", "켜기"); await wait(.4); await shot("30_touch")
+		# real multi-touch events: hold the joystick, look and jump at the same time
+		var from := g.pos
+		var yaw0 := g.yaw
+		var t := func(i: int, at: Vector2, down: bool) -> void:
+			var e := InputEventScreenTouch.new(); e.index = i; e.position = at; e.pressed = down; Input.parse_input_event(e)
+		var c: Vector2 = g.touch._stick_c
+		t.call(0, c + Vector2(0, -50), true); t.call(1, Vector2(700, 300), true)
+		for i in 10:
+			var d := InputEventScreenDrag.new(); d.index = 1; d.position = Vector2(700 + i * 12, 300); d.relative = Vector2(12, 0); Input.parse_input_event(d)
+			await wait(.05)
+		t.call(1, Vector2(820, 300), false)
+		t.call(2, g.touch.buttons.jump.pos, true); await wait(1.0); t.call(2, g.touch.buttons.jump.pos, false); t.call(0, c, false)
+		print("CHECK joystick ", "PASS" if g.pos.distance_to(from) > .8 else "FAIL", " look ", "PASS" if absf(g.yaw - yaw0) > .2 else "FAIL")
+		t.call(3, g.touch.buttons.inv.pos, true); t.call(3, g.touch.buttons.inv.pos, false); await wait(.6)
+		print("CHECK inventory ", "PASS" if g.hud._screen != null else "FAIL"); await shot("31_touch_inv")
+		Settings.put("touch", "자동")
+	if on("night"):
+		s.time = .75; s.sync_time(); await wait(1.0); await shot("32_night")
 	if on("screens"):
 		p.mode = "survival"; s.to(p, ["mode", "survival"]); g.flying = false
 		for i: Array in [["iron_sword", 1], ["iron_ingot", 6], ["amethyst_dust", 9], ["book", 3], ["coal", 20], ["raw_beef", 5]]: Inv.add(p.inv, Inv.make(i[0], i[1]))

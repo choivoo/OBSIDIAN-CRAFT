@@ -202,6 +202,9 @@ func join(pid: int, uuid: String, pname: String, skin: Dictionary, view: int) ->
 	p.view = clampi(view, 2, 10)
 	p.mode = store.meta.get("mode", "survival")
 	p.pos = world_spawn
+	if players.size() > 0 and store.meta.get("type", "") != "sky":        # do not stack newcomers on one spot
+		var around := world_spawn + Vector3.RIGHT.rotated(Vector3.UP, players.size() * 1.3) * 1.6
+		if world.is_loaded(floori(around.x), floori(around.z)) and not VoxelPhysics.overlaps(world, around, .3, 1.8) and VoxelPhysics.overlaps(world, around - Vector3(0, 1.0, 0), .3, .9): p.pos = around
 	if saved_players.has(uuid):
 		var d: Dictionary = saved_players[uuid]
 		p.pos = d.pos

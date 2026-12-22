@@ -37,6 +37,7 @@ func _ready() -> void:
 	ui.add_child(root)
 	Net.room_found.connect(_on_room)
 	home()
+	print("[OC] menu ready, %d ms" % Time.get_ticks_msec())
 
 func close() -> void:
 	Net.listen(false)

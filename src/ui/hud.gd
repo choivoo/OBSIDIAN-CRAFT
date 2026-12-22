@@ -393,7 +393,7 @@ func _build() -> void:
 	quick.toggled.connect(func(on: bool) -> void: _quick = on)
 	var bar: Array = [Kit.label(str(_box.get("name", _data.get("name", ""))) if _station in ["box", "station", "vault", "bag"] else TITLES[_station], 22, Color("d8c4ff")), Kit.spacer(), quick]
 	bar.append(Kit.button("정렬", func() -> void: Net.request(["sort", "box" if _box.get("t", "") == "chest" else "inv"]), 60))
-	v.add_child(Kit.row(bar + [Kit.button("✕", close_screen, 44)]))
+	v.add_child(Kit.row(bar + [Kit.button("X", close_screen, 44)]))
 	if _box.get("t", "") == "chest":
 		var g := GridContainer.new()
 		g.columns = 9
@@ -628,7 +628,7 @@ func _build_small() -> void:
 	var v := VBoxContainer.new()
 	v.custom_minimum_size.x = 520
 	h.add_child(v)
-	v.add_child(Kit.row([Kit.label(_data.get("name", TITLES[_station]), 22, Color("d8c4ff")), Kit.spacer(), Kit.button("✕", close_screen, 44)]))
+	v.add_child(Kit.row([Kit.label(_data.get("name", TITLES[_station]), 22, Color("d8c4ff")), Kit.spacer(), Kit.button("X", close_screen, 44)]))
 	match _station:
 		"trade":
 			v.add_child(Kit.label("“%s”" % _data.talk, 15, Kit.DIM, true))

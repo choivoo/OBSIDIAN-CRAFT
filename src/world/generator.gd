@@ -221,10 +221,9 @@ func column(x: int, z: int) -> int:
 		biome = _pick("ocean", cl)
 		h = minf(h + float(bio[biome].def.get("offset", 0)) * smoothstep(-.12, -.35, c), SEA - 2.0)
 	elif h >= SEA - 1 and h < SEA + 2.4 and c < 0.1 and c > -.06 and sh.a < .5: biome = _pick("beach", cl)
-	if bd.has("crater") and h > 92 and m > .45:
-		var raw := h
-		h = maxf(74, 92 - (h - 92) * 2.2)
-		if raw > 94: return clampi(int(h), 6, 111) | (biome << 8) | (1 << 16)
+	if bd.has("crater") and h > 101 and m > .45:
+		h = maxf(82, 101 - (h - 101) * 2.4)
+		if h < 98: return clampi(int(h), 6, 111) | (biome << 8) | (1 << 16)
 	if h > 100: h = 100 + (h - 100) * .45
 	return clampi(int(h), 6, 113) | (biome << 8)
 
@@ -319,7 +318,7 @@ func generate(cx: int, cz: int) -> Dictionary:
 		for y in range(h + 1, SEA + 1): b[(y << 8) | c] = water
 		if h < SEA and q.cold: b[(SEA << 8) | c] = ids.ice
 		if cb >> 16:
-			for y in range(h + 1, 89): b[(y << 8) | c] = ids.lava
+			for y in range(h + 1, 98): b[(y << 8) | c] = ids.lava
 	_ores(b, cx, cz)
 	if cave_mul > 0 and not flat: _caves(b, cols, cx, cz)
 	_plants(b, cols, bm, ox, oz)

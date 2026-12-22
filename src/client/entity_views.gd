@@ -296,7 +296,7 @@ func _process(dt: float) -> void:
 		v.node.position = v.from.lerp(v.to, v.t)
 		var p := v.node.position
 		var dist := p.distance_to(eye)
-		v.node.visible = not v.fresh and dist < far
+		v.node.visible = not v.fresh and dist < far and not (v.type == "player" and Vector2(p.x - eye.x, p.z - eye.z).length() < .55 and absf(p.y - eye.y) < 2.2)
 		if v.shadow: _place_shadow(v, v.node.visible and dist < 28)
 		if not v.node.visible: continue
 		v.yaw = lerp_angle(v.yaw, v.to_yaw, minf(1, dt * 14))

@@ -676,6 +676,8 @@ func _spawn_at(x: int, y: int, z: int, cat: String) -> int:
 	elif here and Reg.t_shape[here] != Reg.Shape.CROSS: return 0
 	var under := w.get_block(x, y - 1, z)
 	if cat != "water" and not Reg.t_solid[under]: return 0
+	var top_name := Reg.bname(under)
+	if cat == "day" and (top_name.ends_with("_leaves") or top_name.ends_with("_log") or top_name.ends_with("_cap")): return 0   # not on treetops
 	var surface := y > w.top_y(x, z)
 	var dark := _dark(x, y, z)
 	var pool := _pool(cat, Reg.biomes[w.biome_at(x, z)].id)

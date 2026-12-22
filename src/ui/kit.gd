@@ -62,6 +62,11 @@ static func button(text: String, cb: Callable, w := 0.0) -> Button:
 	b.text = text
 	b.custom_minimum_size = Vector2(w, 44)
 	b.pressed.connect(func() -> void: Sfx.ui("click"); cb.call())
+	if App.args.has("uitest"): b.tree_entered.connect(func() -> void:       # lets the browser test find buttons on the canvas
+		await b.get_tree().create_timer(.6).timeout
+		if is_instance_valid(b):
+			var c := (b.get_global_transform_with_canvas() * (b.size * .5)) / b.get_viewport().get_visible_rect().size
+			print("[OC] button %s %.4f %.4f" % [b.text.replace(" ", "-"), c.x, c.y]))
 	return b
 static func label(text: String, size := 18, color := TEXT, wrap := false) -> Label:
 	var l := Label.new()
