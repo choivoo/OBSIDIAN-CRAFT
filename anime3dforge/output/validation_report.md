@@ -26,13 +26,13 @@ Blender 5.3.1 / 자동 생성(validation.py)
 | 파일 preview_front.png | **PASS** | 1.03 MB, 900x1350, 표준편차 54 |
 | 파일 preview_side.png | **PASS** | 0.92 MB, 900x1350, 표준편차 38 |
 | 파일 preview_back.png | **PASS** | 1.01 MB, 900x1350, 표준편차 48 |
-| 파일 preview_beauty.png | **PASS** | 1.99 MB, 1200x1700, 표준편차 48 |
+| 파일 preview_beauty.png | **PASS** | 2.11 MB, 1200x1700, 표준편차 57 |
 | 파일 preview_wireframe.png | **PASS** | 2.85 MB, 1400x2100, 표준편차 25 |
-| 파일 animation_preview.mp4 | **FAIL** | 없음 |
+| 파일 animation_preview.mp4 | **PASS** | 1.77 MB, w,h,길이,프레임=480,720,16.583333,398 |
 | 재가져오기 character_final.glb | **PASS** | 메시 71, 본 78, 셰이프 키 14, 액션 6, 이미지 7, 미할당 정점 0, 키 1.759m |
 | 재가져오기 character_final.fbx | **PASS** | 메시 71, 본 78, 셰이프 키 14, 액션 12, 이미지 7, 미할당 정점 0, 키 1.760m |
 
-합계: PASS 26, WARN 0, FAIL 1
+합계: PASS 27, WARN 0, FAIL 0
 
 ## 육안 검사와 한계
 
