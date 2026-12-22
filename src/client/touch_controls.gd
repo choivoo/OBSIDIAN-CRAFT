@@ -28,11 +28,16 @@ func _layout() -> void:
 	var right := clampf((win.x - safe.end.x) * k, 0, 80) if OS.has_feature("mobile") else 0.0
 	_stick_c = Vector2(left + 130, s.y - 150)
 	var rx := s.x - right
+	# free Netlify sites show a badge in the bottom right corner (64 css px): stay above it
+	var up := 0.0
+	if OS.has_feature("web"):
+		var css: Variant = JavaScriptBridge.eval("document.querySelector('script[data-netlify-site-id]') ? window.innerHeight : 0", true)
+		if (css is float or css is int) and css > 0: up = clampf(64.0 * s.y / css - 78.0, 0, s.y * .2)
 	buttons = {
-		"jump": {"pos": Vector2(rx - 80, s.y - 170), "r": 46, "label": "점프"}, "break": {"pos": Vector2(rx - 190, s.y - 120), "r": 42, "label": "부수기"},
-		"use": {"pos": Vector2(rx - 185, s.y - 225), "r": 42, "label": "놓기"}, "sneak": {"pos": Vector2(rx - 75, s.y - 275), "r": 32, "label": "웅크"},
+		"jump": {"pos": Vector2(rx - 80, s.y - 170 - up), "r": 46, "label": "점프"}, "break": {"pos": Vector2(rx - 190, s.y - 120 - up), "r": 42, "label": "부수기"},
+		"use": {"pos": Vector2(rx - 185, s.y - 225 - up), "r": 42, "label": "놓기"}, "sneak": {"pos": Vector2(rx - 75, s.y - 275 - up), "r": 32, "label": "웅크"},
 		"sprint": {"pos": Vector2(left + 250, s.y - 210), "r": 30, "label": "달리기"}, "inv": {"pos": Vector2(rx - 50, 120), "r": 30, "label": "가방"},
-		"pause": {"pos": Vector2(rx - 50, 46), "r": 28, "label": "II"}, "chat": {"pos": Vector2(rx - 120, 46), "r": 28, "label": "채팅"}, "down": {"pos": Vector2(rx - 80, s.y - 70), "r": 32, "label": "하강"}}
+		"pause": {"pos": Vector2(rx - 50, 46), "r": 28, "label": "II"}, "chat": {"pos": Vector2(rx - 120, 46), "r": 28, "label": "채팅"}, "down": {"pos": Vector2(rx - 80, s.y - 70) if up == 0 else Vector2(rx - 285, s.y - 130 - up), "r": 32, "label": "하강"}}
 	queue_redraw()
 
 func held(id: String) -> bool: return _press.values().has(id)
