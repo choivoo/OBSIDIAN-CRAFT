@@ -1,1 +1,1 @@
-{"date":"2026-12-22T03:07:18Z","players":8,"delay_ms":100,"jitter_ms":40,"passed":41,"failed":0,"script_errors":0,"server":"       [3] tick (res://src/sim/game_server.gd:392)"}
+{"date":"2026-12-22T03:07:58Z","players":8,"delay_ms":100,"jitter_ms":40,"passed":41,"failed":0,"script_errors":0,"server":"tick p50 2.9 ms p99 9.0 ms max 9.0 ms, players 8"}
