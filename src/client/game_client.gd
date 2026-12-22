@@ -21,6 +21,7 @@ var welcomed := false
 var pos := Vector3(8, 80, 8)
 var vel := Vector3.ZERO
 var yaw := 0.0
+var _pose_t := 0.0
 var pitch := 0.0
 var ground := false
 var flying := false
@@ -484,6 +485,11 @@ func look_dir() -> Vector3: return Vector3(-sin(yaw) * cos(pitch), sin(pitch), -
 func _process(dt: float) -> void:
 	dt = minf(dt, .1)
 	if not welcomed: return
+	if App.args.has("uitest"):                  # lets the device test see what its touches did
+		_pose_t -= dt
+		if _pose_t <= 0:
+			_pose_t = 1.0
+			print("[OC] pose %.2f %.2f %.2f %.3f ui=%s fps=%d" % [pos.x, pos.y, pos.z, yaw, ui_open(), Engine.get_frames_per_second()])
 	_monitor(dt)
 	_pad(dt)
 	time = fposmod(time + dt / DayCycle.DAY_SECONDS, 1.0)

@@ -7,7 +7,7 @@ const srv = http.createServer((q, r) => { const f = path.join(root, path.normali
   await new Promise(r => srv.listen(0, '127.0.0.1', r));
   const b = await pw[kind].launch(kind === 'chromium' ? { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] } : kind === 'firefox' ? { headless: !process.env.DISPLAY, firefoxUserPrefs: { 'webgl.force-enabled': true, 'webgl.disabled': false } } : {});
   const ctx = await b.newContext(mobile ? { ...devices['Pixel 5 landscape'] } : { viewport: { width: 1280, height: 720 } }); const p = await ctx.newPage();
-  const log = []; p.on('console', m => log.push(m.text())); p.on('pageerror', e => log.push('PAGEERROR ' + e.message));
+  const log = []; p.on('console', m => log.push(m.text())); p.on('pageerror', e => /Pointer lock requires the window to have focus/.test(e.message) ? 0 /* automation window is never focused */ : log.push('PAGEERROR ' + e.message));
   const has = async (s, ms) => { const t = Date.now(); while (Date.now() - t < ms) { if (log.some(l => l.includes(s))) return true; await p.waitForTimeout(200); } return false; };
   const n = (kind === 'chromium' ? '' : kind + '_') + (mobile ? 'mobile' : join ? 'join' : 'desktop'), shot = async s => p.screenshot({ path: `${out}/${n}_${s}.png` }), res = {};
   await p.goto(`http://127.0.0.1:${srv.address().port}/index.html?uitest=1${join ? '&join=' + encodeURIComponent(join) : ''}`);

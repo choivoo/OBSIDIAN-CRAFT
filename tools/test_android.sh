@@ -17,8 +17,13 @@ launch; wait_more "\[OC\] menu ready" 0 120; ok $? "menu"; sleep 6; shot 1_menu
 tap 새로운-월드; wait_more "button 월드-만들기" 0 20; sleep 2; shot 2_new_world
 tap 월드-만들기; wait_more "\[OC\] world ready" 0 180; ok $? "world"; sleep 8; shot 3_world
 read -r W H < <(size)
-adb shell input swipe $((W*14/100)) $((H*78/100)) $((W*14/100)) $((H*55/100)) 1500; adb shell input swipe $((W*60/100)) $((H*45/100)) $((W*45/100)) $((H*45/100)) 400; sleep 2; shot 4_moved
-cmp -s "$OUT/3_world.png" "$OUT/4_moved.png"; [ $? = 1 ]; ok $? "touch changes the view"
+pose() { grep -- "\[OC\] pose" "$L" | tail -1 | tr -d '\r' | sed 's/.*pose //'; }
+differs() { python3 -c "a='$1'.split();b='$2'.split();import sys;sys.exit(not (len(a)>3 and len(b)>3 and max(abs(float(a[i])-float(b[i])) for i in map(int,'$3'.split(',')))>float('$4')))"; }
+A=$(pose); adb shell input swipe $((W*14/100)) $((H*78/100)) $((W*14/100)) $((H*55/100)) 2500; sleep 2; B=$(pose); adb shell input swipe $((W*60/100)) $((H*45/100)) $((W*45/100)) $((H*45/100)) 600; sleep 2; C=$(pose); shot 4_moved
+echo "screen ${W}x$H | before: $A | after joystick: $B | after look: $C"
+differs "$A" "$B" 0,2 .3; ok $? "joystick moves the player"
+differs "$B" "$C" 3 .05; ok $? "dragging turns the camera"
+read -r X Y < <(python3 -c "k=720/$H;w=$W*k;print(int((w-50)/k), int(120/k))"); adb shell input tap $X $Y; sleep 3; shot 4_inventory; pose | grep -q "ui=true"; ok $? "inventory button opens"; adb shell input keyevent KEYCODE_BACK; sleep 2; pose | grep -q "ui=false"; ok $? "back closes the inventory"
 adb shell input keyevent KEYCODE_HOME; sleep 5; launch; sleep 6; adb shell pidof $PKG > /dev/null; ok $? "survives leaving and returning"; shot 5_returned
 adb shell input keyevent KEYCODE_HOME; sleep 4; adb shell am force-stop $PKG; sleep 1
 M=$(count "\[OC\] menu ready"); launch; wait_more "\[OC\] menu ready" "$M" 120; ok $? "restart"; sleep 6
