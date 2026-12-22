@@ -767,7 +767,7 @@ func _update_hand(br: float) -> void:
 		var it := Reg.item(id)
 		if id == "":
 			var m := MeshInstance3D.new()
-			m.mesh = EntityViews.box_mesh(Vector3(.085, .085, .34), Color.from_string(Settings.g("skin").skin, Color.TAN))
+			m.mesh = EntityViews.box_mesh(Vector3(.085, .085, .34), Color.from_string(SkinEditor.clean(Settings.g("skin")).skin, Color.TAN))
 			var mt := EntityViews.make_material()
 			mt.set_shader_parameter("fog_start", 500.0)
 			mt.set_shader_parameter("fog_end", 600.0)

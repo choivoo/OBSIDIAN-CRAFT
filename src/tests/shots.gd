@@ -38,6 +38,10 @@ func run() -> void:
 		App.menu.multiplayer_page(); await wait(.3); await shot("03_multi")
 		App.show_settings(); await wait(.3); await shot("04_settings")
 		for c in App._layer.get_children(): c.queue_free()
+		for pr: String in ["선돼지", "숲지기"]:
+			Settings.data.skin = SkinEditor.clean(SkinEditor.PRESETS[pr])
+			SkinEditor.open(App._layer); await wait(.6); await shot("07_skin_" + pr)
+			for c in App._layer.get_children(): c.queue_free()
 	for w: Dictionary in WorldStore.list(): if w.meta.name == "샷": WorldStore.delete(w.id)
 	var st := WorldStore.create("샷", App.args.get("seed", "선돼지"), "survival")
 	App.start_world(st.dir.get_file())

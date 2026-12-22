@@ -1,7 +1,8 @@
 extends Node
 ## One networked player for tools/test_net.sh. Talks to a separate server process
 ## through the real WebSocket protocol; the bots coordinate through game chat.
-## roles: a (operator, places / drops), b (observes / picks up), badpass, badproto, fourth
+## roles: a (operator, places / drops), b (observes / picks up), badpass, badproto, forged (wrong signature),
+## full (ninth player), c0..c7 (crowd: everybody sees everybody and every block)
 var role := ""
 var inv: Array = []
 var pos := Vector3.ZERO
@@ -36,7 +37,7 @@ func say(t: String) -> void:
 func _ready() -> void: run.call_deferred()
 func on_msg(m: Array) -> void:
 	match m[0]:
-		"welcome": pos = m[1].pos
+		"welcome": pos = m[1].pos; Net.set_meta("spawn", pos.floor() + Vector3(.5, 0, .5))
 		"chunk":
 			chunks += 1
 			if WorldStore.unpack_blocks(m[2]).size() != Chunk.SIZE: check(false, "청크 손상")
@@ -57,11 +58,12 @@ func connect_(pw := "pw") -> bool:
 	Net.client = on_msg
 	Net.join("127.0.0.1:%s" % App.args.port, pw)
 	if role == "badproto": Net._hello.proto = 999
+	if role == "forged": Net._hello.key = FileAccess.get_file_as_string(App.args.victim)       # claims somebody else's id
 	return await until(func() -> bool: return kicked != "" or not inv.is_empty(), 15)
 func run() -> void:
 	role = App.args.role
 	Settings.data.name = {"a": "가람", "b": "나래"}.get(role, "손님")
-	Settings.data.token = App.args.token
+	if App.args.has("key"): Settings.data.key = FileAccess.get_file_as_string(App.args.key)
 	Net.joined.disconnect(App._on_joined)       # no real client scene in this test
 	Net.failed.disconnect(App._on_failed)
 	Net.joined.connect(func() -> void: Addons.apply([], Net.welcome.palette); Net.ready_to_play(3))
@@ -70,8 +72,11 @@ func run() -> void:
 	match role:
 		"badpass": check(kicked.contains("비밀번호"), "틀린 비밀번호 거부: " + kicked)
 		"badproto": check(kicked.contains("버전"), "다른 버전 거부: " + kicked)
+		"forged": check(kicked.contains("신원"), "다른 사람 신원 도용 거부: " + kicked)
+		"full": check(kicked.contains("가득"), "정원 초과 거부: " + kicked)
 		"a": await role_a()
 		"b": await role_b()
+	if role.length() == 2 and role[0] == "c": await crowd(int(role[1]))
 	get_tree().quit(0 if ok_all else 1)
 func role_a() -> void:
 	check(kicked == "" and inv.size() == 36, "접속 " + kicked)
@@ -152,3 +157,39 @@ func role_b() -> void:
 		if has("iron_ingot") > 0: break
 	await say("PICK %d" % has("iron_ingot"))
 	check(await until(func() -> bool: return heard("BYE") != "", 20), "상대 재접속 확인")
+
+## Eight players at once behind a proxy that delays every packet.
+func crowd(me: int) -> void:
+	if inv.is_empty(): return check(false, "접속 실패 " + kicked)
+	var total := int(App.args.get("count", "8"))
+	var others := func() -> int: return ents.values().count("player")
+	check(await until(func() -> bool: return others.call() == total - 1, 30), "모두 보임 %d" % others.call())
+	print("[OC] crowd ready")
+	Net.request(["chat", "/give stone 20"])
+	check(await until(func() -> bool: return has("stone") >= 20, 10), "지급")
+	for i in 36: if inv[i] != null and inv[i].id == "stone": Net.request(["sel", i])
+	# everybody walks to an own lane, then builds a row there
+	var home: Vector3 = Net.get_meta("spawn")
+	var goal := Vector3(roundf(home.x / 8) * 8 - 10.5 + me * 3, home.y, roundf(home.z / 8) * 8 + 5.5)
+	for i in 80:
+		var d := goal - pos
+		d.y = 0
+		if d.length() < .3: break
+		pos += d.limit_length(.35)
+		Net.request(["move", pos, 0.0, 0.0, 0])
+		await get_tree().create_timer(.1).timeout
+	var mine := []
+	for i in 5:
+		var f := Vector3i(goal.floor()) + Vector3i(0, -1, 1 + i)
+		if i >= 3: f.x += 1; f.z -= 3
+		mine.append(f + Vector3i.UP)
+		Net.request(["use", f, Vector3i.UP, Vector3(f) + Vector3(.5, 1, .5)])
+		await get_tree().create_timer(.4).timeout
+	check(await until(func() -> bool: return mine.all(func(c: Vector3i) -> bool: return blocks.get(c, 0) == Reg.bid("stone")), 10), "내 블록 %d/5" % mine.filter(func(c: Vector3i) -> bool: return blocks.get(c, 0) == Reg.bid("stone")).size())
+	var built := func() -> int: return blocks.values().count(Reg.bid("stone"))
+	print("[OC] home ", home)
+	check(await until(func() -> bool: return built.call() == total * 5, 20), "모든 사람의 블록 일치 %d/%d" % [built.call(), total * 5])
+	var t := Time.get_ticks_msec()
+	Net.request(["chat", "PING%d" % me])
+	check(await until(func() -> bool: return heard("PING%d" % me) != "", 10), "왕복 지연 %d ms" % (Time.get_ticks_msec() - t))
+	await get_tree().create_timer(4).timeout

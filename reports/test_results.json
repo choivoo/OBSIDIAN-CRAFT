@@ -1,182 +1,194 @@
 {
- "date": "2026-12-22T01:13:42",
+ "date": "2026-12-22T01:50:27",
  "engine": "4.6.3-stable (official)",
- "passed": 29,
+ "passed": 31,
  "platform": "Linux",
- "total": 29,
+ "total": 31,
  "script_errors": 0,
  "tests": [
   {
    "failures": [],
-   "ms": 4003,
+   "ms": 2616,
    "ok": true,
    "test": "addon_examples"
   },
   {
    "failures": [],
-   "ms": 10,
+   "ms": 11,
    "ok": true,
    "test": "addon_validation"
   },
   {
    "failures": [],
-   "ms": 1336,
+   "ms": 1261,
    "ok": true,
    "test": "all_creatures"
   },
   {
    "failures": [],
-   "ms": 1522,
+   "ms": 940,
    "ok": true,
    "test": "anvil_altar"
   },
   {
    "failures": [],
-   "ms": 1104,
+   "ms": 663,
    "ok": true,
    "test": "automation_and_signals"
   },
   {
    "failures": [],
-   "ms": 6171,
+   "ms": 4720,
    "ok": true,
    "test": "block_save_load"
   },
   {
    "failures": [],
-   "ms": 770,
+   "ms": 481,
    "ok": true,
    "test": "break_and_tools"
   },
   {
    "failures": [],
-   "ms": 934,
+   "ms": 513,
    "ok": true,
    "test": "combat_gear"
   },
   {
    "failures": [],
-   "ms": 820,
+   "ms": 525,
    "ok": true,
    "test": "consumables_effects"
   },
   {
    "failures": [],
-   "ms": 305,
+   "ms": 346,
    "ok": true,
    "test": "content_integrity"
   },
   {
    "failures": [],
-   "ms": 7183,
+   "ms": 5522,
    "ok": true,
    "test": "crafting_grid"
   },
   {
    "failures": [],
-   "ms": 341,
+   "ms": 244,
    "ok": true,
    "test": "creature_models"
   },
   {
    "failures": [],
-   "ms": 589,
+   "ms": 504,
    "ok": true,
    "test": "farming"
   },
   {
    "failures": [],
-   "ms": 2850,
+   "ms": 1926,
    "ok": true,
    "test": "fishing_trading_misc"
   },
   {
    "failures": [],
-   "ms": 3712,
+   "ms": 2170,
    "ok": true,
    "test": "generation_determinism"
   },
   {
    "failures": [],
-   "ms": 2012,
+   "ms": 1556,
    "ok": true,
    "test": "husbandry"
   },
   {
    "failures": [],
-   "ms": 1392,
+   "ms": 690,
    "ok": true,
    "test": "inventory_no_duplication"
   },
   {
    "failures": [],
-   "ms": 212,
+   "ms": 202,
    "ok": true,
    "test": "item_serialization"
   },
   {
    "failures": [],
-   "ms": 855,
+   "ms": 595,
    "ok": true,
    "test": "lighting"
   },
   {
    "failures": [],
-   "ms": 1564,
+   "ms": 939,
    "ok": true,
    "test": "machines"
   },
   {
    "failures": [],
-   "ms": 593,
+   "ms": 493,
    "ok": true,
    "test": "message_fuzz"
   },
   {
    "failures": [],
-   "ms": 831,
+   "ms": 576,
    "ok": true,
    "test": "old_world_compat"
   },
   {
    "failures": [],
-   "ms": 1393,
+   "ms": 1030,
    "ok": true,
    "test": "performance_budget"
   },
   {
    "failures": [],
-   "ms": 868,
+   "ms": 567,
    "ok": true,
    "test": "placement"
   },
   {
    "failures": [],
-   "ms": 711,
+   "ms": 472,
    "ok": true,
    "test": "recovery_and_backup"
   },
   {
    "failures": [],
-   "ms": 607,
+   "ms": 506,
    "ok": true,
    "test": "script_sandbox"
   },
   {
    "failures": [],
-   "ms": 2797,
+   "ms": 36,
+   "ok": true,
+   "test": "skins"
+  },
+  {
+   "failures": [],
+   "ms": 1679,
    "ok": true,
    "test": "sky_world"
   },
   {
    "failures": [],
-   "ms": 880,
+   "ms": 504,
    "ok": true,
    "test": "stations"
   },
   {
    "failures": [],
-   "ms": 752,
+   "ms": 17,
+   "ok": true,
+   "test": "survival_sources"
+  },
+  {
+   "failures": [],
+   "ms": 556,
    "ok": true,
    "test": "world_bundle"
   }

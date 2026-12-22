@@ -37,6 +37,7 @@ func boot() -> void:
 	if OS.has_feature("web"):                  # invitation link: index.html?join=wss://host/path
 		var q: Variant = JavaScriptBridge.eval("new URLSearchParams(location.search).get('join') || ''", true)
 		if q is String and q != "" and q.length() < 200: return confirm("서버 접속", "'%s' 서버에 접속할까요?\n모르는 사람이 보낸 링크라면 취소하세요." % q, "접속", func() -> void: join_server(q, ""))
+	if args.has("smoke"): _smoke.call_deferred()
 	if args.has("join"): join_server(args.join, args.get("password", ""))
 
 # ------------------------------------------------------------------ menu
@@ -105,11 +106,34 @@ func _spawn_client(w: World, s: GameServer) -> void:
 func open_to_lan(port: int, name_: String, password: String, max_: int) -> bool:
 	return Net.host(port, name_, password, max_) == OK
 
+## --smoke=picture.png : self test of an exported build. Plays a throw-away world (or the
+## server given by --join) for a few seconds, saves a screenshot and exits with 0 or 1.
+func _smoke() -> void:
+	var id := ""
+	if not args.has("join"):
+		id = WorldStore.create("자가 점검", "4022", "survival").dir.get_file()
+		start_world(id)
+	var t := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t < 90000 and not (is_instance_valid(game) and game.ready_): await get_tree().create_timer(.2).timeout
+	var good := is_instance_valid(game) and game.ready_
+	if good: await get_tree().create_timer(6).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(args.smoke)
+	print("[OC] smoke %s, %d fps, %s" % ["ok" if good else "FAILED", Engine.get_frames_per_second(), RenderingServer.get_video_adapter_name()])
+	go_menu()
+	if id != "": WorldStore.delete(id)
+	await get_tree().create_timer(.5).timeout
+	get_tree().quit(0 if good else 1)
+
 # ------------------------------------------------------------------ remote play
 func join_server(address: String, password: String) -> void:
 	_teardown()
 	_remote = [address, password]
 	set_loading("%s 에 접속하는 중…" % address, 0)
+	if Settings.g("key") == "":                  # creating the key takes a moment on phones and in browsers
+		set_loading("처음 접속: 플레이어 신원을 만드는 중…", 0)
+		await get_tree().process_frame
+		await get_tree().process_frame
 	Net.join(address, password)
 
 func _on_joined() -> void:
@@ -169,6 +193,7 @@ func _dedicated() -> void:
 		printerr("포트 %d 를 열 수 없습니다 (%s)" % [port, error_string(e)])
 		get_tree().quit(1)
 		return
+	Net.room.public_host = (args.get("public-host", "") as String).to_lower()
 	for u: String in (args.get("ops", "") as String).split(",", false): if not server.store.meta.ops.has(u): server.store.meta.ops.append(u)
 	print("[Obsidian Craft] 서버 시작 — 월드 '%s', 포트 %d, 최대 %d명" % [name_, port, Net.room.max])
 

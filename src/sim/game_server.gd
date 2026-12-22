@@ -70,6 +70,7 @@ class PState:
 	var last_move := 0.0
 	var attack_cd := 0.0
 	var use_cd := 0.0
+	var use_credit := 4.0                   # 8 uses per second on average; jitter may deliver a few at once
 	var hurt_cd := 0.0
 	var regen := 0.0
 	var starve := 0.0
@@ -198,7 +199,7 @@ func join(pid: int, uuid: String, pname: String, skin: Dictionary, view: int) ->
 		k += 1
 	p.name = pname
 	p.eid = mobs.new_id()
-	for sk in ["skin", "hair", "shirt", "pants"]: p.skin[sk] = str(skin.get(sk, "808080")).left(8)
+	p.skin = SkinEditor.clean(skin)
 	p.view = clampi(view, 2, 10)
 	p.mode = store.meta.get("mode", "survival")
 	p.pos = world_spawn
@@ -357,6 +358,7 @@ func _safe(pos: Vector3) -> Vector3:
 	return pos
 
 # ------------------------------------------------------------------ tick
+var _stat: Array[int] = []
 func _process(dt: float) -> void:
 	_acc = minf(_acc + dt, 0.25)
 	while _acc >= TICK:
@@ -364,6 +366,12 @@ func _process(dt: float) -> void:
 		var t := Time.get_ticks_usec()
 		tick()
 		tick_us = Time.get_ticks_usec() - t
+		if App.args.has("stats"):                   # dedicated server: --stats prints the load every 5 s
+			_stat.append(tick_us)
+			if _stat.size() >= int(5.0 / TICK):
+				_stat.sort()
+				print("tick p50 %.1f ms p99 %.1f ms max %.1f ms, players %d" % [_stat[_stat.size() / 2] / 1000.0, _stat[_stat.size() * 99 / 100] / 1000.0, _stat[-1] / 1000.0, players.size()])
+				_stat.clear()
 
 func tick() -> void:
 	clock += TICK
@@ -392,6 +400,7 @@ func tick() -> void:
 
 func _tick_player(p: PState, dt: float) -> void:
 	for k in ["attack_cd", "use_cd", "hurt_cd", "grace", "hit_t", "block_t"]: p.set(k, maxf(0, p.get(k) - dt))
+	p.use_credit = minf(4, p.use_credit + dt / .12)
 	if p.hit_t <= 0: p.last_hit = 0
 	var cap_ := 26.0 if p.mode == "creative" else (9.0 * (1.0 + .2 * Fx.lvl(p, "speed")) if p.mount == 0 else 14.0)
 	p.move_budget = minf(p.move_budget + cap_ * dt, cap_ * 1.2)
@@ -843,8 +852,8 @@ func _consume(p: PState, n := 1) -> void:
 	send_inv(p)
 
 func _use(p: PState, b: Vector3i, normal: Vector3i, _point: Vector3) -> void:
-	if not _reach(p, b) or absi(normal.x) + absi(normal.y) + absi(normal.z) > 1 or p.use_cd > 0: return
-	p.use_cd = 0.12
+	if not _reach(p, b) or absi(normal.x) + absi(normal.y) + absi(normal.z) > 1 or p.use_cd > 0 or p.use_credit < 1: return
+	p.use_credit -= 1
 	var id := world.get_blockv(b)
 	var held := _held(p)
 	if held == "edit_wand" and p.mode == "creative":
@@ -1395,7 +1404,7 @@ func _chat(p: PState, text: String) -> void:
 	announce("<%s> %s" % [p.name, text])
 	scripts.fire("chat", {"player": p.name, "text": text})
 
-const HELP := "명령어: /모드 [생존|크리에이티브|모험] [이름] · /시간 [낮|밤] · /날씨 [맑음|비|폭풍] · /이동 x y z|이름 · /지급 아이템 [개수] · /난이도 0-3 · /규칙 [pvp|인벤유지|몬스터|지형파괴] [켜기|끄기] · /추방 이름 · /차단 이름 · /차단해제 이름 · /관리자 이름 · /시작점 · /저장 · /목록"
+const HELP := "명령어: /모드 [생존|크리에이티브|모험] [이름] · /시간 [낮|밤] · /날씨 [맑음|비|폭풍] · /이동 x y z|이름 · /지급 아이템 [개수] · /난이도 0-3 · /규칙 [pvp|인벤유지|몬스터|지형파괴] [켜기|끄기] · /추방 이름 · /차단 이름 · /차단해제 이름 · /관리자 이름 · /이어받기 이름 · /시작점 · /저장 · /목록"
 func command(p: PState, a: PackedStringArray) -> void:
 	if a.is_empty(): return
 	var c := a[0]
@@ -1450,6 +1459,22 @@ func command(p: PState, a: PackedStringArray) -> void:
 			else: store.meta.ops.append(q.uuid)
 			to(q, ["op", is_op(q)])
 			announce("%s님 관리자 권한: %s" % [q.name, "부여" if is_op(q) else "해제"])
+		"이어받기", "claim":                             # move a 0.2 player's saved data to their new identity
+			var q := find(arg)
+			if q == null: return say(p, "사용법: /이어받기 이름 (접속 중인 플레이어)")
+			for id: String in saved_players:
+				if id != q.uuid and saved_players[id].name == q.name and not players.values().any(func(o: PState) -> bool: return o.uuid == id):
+					var pid := q.pid
+					saved_players[q.uuid] = saved_players[id]
+					saved_players.erase(id)
+					for be: Dictionary in block_ents.values(): if be.get("owner", "") == id: be.owner = q.uuid
+					if store.meta.ops.has(id): store.meta.ops.append(q.uuid)
+					for e: Mobs.Ent in mobs.list.values(): if e.owner == id: e.owner = q.uuid
+					q.uuid = "claimed"                      # so that leaving does not overwrite the restored data
+					kick_cb.call(pid, "이전 기록을 이어받았습니다. 다시 접속하세요.")
+					saved_players.erase("claimed")
+					return say(p, "%s님의 이전 기록을 옮겼습니다." % arg)
+			say(p, "이전 기록이 없습니다: " + arg)
 		"시작점", "setspawn":
 			world_spawn = p.pos
 			say(p, "월드 시작 지점을 변경했습니다.")

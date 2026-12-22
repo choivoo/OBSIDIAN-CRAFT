@@ -38,8 +38,22 @@ jobs:
         run: tools/test.sh
       - name: Multiplayer tests
         run: tools/test_net.sh
+      - name: Eight players with delayed network
+        run: N=8 tools/test_crowd.sh
       - name: Build all platforms
         run: tools/build.sh
+      - name: Store bundle (AAB)
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-36" "build-tools;36.1.0" > /dev/null
+          tools/build.sh aab
+      - name: Emulator test APK (x86_64, prints button positions)
+        run: |
+          cp export_presets.cfg /tmp/presets.cfg
+          sed -i 's/^architectures\/x86_64=false/architectures\/x86_64=true/; s/^architectures\/arm.*=true/#&/; s/^\(architectures\/x86_64=true\)/\1\ncommand_line\/extra_args="-- --uitest"/' export_presets.cfg
+          sed -i '/^#arch/d' export_presets.cfg
+          mkdir -p build/emulator && mv build/android/obsidian-craft.apk /tmp/real.apk
+          tools/build.sh android && mv build/android/obsidian-craft.apk build/emulator/test.apk
+          mv /tmp/real.apk build/android/obsidian-craft.apk && cp /tmp/presets.cfg export_presets.cfg
       - name: Verify APK
         run: |
           bt=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
@@ -58,5 +72,86 @@ jobs:
             build/linux
             build/windows
             build/android/*.apk
+            build/android/*.aab
+            build/emulator
             build/web_test
             reports
+
+  android:
+    needs: test-and-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 26, target: default }
+          - { api: 34, target: google_apis }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: obsidian-craft, path: artifact }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Start the emulator
+        run: |
+          export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools
+          img="system-images;android-${{ matrix.api }};${{ matrix.target }};x86_64"
+          yes | sdkmanager emulator platform-tools "$img" > /dev/null
+          echo no | avdmanager create avd -n t -k "$img" -d pixel_5
+          nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 -cores 4 > emulator.log 2>&1 &
+          timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          sleep 15; adb shell getprop ro.build.version.release
+      - name: Play on Android
+        run: |
+          export PATH=$PATH:$ANDROID_HOME/platform-tools
+          tools/test_android.sh artifact/build/emulator/test.apk android_test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "android-api${{ matrix.api }}", path: android_test }
+
+  windows:
+    needs: test-and-build
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: obsidian-craft, path: artifact }
+      - name: Play on Windows, alone and on a server
+        shell: pwsh
+        run: |
+          $exe = (Resolve-Path artifact/build/windows/ObsidianCraft.exe).Path; $o = "$PWD/out"; mkdir $o | Out-Null; $bad = 0
+          $p = Start-Process $exe -PassThru -ArgumentList "--log-file $o/solo.log --audio-driver Dummy -- --smoke=$o/solo.png"
+          if (-not $p.WaitForExit(150000)) { $p.Kill(); $bad = 1 }
+          $s = Start-Process $exe -PassThru -ArgumentList "--headless --log-file $o/server.log -- --server --world=ci --port=25991"; Start-Sleep 8
+          $c = Start-Process $exe -PassThru -ArgumentList "--log-file $o/join.log --audio-driver Dummy -- --join=127.0.0.1:25991 --smoke=$o/join.png"
+          if (-not $c.WaitForExit(150000)) { $c.Kill(); $bad = 1 }
+          $s.Kill()
+          foreach ($f in "solo", "server", "join") { "--- $f"; Get-Content "$o/$f.log" -Encoding utf8 | Select-Object -Last 15 }
+          foreach ($f in "solo", "join") { if (-not (Select-String "smoke ok" "$o/$f.log" -Quiet)) { $bad = 1 }; if (Select-String "SCRIPT ERROR|SHADER ERROR" "$o/$f.log" -Quiet) { $bad = 1 } }
+          exit $bad
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: windows-test, path: out }
+
+  browsers:
+    needs: test-and-build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { browser: firefox, os: ubuntu-24.04 }
+          - { browser: webkit, os: macos-15 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: obsidian-craft, path: . }
+      - run: npm install --no-save playwright@1.56 && npx playwright install --with-deps ${{ matrix.browser }}
+      - run: BROWSER=${{ matrix.browser }} node tools/test_web.js web_test desktop
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "web-${{ matrix.browser }}", path: web_test }

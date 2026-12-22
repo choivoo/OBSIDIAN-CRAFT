@@ -10,7 +10,7 @@ const PRESETS := {
 	"높음": {"view": 9, "smooth": true, "fps": 0, "scale": 1.0, "particles": true, "shadows": true},
 }
 var data := {
-	"name": "모험가", "token": "", "preset": "중간", "view": 6, "smooth": true, "fps": 60, "scale": 1.0, "particles": true, "shadows": true, "auto_quality": true, "pad_sens": 1.0,
+	"name": "모험가", "token": "", "key": "", "preset": "중간", "view": 6, "smooth": true, "fps": 60, "scale": 1.0, "particles": true, "shadows": true, "auto_quality": true, "pad_sens": 1.0,
 	"fov": 75.0, "sens": 1.0, "touch_sens": 1.0, "invert_y": false, "volume": 0.8, "music": 0.5, "ui_scale": 1.0,
 	"touch": "자동", "show_fps": false, "auto_jump": false, "view_bob": true, "resource_packs": [], "servers": [],
 	"skin": {"skin": "d8a880", "hair": "3a2418", "shirt": "6b3fb0", "pants": "2f3550"},
@@ -30,6 +30,17 @@ func _ready() -> void:
 		data.token = Crypto.new().generate_random_bytes(16).hex_encode()
 		save()
 	apply.call_deferred()
+
+## Key pair that proves who this player is on servers; created on first multiplayer use.
+var _key: CryptoKey
+func identity() -> CryptoKey:
+	if _key: return _key
+	_key = CryptoKey.new()
+	if data.key != "" and _key.load_from_string(data.key) == OK: return _key
+	_key = Crypto.new().generate_rsa(2048)
+	data.key = _key.save_to_string()
+	save()
+	return _key
 
 func g(k: String) -> Variant: return data[k]
 func put(k: String, v: Variant) -> void:

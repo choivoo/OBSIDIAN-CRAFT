@@ -37,6 +37,7 @@ func refresh_textures() -> void:
 			if k < c.size(): tints[i * 3 + k] = Vector3(c[k][0], c[k][1], c[k][2])
 	for m in mats:
 		m.set_shader_parameter("tiles", Reg.tile_array)
+		m.set_shader_parameter("tile_px", float(Reg.tile_size))
 		m.set_shader_parameter("tints", tints)
 func param(k: String, v: Variant) -> void:
 	for m in mats: m.set_shader_parameter(k, v)

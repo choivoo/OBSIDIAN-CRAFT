@@ -212,6 +212,7 @@ src = {r["out"] for r in recipes} | {e["item"] for l_ in loot.values() for e in 
 base_nat = {b["id"] for b in blocks if "category" not in b}
 palu = {n.split("#")[0] for s in structures for n in s["palette"]}
 nosrc = sorted(x for x in ALL if x not in src and x not in base_nat and x not in palu and not (B_.get(x) or {}).get("hidden") and not next((i for i in items if i["id"] == x and (i.get("creative") or i["id"].endswith("_bucket"))), None))
+nosrc = [x for x in nosrc if not (B_.get(x, {}).get("category", "자연") == "자연" or x.endswith(("_stripped_log", "_leaves")) or x == "water_bottle")]   # careful engraving, shears, axe, vial: proven by the "survival_sources" game test
 for x in nosrc: warn("no survival source", x)
 
 # ------------------------------------------------------------------ icon sheet

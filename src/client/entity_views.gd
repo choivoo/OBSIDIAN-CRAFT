@@ -102,15 +102,44 @@ static func player_parts(s: Dictionary, armor: Array) -> Array:
 		var it := Reg.item(str(armor[i]))
 		return it.get("color", {"leather": "a8693c", "iron": "dfe3e7", "obsidian": "5a3d9c"}.get(str(armor[i]).get_slice("_", 0), base))
 	var on := func(i: int) -> bool: return armor.size() > i and armor[i] != ""
-	var sk: String = s.get("skin", "d8a880")
+	s = SkinEditor.clean(s)
+	var helm: bool = on.call(0)
+	var sleeve: String = ac.call(1, s.shirt)
+	var wear: String = s.wear
+	# indices 0-7 (body, head, two hair boxes, arms, legs) are used by the armour rules below
 	var out := [
-		{"size": [.48, .72, .26], "pos": [0, 1.06, 0], "color": ac.call(1, s.get("shirt", "6b3fb0"))}, {"size": [.44, .44, .44], "pos": [0, 1.64, 0], "color": sk, "anim": "head"},
-		{"size": [.47, .14, .47], "pos": [0, 1.84, 0], "color": ac.call(0, s.get("hair", "3a2418")), "anim": "head"}, {"size": [.47, .3, .12], "pos": [0, 1.7, .19], "color": ac.call(0, s.get("hair", "3a2418")), "anim": "head"},
-		{"size": [.19, .7, .22], "pos": [.35, 1.06, 0], "color": ac.call(1, s.get("shirt", "6b3fb0")), "anim": "arm_a"}, {"size": [.19, .7, .22], "pos": [-.35, 1.06, 0], "color": ac.call(1, s.get("shirt", "6b3fb0")), "anim": "arm_b"},
-		{"size": [.21, .7, .23], "pos": [.12, .36, 0], "color": ac.call(2, s.get("pants", "2f3550")), "anim": "leg_a"}, {"size": [.21, .7, .23], "pos": [-.12, .36, 0], "color": ac.call(2, s.get("pants", "2f3550")), "anim": "leg_b"}]
+		{"size": [.48, .72, .26], "pos": [0, 1.06, 0], "color": sleeve, "color2": s.accent, "pat": wear}, {"size": [.44, .44, .44], "pos": [0, 1.64, 0], "color": s.skin, "anim": "head"},
+		{"size": [.47, .14, .47], "pos": [0, 1.84, 0], "color": ac.call(0, s.hair), "anim": "head", "pat": "plates" if helm else "fur"}, {"size": [.47, .3, .12], "pos": [0, 1.7, .19], "color": ac.call(0, s.hair), "anim": "head", "pat": "plates" if helm else "fur"},
+		{"size": [.19, .7, .22], "pos": [.35, 1.06, 0], "color": sleeve, "color2": s.accent, "anim": "arm_a", "pat": wear}, {"size": [.19, .7, .22], "pos": [-.35, 1.06, 0], "color": sleeve, "color2": s.accent, "anim": "arm_b", "pat": wear},
+		{"size": [.21, .7, .23], "pos": [.12, .36, 0], "color": ac.call(2, s.pants), "anim": "leg_a", "pat": "cloth"}, {"size": [.21, .7, .23], "pos": [-.12, .36, 0], "color": ac.call(2, s.pants), "anim": "leg_b", "pat": "cloth"}]
+	var hd := func(size: Array, pos: Array, color: String, pat := "plain") -> void: out.append({"size": size, "pos": pos, "color": color, "anim": "head", "pat": pat})
 	for x: float in [.1, -.1]:
-		out.append({"size": [.07, .08, .02], "pos": [x, 1.66, -.225], "color": "1a1a20", "anim": "head"})
-	for i in out.size(): out[i].pat = "plain" if i in [1, 8, 9] else ("fur" if i in [2, 3] and not on.call(0) else "cloth")
+		hd.call([.11, .08, .02], [x, 1.66, -.222], "f4f4f8")
+		hd.call([.06, .08, .02], [x * .85, 1.66, -.226], s.eyes)
+	for x: float in [.35, -.35]: out.append({"size": [.17, .13, .2], "pos": [x, .68, -.0], "color": s.skin, "anim": "arm_a" if x > 0 else "arm_b", "with": 4 if x > 0 else 5})
+	if not on.call(3): for x: float in [.12, -.12]: out.append({"size": [.225, .13, .26], "pos": [x, .07, -.012], "color": s.shoes, "anim": "leg_a" if x > 0 else "leg_b", "with": 6 if x > 0 else 7})
+	if not helm:
+		match s.style:
+			"long": hd.call([.48, .5, .13], [0, 1.52, .2], s.hair, "fur"); hd.call([.06, .4, .3], [.23, 1.58, .06], s.hair, "fur"); hd.call([.06, .4, .3], [-.23, 1.58, .06], s.hair, "fur")
+			"tail": hd.call([.14, .14, .12], [0, 1.76, .3], s.accent); hd.call([.12, .42, .1], [0, 1.52, .34], s.hair, "fur")
+			"spiky": for q: Array in [[.12, .02, .16], [-.1, .1, .2], [.02, -.14, .18], [-.14, -.1, .13], [.15, .16, .12]]: hd.call([.1, q[2], .1], [q[0], 1.9 + q[2] * .5, q[1]], s.hair, "fur")
+			"none":
+				out[2].color = s.skin; out[2].size = [.44, .06, .44]; out[2].pos = [0, 1.83, 0]; out[2].pat = "plain"
+				out[3].color = s.skin; out[3].size = [.44, .3, .06]; out[3].pat = "plain"
+	match s.extra:
+		"pig":
+			hd.call([.2, .14, .08], [0, 1.54, -.25], Color.from_string(s.skin, Color.PINK).darkened(.08).to_html(false))
+			for x: float in [.05, -.05]: hd.call([.04, .06, .02], [x, 1.54, -.29], "8a4050")
+			if not helm: for x: float in [.16, -.16]: hd.call([.13, .13, .06], [x, 1.91, -.12], Color.from_string(s.skin, Color.PINK).darkened(.12).to_html(false))
+		"glasses":
+			for x: float in [.1, -.1]:
+				for q: Array in [[.15, .02, .06], [.15, .02, -.06]]: hd.call([q[0], q[1], .02], [x, 1.66 + q[2], -.24], "202028")
+				for q: float in [.07, -.07]: hd.call([.02, .13, .02], [x + q, 1.66, -.24], "202028")
+			hd.call([.06, .02, .02], [0, 1.68, -.24], "202028")
+		"hat": if not helm: hd.call([.7, .05, .7], [0, 1.9, 0], s.accent, "cloth"); hd.call([.44, .2, .44], [0, 2.0, 0], s.accent, "cloth"); hd.call([.45, .06, .45], [0, 1.95, 0], s.shoes)
+		"pack": if not on.call(5): out.append({"size": [.38, .48, .18], "pos": [0, 1.12, .22], "color": "8a5a30", "color2": s.accent, "pat": "patch"}); out.append({"size": [.4, .12, .2], "pos": [0, 1.36, .22], "color": "6a4020", "pat": "cloth"})
+		"horns": if not helm: for x: float in [.2, -.2]: hd.call([.08, .1, .08], [x, 1.94, -.08], "e8dcc0", "stripes"); hd.call([.06, .14, .06], [x * 1.25, 2.04, -.08], "f4ecd8")
+		"beard": hd.call([.36, .16, .06], [0, 1.47, -.23], s.hair, "fur"); hd.call([.22, .12, .06], [0, 1.36, -.22], s.hair, "fur")
 	if on.call(1): for i in [0, 4, 5]: out[i].pat = "plates"
 	if on.call(2): for i in [6, 7]: out[i].pat = "plates"
 	if on.call(3): for x: float in [.12, -.12]: out.append({"size": [.23, .2, .27], "pos": [x, .1, -.01], "color": ac.call(3, "555555"), "anim": "leg_a" if x > 0 else "leg_b", "pat": "plates", "with": 6 if x > 0 else 7})

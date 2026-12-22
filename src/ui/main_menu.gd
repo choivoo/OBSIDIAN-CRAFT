@@ -426,7 +426,7 @@ func addons_page(packs: bool) -> void:
 
 func _install_examples(packs: bool) -> void:
 	var done: Array[String] = []
-	for f: String in ["ruby_frontier.ocaddon", "lucky_pig.ocaddon"] if not packs else ["pastel_32.ocpack"]:
+	for f: String in ["ruby_frontier.ocaddon", "lucky_pig.ocaddon"] if not packs else ["sharp_32.ocpack", "pastel_32.ocpack"]:
 		var e := Addons.install("res://assets/examples/" + f)
 		done.append("%s — %s" % [f, e if e != "" else "설치됨"])
 	addons_page(packs)

@@ -114,4 +114,15 @@ for n in ["grass_top", "dirt", "stone", "cobble", "sand", "gravel", "oak_planks"
     rgb = big[..., :3]; g = rgb.mean(-1, keepdims=True); rgb = np.clip((g+(rgb-g)*.85)*.8+52, 0, 255)
     a = np.repeat(np.repeat(t[..., 3], 2, 0), 2, 1); tiles[f"textures/{n}.png"] = np.dstack([rgb, a]).astype(np.uint8)
 write("pastel_32", {"manifest.json": {"id": "pastel_32", "type": "resourcepack", "name": "파스텔 32", "version": "1.0.0", "description": "기본 블록을 부드러운 32×32 파스텔 톤으로 바꾸는 예제 리소스팩", "author": "선돼지"}, **tiles})
+
+# resource pack: every tile at 32x32 - edge-preserving Scale2x plus a fine per-texel grain
+def scale2x(t):
+    B, D, F, H = np.roll(t, 1, 0), np.roll(t, 1, 1), np.roll(t, -1, 1), np.roll(t, -1, 0); eq = lambda a, b: (a == b).all(-1)[..., None]
+    ok = ~eq(B, H) & ~eq(D, F); o = np.zeros((32, 32, 4), np.uint8)
+    o[::2, ::2] = np.where(ok & eq(D, B), D, t); o[::2, 1::2] = np.where(ok & eq(B, F), F, t); o[1::2, ::2] = np.where(ok & eq(D, H), D, t); o[1::2, 1::2] = np.where(ok & eq(H, F), F, t); return o
+hd = {}; gr = np.random.default_rng(32)
+for i, n in enumerate(meta["names"]):
+    y, x = i//meta["columns"]*16, i % meta["columns"]*16; t = atlas[y:y+16, x:x+16]; o = scale2x(t).astype(float); lum = o[..., :3].mean(-1)
+    relief = np.clip(lum-np.roll(np.roll(lum, 1, 0), 1, 1), -40, 40)[..., None]*.18; o[..., :3] = np.clip(o[..., :3]+relief+gr.normal(0, 3.2, (32, 32, 1)), 0, 255); hd[f"textures/{n}.png"] = o.astype(np.uint8)
+write("sharp_32", {"manifest.json": {"id": "sharp_32", "type": "resourcepack", "name": "선명한 32", "version": "1.0.0", "description": "모든 블록을 32×32로 다듬은 고해상도 리소스팩 (메모리를 4배 사용)", "author": "선돼지"}, **hd})
 print("examples built:", {f: os.path.getsize(os.path.join(OUT, f)) for f in sorted(os.listdir(OUT))}, "pack tiles", len(tiles))

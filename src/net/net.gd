@@ -8,12 +8,12 @@ signal room_found(info: Dictionary)
 
 const PORT := 24680
 const DISCOVERY_PORT := 24681
-const PROTO := 2
+const PROTO := 3
 const MAX_MSGS_PER_SEC := 240
 
 var server: GameServer                   # set when this process is authoritative
 var client: Callable                     # receives messages for the local player
-var room := {"name": "", "password": "", "max": 8}
+var room := {"name": "", "password": "", "max": 8, "public_host": ""}
 var hosting := false
 var welcome := {}                        # client: server info from the handshake
 var is_remote := false
@@ -24,6 +24,8 @@ var _rate := {}
 var _udp: PacketPeerUDP
 var _beacon := 0.0
 var _hello := {}
+var _dialed := ""
+var _pending := {}                       # pid -> {hello, key, nonce} until the signature is checked
 var _joining := false
 var _listen: PacketPeerUDP
 var _kick_reason := ""
@@ -77,6 +79,7 @@ func kick(pid: int, reason: String) -> void:
 
 func _on_left(pid: int) -> void:
 	_names.erase(pid)
+	_pending.erase(pid)
 	_rate.erase(pid)
 	if server: server.leave(pid)
 
@@ -84,16 +87,35 @@ func _on_left(pid: int) -> void:
 func _hello_rpc(h: Variant) -> void:
 	if not hosting or server == null: return
 	var pid := multiplayer.get_remote_sender_id()
-	if _names.has(pid): return
-	if not h is Dictionary or not h.get("token") is String or h.token.length() != 32 or not h.get("name") is String or not h.get("skin") is Dictionary: return kick(pid, "잘못된 접속 요청입니다.")
+	if _names.has(pid) or _pending.has(pid): return
+	if not h is Dictionary or not h.get("name") is String or not h.get("skin") is Dictionary: return kick(pid, "잘못된 접속 요청입니다.")
 	if h.get("proto") != PROTO: return kick(pid, "게임 버전이 서로 다릅니다.")
 	if room.password != "" and h.get("password", "") != room.password: return kick(pid, "비밀번호가 틀렸습니다.")
 	if server.players.size() >= room.max: return kick(pid, "방이 가득 찼습니다.")
-	var uuid: String = h.token.sha256_text()
+	var key := CryptoKey.new()
+	if not h.get("key") is String or h.key.length() > 900 or not h.key.begins_with("-----BEGIN PUBLIC KEY-----") or key.load_from_string(h.key, true) != OK: return kick(pid, "플레이어 신원 정보가 올바르지 않습니다.")
+	_pending[pid] = {"key": key, "nonce": Crypto.new().generate_random_bytes(32)}
+	_challenge.rpc_id(pid, _pending[pid].nonce)
+
+## The signature covers a fresh nonce and the address the player dialed. A server never
+## learns anything it could replay elsewhere, and one that sets --public-host also refuses
+## logins relayed through another address.
+static func _digest(nonce: PackedByteArray, dialed: String) -> PackedByteArray:
+	return ("obsidian-craft-login|%s|%s" % [nonce.hex_encode(), dialed]).sha256_buffer()
+
+@rpc("any_peer", "call_remote", "reliable")
+func _prove(sig: Variant, dialed: Variant) -> void:
+	var pid := multiplayer.get_remote_sender_id()
+	if not hosting or server == null or not _pending.has(pid): return
+	var w: Dictionary = _pending[pid]
+	_pending.erase(pid)
+	if not sig is PackedByteArray or not dialed is String or sig.size() > 1024 or dialed.length() > 300 or not Crypto.new().verify(HashingContext.HASH_SHA256, _digest(w.nonce, dialed), sig, w.key): return kick(pid, "플레이어 신원을 확인하지 못했습니다.")
+	if room.get("public_host", "") != "" and dialed != room.public_host: return kick(pid, "서버 주소가 다릅니다: " + room.public_host)
+	if server.players.size() >= room.max: return kick(pid, "방이 가득 찼습니다.")
+	var uuid := player_id(w.key)
 	for b: Array in server.store.meta.get("bans", []):
 		if b[0] == uuid: return kick(pid, "이 서버에서 차단되었습니다.")
 	var need := Addons.describe()
-	if h.get("addons") == null: h.addons = []
 	for old: GameServer.PState in server.players.values():        # same player reconnecting: drop the stale session
 		if old.uuid == uuid:
 			if old.pid == server.local_pid: return kick(pid, "이미 접속 중인 플레이어입니다.")
@@ -127,14 +149,25 @@ func join(address: String, password: String) -> void:
 	_joining = true
 	_kick_reason = ""
 	is_remote = true
+	address = address.strip_edges()
 	if not address.contains("://"): address = "ws://" + address
 	var rest := address.get_slice("://", 1)
 	if not rest.get_slice("/", 0).contains(":") and address.begins_with("ws://"): address = "ws://%s:%d" % [rest, PORT]
-	_hello = {"proto": PROTO, "token": Settings.g("token"), "name": Settings.g("name"), "skin": Settings.g("skin"), "password": password, "addons": []}
+	_hello = {"proto": PROTO, "key": Settings.identity().save_to_string(true), "name": Settings.g("name"), "skin": Settings.g("skin"), "password": password}
+	_dialed = host_of(address)
 	var p := _peer()
 	var e := p.create_client(address)
 	if e != OK: return _lost("주소가 올바르지 않습니다.")
 	multiplayer.multiplayer_peer = p
+
+## Public id of a key pair: safe to show, share and store.
+static func player_id(key: CryptoKey) -> String: return key.save_to_string(true).strip_edges().sha256_text()
+static func host_of(address: String) -> String: return address.get_slice("://", 1).get_slice("/", 0).to_lower()
+
+@rpc("authority", "call_remote", "reliable")
+func _challenge(nonce: PackedByteArray) -> void:
+	if not _joining or nonce.size() != 32: return
+	_prove.rpc_id(1, Crypto.new().sign(HashingContext.HASH_SHA256, _digest(nonce, _dialed), Settings.identity()), _dialed)
 
 func ready_to_play(view: int) -> void: _ready_rpc.rpc_id(1, Settings.g("name"), Settings.g("skin"), view)
 
@@ -169,6 +202,7 @@ func close() -> void:
 	is_remote = false
 	server = null
 	_names.clear()
+	_pending.clear()
 	_rate.clear()
 	if _udp: _udp.close(); _udp = null
 

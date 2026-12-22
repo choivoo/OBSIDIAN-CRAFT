@@ -1,4 +1,5 @@
-uniform sampler2DArray tiles : source_color, filter_nearest_mipmap, repeat_enable;
+uniform sampler2DArray tiles : source_color, filter_nearest_mipmap, repeat_disable;
+uniform float tile_px = 16.0;
 uniform vec3 tints[256];
 uniform float day = 1.0;
 uniform vec3 sky_tint : source_color = vec3(1.0);
@@ -13,6 +14,16 @@ varying float v_fog;
 varying flat float v_layer;
 varying flat vec3 v_tint;
 
+// Every array layer is a page of 4x4 tiles: WebGL2 / GLES3 only guarantee 256 layers.
+// The LOD is computed by hand and stops at 1 texel per tile, so tiles never bleed.
+vec4 tile(sampler2DArray tex, vec2 uv, float layer, vec2 dx, vec2 dy) {
+	float page = floor(layer / 16.0);
+	float cell = layer - page * 16.0;
+	float row = floor(cell / 4.0);
+	float lod = clamp(0.5 * log2(max(dot(dx, dx), dot(dy, dy)) * tile_px * tile_px + 1e-8), 0.0, log2(tile_px));
+	vec2 f = clamp(fract(uv), 0.001, 0.999);
+	return textureLod(tex, vec3((vec2(cell - row * 4.0, row) + f) * 0.25, page), lod);
+}
 // UV2 = (texture layer, kind + 8 * (frames - 1)); kind: 0 plain, 1 glowing, 2 water, 3 swaying plant
 void vertex() {
 	vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;

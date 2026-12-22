@@ -812,6 +812,40 @@ func test_message_fuzz() -> void:
 	ok(q.inv[2] == null or q.inv[2].id != "obsidian", "생존 모드의 크리에이티브 요청 거부")
 	ok(at(Vector3i(p.pos.floor()) + Vector3i(0, -1, 0)) != "", "월드 유지")
 
+## Natural blocks that normally drop something else must still be obtainable in survival.
+func test_survival_sources() -> void:
+	var tools := ["shears"]
+	for t: String in ["pickaxe", "axe", "shovel", "hoe"]:
+		var best := ""
+		for i: String in Reg.items: if Reg.items[i].get("tool", "") == t and (best == "" or int(Reg.items[i].tier) > int(Reg.items[best].tier)): best = i
+		tools.append(best)
+	var r := RandomNumberGenerator.new()
+	var bad := []
+	var n := 0
+	for id: String in Reg.block_ids:
+		var b: Dictionary = Reg.blocks[Reg.bid(id)]
+		if b.get("hidden", false) or b.base != id or not Reg.items.has(id) or b.get("category", "자연") != "자연" or b.get("creative", false): continue
+		n += 1
+		var got := false
+		for t: String in tools:
+			for silk in [false, true]:
+				for d: Dictionary in Reg.block_drops(Reg.bid(id), t, r, 0, silk): got = got or d.id == id
+		if not got and not Reg.recipes.any(func(q: Dictionary) -> bool: return q.out == id): bad.append(id)
+	ok(n > 100 and bad.is_empty(), "채집할 수 없는 자연 블록 (%d종 검사): %s" % [n, bad])
+
+func test_skins() -> void:
+	var c := SkinEditor.clean({"skin": "zzz", "hair": 5, "style": "../x", "extra": "pig", "junk": "a".repeat(9999)})
+	eq(c.skin, "d8a880", "잘못된 색")
+	eq(c.style, "short", "잘못된 모양")
+	eq(c.extra, "pig", "올바른 값 유지")
+	ok(not c.has("junk"), "모르는 항목 제거")
+	for st: String in SkinEditor.CHOICES[0][2].values(): for ex: String in SkinEditor.CHOICES[2][2].values():
+		for helm in ["", "iron_helmet"]:
+			var m := Node3D.new()
+			EntityViews.build_parts(m, EntityViews.player_parts({"style": st, "extra": ex}, [helm, "", "", "", "", ""]), {}, null, [])
+			ok(m.get_child_count() > 0, "모델 %s %s" % [st, ex])
+			m.free()
+
 func test_performance_budget() -> void:
 	open_world({"seed": "77"})
 	sv.rules.mobs = true

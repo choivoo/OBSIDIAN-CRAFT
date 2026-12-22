@@ -309,12 +309,18 @@ func _build_textures() -> void:
 	if DisplayServer.get_name() == "headless": return
 	tile_size = 16
 	for k in tile_order: tile_size = clampi(maxi(tile_size, tile_image(k).get_width()), 16, max_tile) if not resource_overrides.is_empty() else 16
-	var imgs: Array[Image] = []
+	var imgs: Array[Image] = []                     # pages of 4x4 tiles, see block_common.gdshaderinc
+	var n := 0
 	for k in tile_order:
 		var im := tile_image(k)
 		if im.get_width() != tile_size or im.get_height() != tile_size: im.resize(tile_size, tile_size, Image.INTERPOLATE_NEAREST)
-		im.generate_mipmaps()
-		imgs.append(im)
+		if im.get_format() != Image.FORMAT_RGBA8:
+			im = im.duplicate()
+			im.convert(Image.FORMAT_RGBA8)
+		if n % 16 == 0: imgs.append(Image.create_empty(tile_size * 4, tile_size * 4, false, Image.FORMAT_RGBA8))
+		imgs[-1].blit_rect(im, Rect2i(0, 0, tile_size, tile_size), Vector2i(n % 4, n / 4 % 4) * tile_size)
+		n += 1
+	for pg in imgs: pg.generate_mipmaps()
 	tile_array = Texture2DArray.new()
 	tile_array.create_from_images(imgs)
 

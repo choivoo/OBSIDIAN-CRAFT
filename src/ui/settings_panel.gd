@@ -34,16 +34,10 @@ static func open() -> void:
 	var nm := Kit.edit("닉네임", Settings.g("name"), 16)
 	nm.text_changed.connect(func(t: String) -> void: if t.strip_edges() != "": Settings.put("name", t.strip_edges()))
 	line.call("닉네임", nm)
-	for e: Array in [["피부", "skin"], ["머리/모자", "hair"], ["상의", "shirt"], ["하의", "pants"]]:
-		var c := ColorPickerButton.new()
-		c.custom_minimum_size = Vector2(80, 40)
-		c.color = Color.from_string(Settings.g("skin")[e[1]], Color.WHITE)
-		c.edit_alpha = false
-		c.popup_closed.connect(func() -> void:
-			var sk: Dictionary = Settings.g("skin").duplicate()
-			sk[e[1]] = c.color.to_html(false)
-			Settings.put("skin", sk))
-		line.call("스킨 · " + e[0], c)
+	line.call("캐릭터", Kit.button("꾸미기…", func() -> void: SkinEditor.open(m[0])))
+	line.call("내 플레이어 id", Kit.button("복사", func() -> void:
+		DisplayServer.clipboard_set(Net.player_id(Settings.identity()))
+		App.dialog("복사했습니다", "전용 서버의 --ops 옵션에 넣으면 관리자가 됩니다. 비밀번호가 아니므로 알려 주어도 괜찮습니다.")))
 	head.call("그래픽")
 	line.call("프리셋", Kit.option(Settings.PRESETS.keys(), Settings.g("preset"), func(p: String) -> void: Settings.set_preset(p); m[0].queue_free(); open()))
 	slide.call("시야 거리 (청크)", "view", 3, 10, 1, "%d")

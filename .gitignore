@@ -5,3 +5,4 @@ build/
 export_credentials.cfg
 __pycache__/
 android/
+examples/sharp_32/
